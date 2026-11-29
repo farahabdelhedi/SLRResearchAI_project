@@ -4,23 +4,21 @@
 
 SLRResearchAI aims to simplify and automate the main stages of a Systematic Literature Review through a modular architecture based on specialized AI agents.
 
-The system is designed to support researchers throughout the literature review process, from defining research questions to searching scientific databases, screening papers, extracting information, and producing a structured scientific review.
+The system supports researchers throughout the literature review process, from defining research questions and constructing search queries to retrieving scientific papers, screening studies, and evaluating full-text eligibility.
 
 ---
 
 ## Project Overview
 
-Systematic Literature Reviews require significant time and effort, especially when researchers need to formulate research questions, search multiple scientific databases, screen papers, and extract relevant information.
+Systematic Literature Reviews require significant time and effort, particularly when researchers need to formulate research questions, search multiple scientific databases, screen papers, and assess their eligibility.
 
-SLRResearchAI aims to address these challenges through specialized agents that collaborate under the supervision of a future central orchestrator.
+SLRResearchAI addresses these challenges through specialized agents with clearly defined responsibilities.
 
-The project follows a modular and extensible architecture, allowing each agent to be developed, tested, and improved independently.
+The project follows a modular and extensible architecture. Each agent can be developed, tested, and improved independently, while future orchestration will coordinate the complete workflow.
 
 ## Architecture
 
-The system is being developed through specialized agents with clearly defined responsibilities.
-
-| Agent | Responsibility | Status |
+| Agent / Component | Responsibility | Status |
 |---|---|---|
 | Research Question Agent | Generate, validate, and refine research questions | Implemented |
 | Criteria Generation Agent | Generate inclusion and exclusion criteria | Implemented |
@@ -28,23 +26,22 @@ The system is being developed through specialized agents with clearly defined re
 | Search Execution Agent | Search scientific databases using a controlled ReAct architecture | Implemented |
 | Deduplication | Identify and manage duplicate paper records | Implemented |
 | Screening Agent | Screen papers based on titles, abstracts, and research criteria | Implemented |
-| Download Agent | Retrieve legally accessible full-text papers | Planned |
-| Full-text Eligibility Agent | Evaluate papers using their full text | Planned |
-| Information Extraction Agent | Extract relevant information from eligible papers | Planned |
+| Download Eligibility Agent | Retrieve, download, validate, and extract PDF full texts | Implemented |
+| Full-text Eligibility Evaluator | Evaluate papers against inclusion and exclusion criteria | Implemented |
+| Information Extraction Agent | Extract structured information from eligible studies | Planned |
 | Writing Agent | Assist in generating the SLR document | Planned |
 | Quality Agent | Evaluate the quality and consistency of the review | Planned |
-| Orchestrator | Coordinate agents and manage the shared workflow state | Planned |
+| Central Orchestrator | Coordinate agents and manage shared workflow state | Planned |
 
-### Current Workflow
-
-The currently implemented workflow covers the preparation of a systematic literature search and the initial screening of scientific papers.
+## Current Workflow
 
 ### 1. Research Question Generation
 
-- Generate three research questions using an LLM.
+- Generate research questions using an LLM.
 - Validate their structure.
 - Attempt automatic repair when validation fails.
 - Allow the researcher to edit, approve, or reject the questions.
+- Support manual research question submission.
 
 ### 2. Criteria Generation
 
@@ -53,14 +50,18 @@ The currently implemented workflow covers the preparation of a systematic litera
 
 ### 3. Query Construction
 
-- Extract technologies, domain concepts, and research tasks from approved questions.
-- Generate Boolean search queries based on the extracted concepts.
+- Extract technologies, domain concepts, and research tasks.
+- Generate Boolean search queries for scientific databases.
 
 ### 4. Scientific Search
 
 - Execute searches using a controlled ReAct architecture.
 - Select among authorized scientific search tools.
-- Collect and merge paper records.
+- Integrate multiple scientific sources:
+  - OpenAlex
+  - Crossref
+  - Semantic Scholar
+- Collect and merge scientific paper records.
 - Track actions, observations, errors, and execution status.
 
 ### 5. Deduplication
@@ -70,12 +71,22 @@ The currently implemented workflow covers the preparation of a systematic litera
 
 ### 6. Title and Abstract Screening
 
-- Evaluate papers according to the generated screening criteria.
-- Assess the available title and abstract information.
+- Evaluate papers according to screening criteria.
+- Assess title and abstract information.
 - Produce screening decisions and criterion assessments.
 - Identify papers requiring human review.
 
-The next planned stage is the retrieval of legally accessible full-text PDFs, followed by full-text eligibility assessment.
+### 7. PDF Retrieval and Full-text Eligibility
+
+- Resolve potential Open Access PDF sources.
+- Download available PDF documents.
+- Validate downloaded PDF files.
+- Extract full text using PyMuPDF.
+- Apply OCR when needed for scanned or image-based content.
+- Evaluate full-text eligibility against inclusion and exclusion criteria.
+- Produce structured decisions: include, exclude, or uncertain.
+- Preserve supporting evidence and criterion assessments.
+- Send uncertain cases and processing failures to human review.
 
 ## Technologies
 
@@ -87,11 +98,11 @@ The next planned stage is the retrieval of legally accessible full-text PDFs, fo
 - **Ollama** – Local LLM execution.
 - **Groq** – Alternative LLM provider.
 - **httpx** – HTTP requests to external APIs.
+- **PyMuPDF** – PDF processing and text extraction.
+- **OCR** – Text extraction from scanned PDF pages when needed.
 - **Pytest** – Automated testing.
 
 ### Scientific Search Sources
-
-The Search Execution Agent currently integrates:
 
 - [OpenAlex](https://openalex.org/)
 - [Crossref](https://www.crossref.org/)
@@ -109,23 +120,16 @@ SLRResearchAI_Project/
 │   │   ├── search_execution_agent.py
 │   │   ├── criteria_generation_agent.py
 │   │   ├── screening_agent.py
-│   │   └── llm_screening_agent.py
+│   │   └── download_eligibility_agent.py
 │   │
 │   ├── api/
-│   │   ├── main.py
-│   │   └── session_store.py
-│   │
 │   ├── core/
 │   │   └── react/
-│   │       ├── contracts.py
-│   │       ├── policies.py
-│   │       ├── runtime.py
-│   │       └── engine.py
-│   │
 │   ├── prompts/
 │   ├── repositories/
 │   ├── schemas/
 │   ├── services/
+│   │   └── download_eligibility/
 │   ├── validators/
 │   └── workflows/
 │
@@ -191,20 +195,20 @@ Open the Swagger documentation:
 
 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-Swagger allows you to interact with and test the available API endpoints.
-
 ## Running Tests
 
-Run the automated test suite from the project root:
+Run the complete automated test suite from the project root:
 
 ```bash
-pytest -v
+python -m pytest
 ```
+
+The current development test suite contains **136 passing tests**.
 
 To run a specific test file:
 
 ```bash
-pytest tests/test_example.py -v
+python -m pytest tests/test_download_eligibility_agent.py -v
 ```
 
 ## Development Philosophy
@@ -215,17 +219,16 @@ SLRResearchAI follows several architectural principles:
 - **Independent testing:** Agents can be tested separately.
 - **Structured communication:** Pydantic models define clear input and output contracts.
 - **Controlled execution:** The ReAct engine uses an authorized tool registry.
-- **Human-in-the-loop:** Researchers retain control over research question approval and can review screening decisions.
-- **Extensibility:** The architecture is designed to support additional agents and future orchestration.
+- **Human-in-the-loop:** Researchers retain control over research question approval and can review uncertain screening and eligibility decisions.
+- **Extensibility:** The architecture supports adding specialized agents and future orchestration.
 
-A shared workflow State and a central Orchestrator are planned to coordinate the agents.
-
-Agents will not communicate directly with one another. Coordination will eventually be handled centrally by the Orchestrator.
+Agents are designed to communicate through structured inputs and outputs. A central orchestrator and shared workflow state are planned to coordinate the complete process.
 
 ## Roadmap
 
 - [x] Research Question Agent
 - [x] Research Question validation and human approval workflow
+- [x] Manual research question submission
 - [x] Criteria Generation Agent
 - [x] Technology and domain concept extraction
 - [x] Boolean Query Construction
@@ -234,12 +237,17 @@ Agents will not communicate directly with one another. Coordination will eventua
 - [x] Deduplication
 - [x] Screening Agent
 - [x] Screening criteria assessment
-- [ ] Download Agent with legal Open Access retrieval
-- [ ] Full-text Eligibility Agent
+- [x] PDF source resolution
+- [x] Open Access PDF downloading
+- [x] PDF validation
+- [x] PDF text extraction with OCR support
+- [x] Full-text Eligibility Evaluator
+- [x] Human review handling for uncertain eligibility decisions and processing failures
 - [ ] Paper Information Extraction Agent
+- [ ] RAG-based information extraction
 - [ ] Writing Agent
 - [ ] Quality Agent
-- [ ] Central Orchestrator and shared State
+- [ ] Central Orchestrator and shared workflow state
 - [ ] Full multi-agent integration
 - [ ] Web user interface
 

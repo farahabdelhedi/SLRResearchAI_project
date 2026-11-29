@@ -23,8 +23,7 @@ def build_full_text_eligibility_prompt(
     if not inclusion_criteria:
         raise ValueError("Les critères d'inclusion sont obligatoires.")
 
-    if not exclusion_criteria:
-        raise ValueError("Les critères d'exclusion sont obligatoires.")
+    
 
     inclusion_json = json.dumps(
         inclusion_criteria,

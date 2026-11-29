@@ -120,6 +120,7 @@ class PaperDownloadEligibilityResult(BaseModel):
         "extraction_failed",
         "human_review_required",
     ]
+    error: str | None = None
 
 
 class DownloadEligibilityResult(BaseModel):
