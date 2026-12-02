@@ -14,7 +14,20 @@ class Settings:
     ollama_base_url: str = getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     groq_api_key: str = getenv("GROQ_API_KEY", "")
     groq_model: str = getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+        # Embedding configuration
+    embedding_provider: str = getenv(
+        "EMBEDDING_PROVIDER", "local"
+    ).strip().lower()
 
+    cohere_api_key: str = getenv("COHERE_API_KEY", "")
+    cohere_embedding_model: str = getenv(
+        "COHERE_EMBEDDING_MODEL", "embed-v5.0-fast"
+    )
+
+    local_embedding_model: str = getenv(
+        "LOCAL_EMBEDDING_MODEL",
+        "intfloat/multilingual-e5-small",
+    )
 
 def build_model(settings: Settings):
     if settings.provider == "groq":
