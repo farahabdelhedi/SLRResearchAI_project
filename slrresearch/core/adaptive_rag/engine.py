@@ -54,12 +54,25 @@ def run_adaptive_rag(
             state.status = "budget_exhausted"
             break
 
-        # REASON: le LLM décide de l'action.
+        # REASON : première décision du LLM.
         allowed_tools = list(tools.keys())
 
         action = RetrievalAction.model_validate(
-            decision_policy(state, allowed_tools)
+            decision_policy(state, allowed_tools, False)
         )
+
+        # Un premier retrieval est obligatoire.
+        # Si le LLM propose finish ou abstain, on lui redemande
+        # une décision en imposant le choix d'un outil.
+        if state.retrieval_calls == 0 and action.action != "retrieve":
+            action = RetrievalAction.model_validate(
+                decision_policy(state, allowed_tools, True)
+            )
+
+            if action.action != "retrieve":
+                raise ValueError(
+                    "Le premier choix de l'agent doit être retrieve."
+                )
 
         if action.action == "retrieve":
 
@@ -68,12 +81,10 @@ def run_adaptive_rag(
                     f"Tool non disponible : {action.tool}"
                 )
 
-            # ACT: exécuter le tool choisi par le LLM.
-            retrieved_chunks = tools[action.tool](
-                action.query
-            )
+            # ACT : exécuter le tool choisi par le LLM.
+            retrieved_chunks = tools[action.tool](action.query)
 
-            # OBSERVE: mettre à jour l'état avec les résultats.
+            # OBSERVE : mettre à jour l'état avec les résultats.
             update_state_after_retrieval(
                 state=state,
                 action=action,
@@ -82,15 +93,7 @@ def run_adaptive_rag(
 
         elif action.action == "finish":
 
-            if state.missing_facets:
-                state.status = "abstained"
-                reason = (
-                    "Le LLM a demandé de terminer alors que "
-                    "certaines facettes restent manquantes."
-                )
-            else:
-                state.status = "completed"
-                reason = action.reason
+            state.status = "completed"
 
             state.trace.append(
                 AgentTraceEvent(
@@ -99,7 +102,7 @@ def run_adaptive_rag(
                     found=0,
                     covered_facets=state.covered_facets,
                     missing_facets=state.missing_facets,
-                    reason=reason,
+                    reason=action.reason,
                 )
             )
 

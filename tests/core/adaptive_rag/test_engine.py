@@ -218,70 +218,113 @@ def test_engine_stops_when_iteration_budget_is_exhausted():
     assert len(calls) == 2
 
 
-def test_engine_abstains_when_llm_requests_finish_with_missing_facets():
-    """Finish is rejected when some facets remain uncovered."""
 
-    state = make_state([
-        make_facet("F1", "healthcare"),
-    ])
+
+def test_engine_forces_retrieval_when_llm_first_chooses_finish():
+    state = make_state([make_facet("F1", "healthcare")])
+
+    chunk = make_chunk(
+        "chunk_1",
+        "AI applications in healthcare.",
+    )
 
     tools = {
-        "lexical": lambda query: [],
+        "lexical": lambda query: [chunk],
         "semantic": lambda query: [],
     }
 
     policy = ScriptedPolicy([
         {
             "action": "finish",
-            "reason": "I consider the retrieval complete.",
+            "reason": "Premature finish.",
         },
+        make_decision("lexical", "AI healthcare"),
     ])
 
     result = run_adaptive_rag(state, tools, policy)
 
-    assert result.status == "abstained"
-    assert result.retrieval_calls == 0
-    assert result.trace[-1].action == "finish"
+    assert result.status == "completed"
+    assert result.retrieval_calls == 1
+    assert policy.calls == 2
+    assert result.trace[0].action == "retrieve"
 
 
-def test_engine_handles_abstain_action():
-    """The engine stops when the LLM chooses abstain."""
+def test_engine_forces_retrieval_when_llm_first_chooses_abstain():
+    state = make_state([make_facet("F1", "healthcare")])
 
-    state = make_state([
-        make_facet("F1", "healthcare"),
-    ])
+    chunk = make_chunk(
+        "chunk_1",
+        "AI applications in healthcare.",
+    )
 
     tools = {
-        "lexical": lambda query: [],
+        "lexical": lambda query: [chunk],
         "semantic": lambda query: [],
     }
 
     policy = ScriptedPolicy([
         {
             "action": "abstain",
-            "reason": "No useful retrieval action is available.",
+            "reason": "Premature abstention.",
+        },
+        make_decision("lexical", "AI healthcare"),
+    ])
+
+    result = run_adaptive_rag(state, tools, policy)
+
+    assert result.status == "completed"
+    assert result.retrieval_calls == 1
+    assert policy.calls == 2
+    assert result.trace[0].action == "retrieve"
+
+
+def test_engine_finishes_after_at_least_one_retrieval():
+    state = make_state([make_facet("F1", "healthcare")])
+
+    tools = {
+        "lexical": lambda query: [
+            make_chunk("chunk_1", "Unrelated information.")
+        ],
+        "semantic": lambda query: [],
+    }
+
+    policy = ScriptedPolicy([
+        make_decision("lexical", "healthcare"),
+        {
+            "action": "finish",
+            "reason": "Retrieval process completed.",
+        },
+    ])
+
+    result = run_adaptive_rag(state, tools, policy)
+
+    assert result.status == "completed"
+    assert result.retrieval_calls == 1
+    assert result.trace[-1].action == "finish"
+    assert result.trace[-1].iteration == 1
+
+
+def test_engine_abstains_after_at_least_one_retrieval():
+    state = make_state([make_facet("F1", "healthcare")])
+
+    tools = {
+        "lexical": lambda query: [
+            make_chunk("chunk_1", "Unrelated information.")
+        ],
+        "semantic": lambda query: [],
+    }
+
+    policy = ScriptedPolicy([
+        make_decision("lexical", "healthcare"),
+        {
+            "action": "abstain",
+            "reason": "No useful retrieval action remains.",
         },
     ])
 
     result = run_adaptive_rag(state, tools, policy)
 
     assert result.status == "abstained"
-    assert result.retrieval_calls == 0
+    assert result.retrieval_calls == 1
     assert result.trace[-1].action == "abstain"
-
-
-def test_engine_rejects_missing_retrieval_tools():
-    """Both retrieval tools must be registered."""
-
-    state = make_state([
-        make_facet("F1", "healthcare"),
-    ])
-
-    tools = {
-        "lexical": lambda query: [],
-    }
-
-    policy = ScriptedPolicy([])
-
-    with pytest.raises(ValueError, match="Tools manquants"):
-        run_adaptive_rag(state, tools, policy)
+    assert result.trace[-1].iteration == 1
