@@ -7,3 +7,6 @@ langchain-core>=0.3,<2
 langchain-ollama>=0.3,<2
 langchain-groq>=0.3,<2
 pytest>=8,<10
+PyMuPDF>=1.24
+pytesseract>=0.3.10
+Pillow>=10.0

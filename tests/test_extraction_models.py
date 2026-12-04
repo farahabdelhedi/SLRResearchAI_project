@@ -1,15 +1,15 @@
 
 import pytest
 
-from slrresearch.schemas.extraction import (
-    ExtractionAction,
-    ExtractionFacet,
-    ExtractionState,
+from slrresearch.core.adaptive_rag.contracts import (
+     RetrievalAction,
+    EvidenceFacet,
+    AdaptiveRAGState,
 )
 
 
 def test_valid_retrieve_action():
-    action = ExtractionAction(
+    action = RetrievalAction(
         action="retrieve",
         tool="lexical",
         query="deep learning technologies",
@@ -22,7 +22,7 @@ def test_valid_retrieve_action():
 
 def test_retrieve_requires_tool():
     with pytest.raises(ValueError):
-        ExtractionAction(
+        RetrievalAction(
             action="retrieve",
             query="deep learning",
             reason="Recherche",
@@ -31,7 +31,7 @@ def test_retrieve_requires_tool():
 
 def test_retrieve_requires_query():
     with pytest.raises(ValueError):
-        ExtractionAction(
+        RetrievalAction(
             action="retrieve",
             tool="semantic",
             query=" ",
@@ -40,7 +40,7 @@ def test_retrieve_requires_query():
 
 
 def test_finish_does_not_require_tool():
-    action = ExtractionAction(
+    action = RetrievalAction(
         action="finish",
         reason="Toutes les facettes sont couvertes",
     )
@@ -50,7 +50,7 @@ def test_finish_does_not_require_tool():
 
 
 def test_extraction_state_initialization():
-    facet = ExtractionFacet(
+    facet = EvidenceFacet(
         id="RQ1_technologies",
         question_id="RQ1",
         label="Technologies",
@@ -58,16 +58,14 @@ def test_extraction_state_initialization():
         query_hint="deep learning algorithms",
     )
 
-    state = ExtractionState(
-        research_questions=[
-            "Quelles technologies sont utilisées ?"
-        ],
+    state = AdaptiveRAGState(
+        question="Quelles technologies sont utilisées ?",
         facets=[facet],
         missing_facets=[facet.id],
     )
 
+    assert state.question == "Quelles technologies sont utilisées ?"
+    assert len(state.facets) == 1
+    assert state.missing_facets == [facet.id]
     assert state.status == "running"
     assert state.iteration == 0
-    assert state.missing_facets == [
-        "RQ1_technologies"
-    ]

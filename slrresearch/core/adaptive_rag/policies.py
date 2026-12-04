@@ -1,6 +1,4 @@
-
 import json
-import re
 from collections.abc import Callable
 
 from slrresearch.core.adaptive_rag.contracts import (
@@ -18,14 +16,20 @@ DecisionPolicy = Callable[
 def state_for_decision(state: AdaptiveRAGState) -> dict:
     return {
         "question": state.question,
-        "facets": [facet.model_dump() for facet in state.facets],
+        "facets": [
+            facet.model_dump()
+            for facet in state.facets
+        ],
         "iteration": state.iteration,
         "max_iterations": state.max_iterations,
         "retrieval_calls": state.retrieval_calls,
         "selected_chunks_count": len(state.selected_chunks),
         "covered_facets": state.covered_facets,
         "missing_facets": state.missing_facets,
-        "last_trace": state.trace[-1].model_dump() if state.trace else None,
+        "last_trace": (
+            state.trace[-1].model_dump()
+            if state.trace else None
+        ),
         "status": state.status,
     }
 
@@ -35,146 +39,127 @@ def build_decision_prompt(
     allowed_tools: list[str],
     must_retrieve: bool = False,
 ) -> str:
-    state_json = json.dumps(
-        state_for_decision(state),
-        ensure_ascii=False,
-        indent=2,
+
+    facet_details = "\n".join(
+        (
+            f"- id={facet.id}; "
+            f"label={facet.label}; "
+            f"mots-clés={facet.keywords}; "
+            f"requête conseillée={facet.query_hint}"
+        )
+        for facet in state.facets
+        if facet.id in state.missing_facets
     )
-    tools_json = json.dumps(allowed_tools, ensure_ascii=False)
 
     mandatory_rule = ""
+
     if must_retrieve:
         mandatory_rule = """
 OBLIGATION ABSOLUE :
 Aucun retrieval n'a encore été effectué.
-Tu dois obligatoirement choisir l'action "retrieve".
-Tu dois choisir un outil parmi les outils autorisés et formuler une requête.
-Les actions "finish" et "abstain" sont interdites pour cette décision.
+Tu dois obligatoirement choisir l'action retrieve.
+Les actions finish et abstain sont interdites.
 """
 
     return f"""
-Tu es le décideur d'un agent Adaptive RAG spécialisé
-dans la recherche de preuves scientifiques.
+Tu pilotes un agent Adaptive RAG pour une revue systématique
+de littérature scientifique.
 
-Ton rôle est d'analyser l'état actuel et de proposer UNE seule action.
-Tu ne dois jamais exécuter toi-même un outil.
+Ton rôle est de choisir la prochaine action de retrieval.
 
-QUESTION DE RECHERCHE
+QUESTION DE RECHERCHE :
 {state.question}
 
-ÉTAT ACTUEL
-{state_json}
+ITÉRATION :
+{state.iteration}/{state.max_iterations}
 
-OUTILS AUTORISÉS
-{tools_json}
+FACETTES COUVERTES :
+{state.covered_facets}
 
-ACTIONS POSSIBLES
+FACETTES MANQUANTES :
+{state.missing_facets}
+
+DÉTAILS DES FACETTES MANQUANTES :
+{facet_details or "Aucune facette manquante."}
+
+NOMBRE DE CHUNKS DÉJÀ RÉCUPÉRÉS :
+{len(state.selected_chunks)}
+
+OUTILS AUTORISÉS :
+{allowed_tools}
+
+ACTIONS POSSIBLES :
 
 1. retrieve :
-Choisir un outil autorisé et formuler une requête pertinente
-pour récupérer des chunks permettant de couvrir les facettes manquantes.
+   - Choisir lexical ou semantic.
+   - Construire une query ciblée.
+   - Utiliser les facettes manquantes pour construire la query.
 
 2. finish :
-Terminer le processus de retrieval.
+   Terminer le processus de retrieval.
 
 3. abstain :
-S'abstenir lorsqu'aucune action utile ne peut être proposée.
+   S'abstenir si aucune action utile ne peut être proposée.
 
-RÈGLES DE DÉCISION
+RÈGLES :
 
-- Analyse les facettes couvertes et manquantes.
-- Si des facettes sont manquantes, privilégie une action retrieve.
-- Choisis lexical ou semantic selon la situation.
-- Tu peux réutiliser un outil déjà appelé.
-- Formule une requête ciblée sur les facettes manquantes.
-- Ne prétends jamais qu'une facette est couverte sans preuve.
+- Tu choisis librement entre lexical et semantic.
+- Tu peux réutiliser plusieurs fois le même outil.
+- Tu peux changer de retriever entre deux itérations.
+- Ne répète pas systématiquement la question initiale.
+- Construis une query adaptée aux facettes manquantes.
+- Si les facettes sont couvertes, tu peux choisir finish.
 - Respecte le budget d'itérations.
+- N'invente aucun outil.
+- Pour retrieve, query doit être non vide.
+- Pour finish et abstain, tool doit être null et query vide.
+
 {mandatory_rule}
-
-FORMAT DE SORTIE
-Retourne uniquement un objet JSON valide.
-
-Pour effectuer un retrieval :
-{{
-    "action": "retrieve",
-    "tool": "lexical",
-    "query": "targeted retrieval query",
-    "reason": "Explanation of the decision"
-}}
-
-Pour terminer :
-{{
-    "action": "finish",
-    "tool": null,
-    "query": "",
-    "reason": "Retrieval is complete"
-}}
-
-Pour s'abstenir :
-{{
-    "action": "abstain",
-    "tool": null,
-    "query": "",
-    "reason": "No useful retrieval action remains"
-}}
 """
 
 
-def extract_json_object(content: str) -> dict:
-    cleaned = re.sub(
-        r"^```(?:json)?\s*|\s*```$",
-        "",
-        content.strip(),
-        flags=re.IGNORECASE,
+def build_llm_decider(model) -> DecisionPolicy:
+    """
+    Construit un décideur LLM avec sortie structurée,
+    selon le principe utilisé dans le TD06.
+    """
+
+    structured_model = model.with_structured_output(
+        RetrievalAction
     )
 
-    start = cleaned.find("{")
-    end = cleaned.rfind("}")
-
-    if start < 0 or end < start:
-        raise ValueError(
-            "Aucun objet JSON trouvé dans la décision du LLM."
-        )
-
-    return json.loads(cleaned[start:end + 1])
-
-
-class LLMDecisionPolicy:
-    def __init__(self, model):
-        self.model = model
-
-    def __call__(
-        self,
+    def decide(
         state: AdaptiveRAGState,
         allowed_tools: list[str],
         must_retrieve: bool = False,
     ) -> RetrievalAction:
+
         prompt = build_decision_prompt(
             state=state,
             allowed_tools=allowed_tools,
             must_retrieve=must_retrieve,
         )
 
-        response = self.model.invoke(prompt)
-        content = (
-            response.content
-            if hasattr(response, "content")
-            else str(response)
-        )
+        action = structured_model.invoke(prompt)
 
-        action = RetrievalAction.model_validate(
-            extract_json_object(str(content))
-        )
+        action = RetrievalAction.model_validate(action)
 
-        if action.action == "retrieve" and action.tool not in allowed_tools:
-            raise ValueError(f"Outil non autorisé : {action.tool}")
+        if (
+            action.action == "retrieve"
+            and action.tool not in allowed_tools
+        ):
+            raise ValueError(
+                f"Outil non autorisé : {action.tool}"
+            )
 
         if must_retrieve and action.action != "retrieve":
             raise ValueError(
-                "Le premier choix de l'agent doit obligatoirement être retrieve."
+                "La première décision doit être retrieve."
             )
 
         return action
+
+    return decide
 
 
 class ScriptedPolicy:
@@ -190,6 +175,7 @@ class ScriptedPolicy:
         allowed_tools: list[str],
         must_retrieve: bool = False,
     ) -> RetrievalAction:
+
         self.calls += 1
 
         if not self.decisions:
@@ -201,12 +187,17 @@ class ScriptedPolicy:
             self.decisions.pop(0)
         )
 
-        if action.action == "retrieve" and action.tool not in allowed_tools:
-            raise ValueError(f"Outil non autorisé : {action.tool}")
+        if (
+            action.action == "retrieve"
+            and action.tool not in allowed_tools
+        ):
+            raise ValueError(
+                f"Outil non autorisé : {action.tool}"
+            )
 
         if must_retrieve and action.action != "retrieve":
             raise ValueError(
-                "La décision forcée doit être une action retrieve."
+                "La décision forcée doit être retrieve."
             )
 
         return action

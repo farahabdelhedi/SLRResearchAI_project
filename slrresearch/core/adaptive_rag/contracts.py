@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 from typing import Literal
@@ -27,19 +26,32 @@ class RetrievalAction(BaseModel):
 
     @model_validator(mode="after")
     def coherent_action(self):
-        if self.action == "retrieve" and (
-            self.tool is None or not self.query.strip()
-        ):
+        if self.action == "retrieve":
+            if self.tool is None or not self.query.strip():
+                raise ValueError(
+                    "Une action retrieve exige un outil et une requête."
+                )
+        elif self.tool is not None or self.query.strip():
             raise ValueError(
-                "Une action retrieve exige un outil et une requête"
-            )
-
-        if self.action != "retrieve" and self.tool is not None:
-            raise ValueError(
-                "Une action terminale ne doit pas appeler un outil"
+                "Une action terminale exige tool=None et query vide."
             )
 
         return self
+
+
+class RetrievalProvenance(BaseModel):
+    """Origine d'un chunk lors d'une opération de retrieval."""
+
+    retriever: Literal["lexical", "semantic"]
+    query: str
+    iteration: int = Field(ge=1)
+
+
+class RetrievedChunk(BaseModel):
+    """Chunk récupéré avec toutes ses provenances."""
+
+    chunk: Chunk
+    provenance: list[RetrievalProvenance] = Field(default_factory=list)
 
 
 class AgentTraceEvent(BaseModel):
@@ -65,7 +77,11 @@ class AdaptiveRAGState(BaseModel):
     iteration: int = 0
     retrieval_calls: int = 0
 
+    # Chunks uniques récupérés.
     selected_chunks: list[Chunk] = Field(default_factory=list)
+
+    # Chunks accompagnés de leur provenance.
+    retrieved_chunks: list[RetrievedChunk] = Field(default_factory=list)
 
     covered_facets: list[str] = Field(default_factory=list)
     missing_facets: list[str] = Field(default_factory=list)
@@ -78,3 +94,26 @@ class AdaptiveRAGState(BaseModel):
         "abstained",
         "budget_exhausted",
     ] = "running"
+
+
+class ExtractionResult(BaseModel):
+    """Résultat de l'Extraction Agent pour une question."""
+
+    question: str
+    retrieved_chunks: list[RetrievedChunk] = Field(default_factory=list)
+    covered_facets: list[str] = Field(default_factory=list)
+    missing_facets: list[str] = Field(default_factory=list)
+
+    status: Literal[
+        "completed",
+        "abstained",
+        "budget_exhausted",
+    ]
+
+    trace: list[AgentTraceEvent] = Field(default_factory=list)
+
+
+class ExtractionAgentResult(BaseModel):
+    """Résultat global de l'Extraction Agent pour plusieurs questions."""
+
+    results: list[ExtractionResult] = Field(default_factory=list)
