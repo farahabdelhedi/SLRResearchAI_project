@@ -34,6 +34,7 @@ def state_for_decision(state: AdaptiveRAGState) -> dict:
     }
 
 
+
 def build_decision_prompt(
     state: AdaptiveRAGState,
     allowed_tools: list[str],
@@ -51,27 +52,84 @@ def build_decision_prompt(
         if facet.id in state.missing_facets
     )
 
+    last_trace = state.trace[-1] if state.trace else None
+
+    last_retriever = (
+        last_trace.tool if last_trace else None
+    )
+
+    last_query = (
+        last_trace.query if last_trace else None
+    )
+
+    if must_retrieve:
+        strategy = """
+PREMIÈRE RECHERCHE OBLIGATOIRE :
+- Aucun retrieval n'a encore été effectué.
+- Choisis obligatoirement retrieve.
+- Utilise lexical comme premier retriever si cet outil est disponible.
+- Construis une requête à partir de la question de recherche.
+"""
+
+    elif state.retrieval_calls == 1 and state.missing_facets:
+        strategy = """
+STRATÉGIE APRÈS LA PREMIÈRE RECHERCHE :
+- La première recherche lexicale a déjà été effectuée.
+- Certaines facettes restent manquantes.
+- Tu dois privilégier le retriever semantic.
+- Construis une requête sémantique ciblée à partir des
+  query_hint et des mots-clés des facettes manquantes.
+- Ne répète pas simplement la requête lexicale précédente.
+"""
+
+    else:
+        strategy = f"""
+STRATÉGIE ADAPTATIVE :
+- Tu as déjà effectué {state.retrieval_calls} recherches.
+- Dernier retriever utilisé : {last_retriever}
+- Dernière requête : {last_query}
+- Facettes encore manquantes : {state.missing_facets}
+
+Choisis entre lexical et semantic selon les besoins :
+
+- semantic : pour rechercher des informations proches
+  sémantiquement des facettes manquantes, même si les
+  termes exacts ne sont pas présents.
+
+- lexical : pour rechercher des termes, expressions
+  ou mots-clés précis qui n'ont pas encore été couverts.
+
+- Tu peux réutiliser un retriever si cela est pertinent.
+- Évite de répéter une requête identique sans raison.
+- Si une recherche précédente n'a apporté aucune nouvelle
+  couverture, adapte la stratégie de recherche.
+"""
+
     mandatory_rule = ""
 
     if must_retrieve:
         mandatory_rule = """
 OBLIGATION ABSOLUE :
-Aucun retrieval n'a encore été effectué.
-Tu dois obligatoirement choisir l'action retrieve.
-Les actions finish et abstain sont interdites.
+- L'action doit être retrieve.
+- finish et abstain sont interdits.
 """
 
     return f"""
-Tu pilotes un agent Adaptive RAG pour une revue systématique
-de littérature scientifique.
+Tu es un expert en recherche documentaire scientifique
+et en Adaptive RAG pour les revues systématiques de littérature.
 
-Ton rôle est de choisir la prochaine action de retrieval.
+Ta mission est de piloter la récupération adaptative
+des passages scientifiques nécessaires pour répondre
+à une question de recherche.
 
 QUESTION DE RECHERCHE :
 {state.question}
 
 ITÉRATION :
 {state.iteration}/{state.max_iterations}
+
+NOMBRE DE RETRIEVALS EFFECTUÉS :
+{state.retrieval_calls}
 
 FACETTES COUVERTES :
 {state.covered_facets}
@@ -82,40 +140,64 @@ FACETTES MANQUANTES :
 DÉTAILS DES FACETTES MANQUANTES :
 {facet_details or "Aucune facette manquante."}
 
-NOMBRE DE CHUNKS DÉJÀ RÉCUPÉRÉS :
+NOMBRE DE CHUNKS UNIQUES DÉJÀ RÉCUPÉRÉS :
 {len(state.selected_chunks)}
 
 OUTILS AUTORISÉS :
 {allowed_tools}
 
+STRATÉGIE DE DÉCISION :
+{strategy}
+
 ACTIONS POSSIBLES :
 
 1. retrieve :
    - Choisir lexical ou semantic.
-   - Construire une query ciblée.
-   - Utiliser les facettes manquantes pour construire la query.
+   - Construire une requête ciblée.
+   - Utiliser les facettes manquantes pour guider la recherche.
 
 2. finish :
-   Terminer le processus de retrieval.
+   - Terminer lorsque les facettes sont suffisamment couvertes
+     ou qu'aucune recherche supplémentaire n'est utile.
 
 3. abstain :
-   S'abstenir si aucune action utile ne peut être proposée.
+   - S'abstenir lorsqu'aucune recherche pertinente
+     ne peut être proposée.
 
-RÈGLES :
+RÈGLES OBLIGATOIRES :
 
-- Tu choisis librement entre lexical et semantic.
-- Tu peux réutiliser plusieurs fois le même outil.
-- Tu peux changer de retriever entre deux itérations.
+- N'utilise que les outils autorisés.
+- Pour retrieve, tool doit être lexical ou semantic
+  et query doit être non vide.
+- Pour finish et abstain, tool doit être null
+  et query doit être une chaîne vide.
+- reason doit expliquer précisément la décision.
 - Ne répète pas systématiquement la question initiale.
-- Construis une query adaptée aux facettes manquantes.
-- Si les facettes sont couvertes, tu peux choisir finish.
+- Construis des requêtes ciblées sur les facettes manquantes.
+- N'invente aucune information ni aucun outil.
 - Respecte le budget d'itérations.
-- N'invente aucun outil.
-- Pour retrieve, query doit être non vide.
-- Pour finish et abstain, tool doit être null et query vide.
 
 {mandatory_rule}
+
+EXEMPLE DE DÉCISION SÉMANTIQUE :
+
+{{
+    "action": "retrieve",
+    "tool": "semantic",
+    "query": "human oversight quality control reproducibility",
+    "reason": "La recherche lexicale précédente n'a pas couvert la facette human oversight. Une recherche sémantique ciblée est nécessaire."
+}}
+
+EXEMPLE DE DÉCISION TERMINALE :
+
+{{
+    "action": "finish",
+    "tool": null,
+    "query": "",
+    "reason": "Les facettes pertinentes sont couvertes et aucune recherche supplémentaire n'est nécessaire."
+}}
 """
+
 
 
 def build_llm_decider(model) -> DecisionPolicy:

@@ -99,10 +99,20 @@ class AdaptiveRAGState(BaseModel):
 class ExtractionResult(BaseModel):
     """Résultat de l'Extraction Agent pour une question."""
 
+    question_id: str
     question: str
-    retrieved_chunks: list[RetrievedChunk] = Field(default_factory=list)
-    covered_facets: list[str] = Field(default_factory=list)
-    missing_facets: list[str] = Field(default_factory=list)
+
+    retrieved_chunks: list[RetrievedChunk] = Field(
+        default_factory=list
+    )
+
+    covered_facets: list[str] = Field(
+        default_factory=list
+    )
+
+    missing_facets: list[str] = Field(
+        default_factory=list
+    )
 
     status: Literal[
         "completed",
@@ -110,8 +120,9 @@ class ExtractionResult(BaseModel):
         "budget_exhausted",
     ]
 
-    trace: list[AgentTraceEvent] = Field(default_factory=list)
-
+    trace: list[AgentTraceEvent] = Field(
+        default_factory=list
+    )
 
 class ExtractionAgentResult(BaseModel):
     """Résultat global de l'Extraction Agent pour plusieurs questions."""

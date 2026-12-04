@@ -22,6 +22,20 @@ from slrresearch.agents.llm_screening_agent import LLMScreeningAgent
 from slrresearch.agents.screening_agent import ScreeningAgent
 from slrresearch.schemas.screening import ScreeningCriteria
 from slrresearch.core.react.contracts import PaperRecord
+from pydantic import BaseModel, Field
+from slrresearch.agents.facet_generation_agent import (
+    FacetGenerationAgent,
+)
+from slrresearch.schemas.research_question import ResearchQuestion
+from slrresearch.rag.embedding_factory import build_embedding_provider
+from slrresearch.rag.vector_store import QdrantVectorStore
+from slrresearch.workflows.extraction_workflow import (
+    ExtractionWorkflow,
+)
+from slrresearch.schemas.download_eligibility import (
+    DownloadEligibilityResult,
+)
+
 app = FastAPI(
     title="SLRResearchAI API",
     description="API de génération et validation des questions de recherche.",
@@ -76,6 +90,7 @@ llm_screening_agent = LLMScreeningAgent(
 screening_agent = ScreeningAgent(
     llm_agent=llm_screening_agent,
 )
+
 class ResearchQuestionRequest(BaseModel):
     topic: str
     objective: str
@@ -95,6 +110,18 @@ class SearchExecutionRequest(BaseModel):
 class ScreeningRequest(BaseModel):
     papers: list[PaperRecord]
     criteria: ScreeningCriteria
+class FacetGenerationRequest(BaseModel):
+    questions: list[ResearchQuestion] = Field(min_length=1)
+class ExtractionWorkflowRequest(BaseModel):
+    project_id: str = Field(min_length=1)
+    download_result: DownloadEligibilityResult
+    questions: list[ResearchQuestion] = Field(min_length=1)
+    top_k: int = Field(default=5, ge=1)
+    max_iterations: int = Field(default=3, ge=1, le=5)
+    chunk_size: int = Field(default=400, gt=0)
+    chunk_overlap: int = Field(default=80, ge=0)
+
+
 
 @app.get("/")
 def home():
@@ -298,4 +325,79 @@ def execute_screening(request: ScreeningRequest):
         raise HTTPException(
             status_code=500,
             detail=f"Erreur pendant le screening : {str(error)}",
+        )
+@app.post("/api/facets/generate")
+def generate_facets(request: FacetGenerationRequest):
+
+    try:
+        facet_agent = FacetGenerationAgent(model)
+
+        facets_by_question = facet_agent.run(
+            questions=request.questions
+        )
+
+        return {
+            "status": "success",
+            "facets_by_question": {
+                question_id: [
+                    facet.model_dump()
+                    for facet in facets
+                ]
+                for question_id, facets
+                in facets_by_question.items()
+            }
+        }
+
+    except ValueError as e:
+        raise HTTPException(
+            status_code=400,
+            detail=str(e),
+        )
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=str(e),
+        )
+@app.post("/api/extraction/execute")
+def execute_extraction(request: ExtractionWorkflowRequest):
+
+    try:
+        # 1. Construire le fournisseur d'embeddings
+        embedding_provider = build_embedding_provider(settings)
+
+        # 2. Construire le Vector Store Qdrant
+        vector_store = QdrantVectorStore()
+
+        # 3. Initialiser le workflow Extraction
+        extraction_workflow = ExtractionWorkflow(
+            model=model,
+            embedding_provider=embedding_provider,
+            vector_store=vector_store,
+            project_id=request.project_id,
+            top_k=request.top_k,
+            max_iterations=request.max_iterations,
+            chunk_size=request.chunk_size,
+            chunk_overlap=request.chunk_overlap,
+        )
+
+        # 4. Exécuter le workflow complet
+        result = extraction_workflow.run(
+            download_result=request.download_result,
+            questions=request.questions,
+        )
+
+        # 5. Retourner le résultat
+        return result.model_dump()
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        )
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erreur pendant l'extraction : {str(error)}",
         )
