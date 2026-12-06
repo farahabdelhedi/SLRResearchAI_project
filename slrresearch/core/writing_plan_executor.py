@@ -258,6 +258,7 @@ def evaluate_plan(
 # 4. Select the best ToT candidate
 # ============================================================
 
+
 def select_best_plan(
     candidates: list[WritingPlanCandidate],
     evidence_catalog: list[dict],
@@ -267,8 +268,9 @@ def select_best_plan(
     """Valider et comparer les candidats ToT."""
 
     valid_candidates = []
+    rejected_candidates = []
 
-    for candidate in candidates:
+    for index, candidate in enumerate(candidates, start=1):
 
         metrics = evaluate_plan(
             plan=candidate,
@@ -288,10 +290,17 @@ def select_best_plan(
             valid_candidates.append(
                 (score, candidate, metrics)
             )
+        else:
+            rejected_candidates.append(
+                f"Candidat {index}: {'; '.join(metrics.errors)}"
+            )
 
     if not valid_candidates:
+        details = " | ".join(rejected_candidates)
+
         raise ValueError(
-            "Aucun candidat ToT n'a passé la validation."
+            "Aucun candidat ToT n'a passé la validation. "
+            f"Détails des rejets : {details}"
         )
 
     valid_candidates.sort(

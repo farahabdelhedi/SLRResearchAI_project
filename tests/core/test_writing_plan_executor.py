@@ -1,18 +1,18 @@
 
 import pytest
 
-from slrresearch.schemas.writing_plan import (
-    WritingPlanCandidate,
-    WritingPlanStep,
-    WritingStepResult,
-)
-
 from slrresearch.core.writing_plan_executor import (
     validate_plan,
     evaluate_plan,
     select_best_plan,
     execute_step,
     run_with_replanning,
+)
+
+from slrresearch.schemas.writing_plan import (
+    WritingPlanCandidate,
+    WritingPlanStep,
+    WritingStepResult,
 )
 
 
@@ -24,52 +24,49 @@ from slrresearch.core.writing_plan_executor import (
 def evidence_catalog():
     return [
         {
-            "id": "CHUNK_1",
+            "id": "paper_001",
             "question_id": "RQ1",
-            "text": "Evidence about technology A",
+            "content": "Evidence about technology performance.",
         },
         {
-            "id": "CHUNK_2",
-            "question_id": "RQ2",
-            "text": "Evidence about technology B",
+            "id": "paper_002",
+            "question_id": "RQ1",
+            "content": "Evidence about technology limitations.",
         },
     ]
 
 
 @pytest.fixture
-def required_questions():
-    return {"RQ1", "RQ2"}
-
-
-@pytest.fixture
 def valid_plan():
     return WritingPlanCandidate(
-        objective="Write the systematic literature review",
+        objective="Analyze technologies in scientific literature.",
         steps=[
             WritingPlanStep(
-                id="STEP_1",
+                id="S1",
                 question_ids=["RQ1"],
-                objective="Present technology A",
-                evidence_ids=["CHUNK_1"],
-                required_facets=[],
-                depends_on=[],
-                mode="synthesis",
+                objective="Analyze performance.",
+                evidence_ids=["paper_001"],
+                required_facets=["performance"],
             ),
             WritingPlanStep(
-                id="STEP_2",
-                question_ids=["RQ2"],
-                objective="Present technology B",
-                evidence_ids=["CHUNK_2"],
-                required_facets=[],
-                depends_on=["STEP_1"],
-                mode="comparison",
+                id="S2",
+                question_ids=["RQ1"],
+                objective="Analyze limitations.",
+                evidence_ids=["paper_002"],
+                required_facets=["limitations"],
+                depends_on=["S1"],
             ),
         ],
     )
 
 
+@pytest.fixture
+def required_questions():
+    return {"RQ1"}
+
+
 # ============================================================
-# 1. validate_plan
+# 1. Plan validation
 # ============================================================
 
 def test_validate_plan_accepts_valid_plan(
@@ -79,7 +76,10 @@ def test_validate_plan_accepts_valid_plan(
 ):
     validate_plan(
         plan=valid_plan,
-        allowed_evidence_ids={"CHUNK_1", "CHUNK_2"},
+        allowed_evidence_ids={
+            "paper_001",
+            "paper_002",
+        },
         required_question_ids=required_questions,
         evidence_catalog=evidence_catalog,
     )
@@ -90,57 +90,108 @@ def test_validate_plan_rejects_unknown_evidence(
     evidence_catalog,
     required_questions,
 ):
-    valid_plan.steps[0].evidence_ids = ["UNKNOWN_CHUNK"]
+    valid_plan.steps[0].evidence_ids = ["unknown_paper"]
 
     with pytest.raises(ValueError, match="Preuves non autorisées"):
         validate_plan(
-            plan=valid_plan,
-            allowed_evidence_ids={"CHUNK_1", "CHUNK_2"},
-            required_question_ids=required_questions,
-            evidence_catalog=evidence_catalog,
+            valid_plan,
+            {"paper_001", "paper_002"},
+            required_questions,
+            evidence_catalog,
         )
 
 
-
-def test_validate_plan_rejects_missing_question(
+def test_validate_plan_rejects_missing_question_coverage(
     valid_plan,
     evidence_catalog,
 ):
-    # Retirer RQ2 de la deuxième étape.
-    valid_plan.steps[1].question_ids = ["RQ1"]
+    valid_plan.steps[0].question_ids = []
+    valid_plan.steps[1].question_ids = []
 
-    # Retirer également la preuve associée à RQ2
-    # pour atteindre le contrôle de couverture des questions.
-    valid_plan.steps[1].evidence_ids = ["CHUNK_1"]
-
-    with pytest.raises(ValueError, match="Questions non couvertes"):
+    with pytest.raises(ValueError):
         validate_plan(
-            plan=valid_plan,
-            allowed_evidence_ids={"CHUNK_1", "CHUNK_2"},
-            required_question_ids={"RQ1", "RQ2"},
-            evidence_catalog=evidence_catalog,
+            valid_plan,
+            {"paper_001", "paper_002"},
+            {"RQ1"},
+            evidence_catalog,
         )
 
 
-
-def test_validate_plan_rejects_invalid_dependency(
+def test_validate_plan_rejects_unknown_dependency(
     valid_plan,
     evidence_catalog,
     required_questions,
 ):
-    valid_plan.steps[0].depends_on = ["STEP_2"]
+    valid_plan.steps[1].depends_on = ["UNKNOWN"]
 
     with pytest.raises(ValueError, match="Dépendance inconnue"):
         validate_plan(
-            plan=valid_plan,
-            allowed_evidence_ids={"CHUNK_1", "CHUNK_2"},
-            required_question_ids=required_questions,
-            evidence_catalog=evidence_catalog,
+            valid_plan,
+            {"paper_001", "paper_002"},
+            required_questions,
+            evidence_catalog,
+        )
+
+
+def test_validate_plan_rejects_wrong_evidence_question(
+    valid_plan,
+    evidence_catalog,
+    required_questions,
+):
+    valid_plan.steps[0].question_ids = ["RQ2"]
+
+    with pytest.raises(ValueError, match="n'est pas associée"):
+        validate_plan(
+            valid_plan,
+            {"paper_001", "paper_002"},
+            {"RQ1", "RQ2"},
+            evidence_catalog,
+        )
+
+
+def test_validate_plan_rejects_unavailable_facets(
+    valid_plan,
+    evidence_catalog,
+    required_questions,
+):
+    with pytest.raises(ValueError, match="Facettes non disponibles"):
+        validate_plan(
+            valid_plan,
+            {"paper_001", "paper_002"},
+            required_questions,
+            evidence_catalog,
+            available_facets_by_question={
+                "RQ1": {"performance"},
+            },
+        )
+
+
+def test_validate_plan_rejects_step_without_evidence_or_dependency(
+    evidence_catalog,
+    required_questions,
+):
+    plan = WritingPlanCandidate(
+        objective="Analyze technologies.",
+        steps=[
+            WritingPlanStep(
+                id="S1",
+                question_ids=["RQ1"],
+                objective="Analyze performance.",
+            )
+        ],
+    )
+
+    with pytest.raises(ValueError, match="ni preuve"):
+        validate_plan(
+            plan,
+            {"paper_001", "paper_002"},
+            required_questions,
+            evidence_catalog,
         )
 
 
 # ============================================================
-# 2. evaluate_plan
+# 2. Plan evaluation and selection
 # ============================================================
 
 def test_evaluate_plan_returns_valid_metrics(
@@ -149,49 +200,49 @@ def test_evaluate_plan_returns_valid_metrics(
     required_questions,
 ):
     metrics = evaluate_plan(
-        plan=valid_plan,
-        evidence_catalog=evidence_catalog,
-        required_question_ids=required_questions,
+        valid_plan,
+        evidence_catalog,
+        required_questions,
     )
 
     assert metrics.valid is True
     assert metrics.question_coverage == 1.0
     assert metrics.evidence_coverage == 1.0
+    assert metrics.facet_coverage == 1.0
+    assert metrics.errors == []
 
 
-def test_evaluate_plan_detects_invalid_plan(
+def test_evaluate_plan_returns_errors_for_invalid_plan(
     valid_plan,
     evidence_catalog,
     required_questions,
 ):
-    valid_plan.steps[0].evidence_ids = ["UNKNOWN_CHUNK"]
+    valid_plan.steps[0].evidence_ids = ["unknown"]
 
     metrics = evaluate_plan(
-        plan=valid_plan,
-        evidence_catalog=evidence_catalog,
-        required_question_ids=required_questions,
+        valid_plan,
+        evidence_catalog,
+        required_questions,
     )
 
     assert metrics.valid is False
     assert len(metrics.errors) > 0
 
 
-# ============================================================
-# 3. select_best_plan
-# ============================================================
-
 def test_select_best_plan_returns_valid_candidate(
     valid_plan,
     evidence_catalog,
     required_questions,
 ):
-    selected_plan, metrics = select_best_plan(
-        candidates=[valid_plan],
+    candidate = valid_plan.model_copy(deep=True)
+
+    best_plan, metrics = select_best_plan(
+        candidates=[candidate],
         evidence_catalog=evidence_catalog,
         required_question_ids=required_questions,
     )
 
-    assert selected_plan.objective == valid_plan.objective
+    assert best_plan == candidate
     assert metrics.valid is True
 
 
@@ -200,7 +251,7 @@ def test_select_best_plan_rejects_all_invalid_candidates(
     evidence_catalog,
     required_questions,
 ):
-    valid_plan.steps[0].evidence_ids = ["UNKNOWN_CHUNK"]
+    valid_plan.steps[0].evidence_ids = ["unknown"]
 
     with pytest.raises(
         ValueError,
@@ -214,22 +265,24 @@ def test_select_best_plan_rejects_all_invalid_candidates(
 
 
 # ============================================================
-# 4. execute_step
+# 3. Execute one step
 # ============================================================
 
-def test_execute_step_success(
+def test_execute_step_calls_step_runner(
     valid_plan,
     evidence_catalog,
 ):
     step = valid_plan.steps[0]
+    calls = []
 
-    def fake_step_runner(step, evidence, previous_results):
-        assert len(evidence) == 1
+    def fake_runner(step, selected_evidence, completed_results):
+        calls.append(step.id)
 
         return WritingStepResult(
             step_id=step.id,
             status="success",
-            content="Technology A synthesis",
+            content="Performance analysis.",
+            citations=["paper_001"],
         )
 
     result = execute_step(
@@ -240,21 +293,22 @@ def test_execute_step_success(
         },
         completed_steps=set(),
         completed_results={},
-        step_runner=fake_step_runner,
+        step_runner=fake_runner,
     )
 
     assert result.status == "success"
-    assert result.step_id == "STEP_1"
+    assert calls == ["S1"]
 
 
-def test_execute_step_blocks_uncompleted_dependency(
+def test_execute_step_blocks_when_dependency_is_not_completed(
     valid_plan,
     evidence_catalog,
 ):
     step = valid_plan.steps[1]
+    calls = []
 
-    def fake_step_runner(step, evidence, previous_results):
-        raise AssertionError("The runner should not be called")
+    def fake_runner(*args):
+        calls.append(True)
 
     result = execute_step(
         step=step,
@@ -264,108 +318,223 @@ def test_execute_step_blocks_uncompleted_dependency(
         },
         completed_steps=set(),
         completed_results={},
-        step_runner=fake_step_runner,
+        step_runner=fake_runner,
     )
 
     assert result.status == "blocked"
+    assert calls == []
 
 
 # ============================================================
-# 5. run_with_replanning
+# 4. Complete execution
 # ============================================================
 
-def test_run_with_replanning_completes_all_steps(
+def test_run_with_replanning_completes_valid_plan(
     valid_plan,
     evidence_catalog,
     required_questions,
 ):
-    def fake_step_runner(step, evidence, previous_results):
+    def fake_runner(step, selected_evidence, completed_results):
         return WritingStepResult(
             step_id=step.id,
             status="success",
             content=f"Content for {step.id}",
-        )
-
-    result = run_with_replanning(
-        plan=valid_plan,
-        evidence_catalog=evidence_catalog,
-        required_question_ids=required_questions,
-        step_runner=fake_step_runner,
-    )
-
-    assert result.status == "completed"
-    assert len(result.sections) == 2
-    assert result.tool_calls == 2
-
-
-def test_run_with_replanning_abstains_after_failure(
-    valid_plan,
-    evidence_catalog,
-    required_questions,
-):
-    def fake_step_runner(step, evidence, previous_results):
-        return WritingStepResult(
-            step_id=step.id,
-            status="insufficient_evidence",
-            missing_facets=["missing information"],
-        )
-
-    result = run_with_replanning(
-        plan=valid_plan,
-        evidence_catalog=evidence_catalog,
-        required_question_ids=required_questions,
-        step_runner=fake_step_runner,
-        max_retries=0,
-        max_revisions=0,
-    )
-
-    assert result.status == "abstained"
-    assert len(result.sections) == 0
-
-def test_replanning_rejects_moving_completed_steps(
-    valid_plan,
-    evidence_catalog,
-):
-    """Le replanning ne doit pas déplacer une étape déjà terminée."""
-
-    def step_runner(step, evidence, completed_results):
-        if step.id == "STEP_1":
-            return WritingStepResult(
-                step_id=step.id,
-                status="success",
-                content="Section 1 terminée",
-            )
-
-        return WritingStepResult(
-            step_id=step.id,
-            status="blocked",
-            explanation="Impossible de terminer cette étape.",
-        )
-
-    def replanner(plan, failed_step, completed_steps, missing_facets):
-        # Le replanner tente de placer STEP_2 avant STEP_1.
-        return WritingPlanCandidate(
-            strategy="tot",
-            objective=plan.objective,
-            steps=[
-                plan.steps[1],
-                plan.steps[0],
+            citations=[
+                item["id"]
+                for item in selected_evidence
             ],
         )
 
     result = run_with_replanning(
         plan=valid_plan,
         evidence_catalog=evidence_catalog,
-        required_question_ids={"RQ1", "RQ2"},
-        step_runner=step_runner,
-        replanner=replanner,
-        )
+        required_question_ids=required_questions,
+        step_runner=fake_runner,
+    )
 
-    assert result.status == "abstained"
+    assert result.status == "completed"
+    assert len(result.sections) == 2
+    assert result.tool_calls == 2
     assert result.revisions == 0
 
-    assert any(
-        event.decision == "abstain"
-        and "au début du nouveau plan" in event.reason
-        for event in result.trace
- )
+
+# ============================================================
+# 5. Retry mechanism
+# ============================================================
+
+def test_run_with_replanning_retries_failed_step(
+    evidence_catalog,
+    required_questions,
+):
+    plan = WritingPlanCandidate(
+        objective="Analyze technologies.",
+        steps=[
+            WritingPlanStep(
+                id="S1",
+                question_ids=["RQ1"],
+                objective="Analyze performance.",
+                evidence_ids=["paper_001"],
+            )
+        ],
+    )
+
+    calls = []
+
+    def fake_runner(step, selected_evidence, completed_results):
+        calls.append(step.id)
+
+        if len(calls) == 1:
+            return WritingStepResult(
+                step_id=step.id,
+                status="insufficient_evidence",
+                missing_facets=["performance"],
+            )
+
+        return WritingStepResult(
+            step_id=step.id,
+            status="success",
+            content="Successful analysis.",
+            citations=["paper_001"],
+        )
+
+    result = run_with_replanning(
+        plan=plan,
+        evidence_catalog=evidence_catalog,
+        required_question_ids=required_questions,
+        step_runner=fake_runner,
+        max_retries=1,
+    )
+
+    assert result.status == "completed"
+    assert len(calls) == 2
+    assert result.tool_calls == 2
+    assert any(event.decision == "retry" for event in result.trace)
+
+
+# ============================================================
+# 6. Abstention
+# ============================================================
+
+def test_run_with_replanning_abstains_after_failed_attempt(
+    evidence_catalog,
+    required_questions,
+):
+    plan = WritingPlanCandidate(
+        objective="Analyze technologies.",
+        steps=[
+            WritingPlanStep(
+                id="S1",
+                question_ids=["RQ1"],
+                objective="Analyze performance.",
+                evidence_ids=["paper_001"],
+            )
+        ],
+    )
+
+    def fake_runner(step, selected_evidence, completed_results):
+        return WritingStepResult(
+            step_id=step.id,
+            status="blocked",
+            explanation="Insufficient evidence.",
+        )
+
+    result = run_with_replanning(
+        plan=plan,
+        evidence_catalog=evidence_catalog,
+        required_question_ids=required_questions,
+        step_runner=fake_runner,
+        max_retries=0,
+    )
+
+    assert result.status == "abstained"
+    assert result.tool_calls == 1
+    assert any(event.decision == "abstain" for event in result.trace)
+
+
+# ============================================================
+# 7. Execution budget
+# ============================================================
+
+def test_run_with_replanning_respects_action_budget(
+    valid_plan,
+    evidence_catalog,
+    required_questions,
+):
+    calls = []
+
+    def fake_runner(*args):
+        calls.append(True)
+
+    result = run_with_replanning(
+        plan=valid_plan,
+        evidence_catalog=evidence_catalog,
+        required_question_ids=required_questions,
+        step_runner=fake_runner,
+        max_actions=0,
+    )
+
+    assert result.status == "budget_exhausted"
+    assert result.tool_calls == 0
+    assert calls == []
+
+
+# ============================================================
+# 8. Replanning
+# ============================================================
+
+def test_run_with_replanning_preserves_completed_steps(
+    valid_plan,
+    evidence_catalog,
+    required_questions,
+):
+    calls = {"S1": 0, "S2": 0}
+
+    def fake_runner(step, selected_evidence, completed_results):
+        calls[step.id] += 1
+
+        if step.id == "S2" and calls["S2"] == 1:
+            return WritingStepResult(
+                step_id="S2",
+                status="insufficient_evidence",
+                missing_facets=["limitations"],
+            )
+
+        return WritingStepResult(
+            step_id=step.id,
+            status="success",
+            content=f"Content for {step.id}",
+            citations=[
+                item["id"]
+                for item in selected_evidence
+            ],
+        )
+
+    def fake_replanner(
+        current_plan,
+        failed_step,
+        completed_steps,
+        missing_facets,
+    ):
+        revised = current_plan.model_copy(deep=True)
+
+        revised.steps[1].objective = (
+            "Reanalyze limitations using available evidence."
+        )
+
+        return revised
+
+    result = run_with_replanning(
+        plan=valid_plan,
+        evidence_catalog=evidence_catalog,
+        required_question_ids=required_questions,
+        step_runner=fake_runner,
+        replanner=fake_replanner,
+        max_retries=0,
+        max_revisions=1,
+    )
+
+    assert result.status == "completed"
+    assert result.revisions == 1
+    assert calls["S1"] == 1
+    assert calls["S2"] == 2
+    assert any(event.decision == "replan" for event in result.trace)

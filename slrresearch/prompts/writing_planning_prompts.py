@@ -91,6 +91,9 @@ ALL APPROVED RESEARCH QUESTIONS:
 AVAILABLE EVIDENCE CATALOG:
 {json.dumps(evidence_data, ensure_ascii=False, indent=2)}
 
+EXACT AUTHORIZED EVIDENCE IDS (copy these IDs verbatim):
+{json.dumps([item["id"] for item in evidence_data], ensure_ascii=False)}
+
 CANDIDATE NUMBER:
 {candidate_number}
 

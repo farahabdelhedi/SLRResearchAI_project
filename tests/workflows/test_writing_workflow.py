@@ -11,7 +11,8 @@ from slrresearch.core.adaptive_rag.contracts import (
     ExtractionAgentResult,
 )
 from slrresearch.schemas.evidence_extraction import Chunk
-
+import pytest
+from slrresearch.schemas.writing_plan import WritingExecutionResult
 
 def make_extraction_result():
     chunk1 = Chunk(
@@ -139,3 +140,115 @@ def test_catalog_preserves_retrieval_provenance():
 
     assert catalog[0]["provenance"][0]["retriever"] == "semantic"
     assert catalog[1]["provenance"][0]["retriever"] == "lexical"
+
+class FakeWritingAgent:
+    """Agent simulé pour tester le workflow sans appeler le LLM."""
+
+    def __init__(self):
+        self.received_arguments = None
+        self.execution_result = WritingExecutionResult.model_construct()
+
+    def run(self, **kwargs):
+        self.received_arguments = kwargs
+        return self.execution_result
+
+
+def test_writing_workflow_run_integrates_with_writing_agent():
+    extraction = make_extraction_result()
+    fake_agent = FakeWritingAgent()
+
+    workflow = WritingWorkflow(
+        writing_agent=fake_agent
+    )
+
+    questions = [
+        {"identifier": "RQ1"},
+        {"identifier": "RQ2"},
+    ]
+
+    result = workflow.run(
+        extraction_result=extraction,
+        questions=questions,
+        objective="Study machine learning in software testing.",
+        max_retries=2,
+        max_revisions=3,
+        max_actions=8,
+    )
+
+    # Vérifier le résultat global
+    assert result.project_id == "PROJECT_01"
+    assert result.evidence_count == 2
+    assert result.source_paper_ids == [
+        "PAPER_01",
+        "PAPER_02",
+    ]
+
+    # Vérifier que le WritingAgent a bien été appelé
+    received = fake_agent.received_arguments
+
+    assert received is not None
+    assert received["objective"] == (
+        "Study machine learning in software testing."
+    )
+
+    # Vérifier les preuves transmises
+    assert len(received["evidence_catalog"]) == 2
+
+    assert received["evidence_catalog"][0]["id"] == (
+        "RQ1::PAPER_01::CHUNK_01"
+    )
+
+    # Vérifier les facettes transmises
+    assert received["available_facets_by_question"] == {
+        "RQ1": {"applications"},
+        "RQ2": {"techniques"},
+    }
+
+    # Vérifier les paramètres d'exécution
+    assert received["max_retries"] == 2
+    assert received["max_revisions"] == 3
+    assert received["max_actions"] == 8
+
+    # Vérifier que le résultat de l'agent est conservé
+    assert result.execution_result is fake_agent.execution_result
+
+
+def test_writing_workflow_rejects_empty_questions():
+    extraction = make_extraction_result()
+    fake_agent = FakeWritingAgent()
+
+    workflow = WritingWorkflow(fake_agent)
+
+    with pytest.raises(ValueError, match="Research Question"):
+        workflow.run(
+            extraction_result=extraction,
+            questions=[],
+            objective="Study machine learning.",
+        )
+
+
+def test_writing_workflow_rejects_empty_objective():
+    extraction = make_extraction_result()
+    fake_agent = FakeWritingAgent()
+
+    workflow = WritingWorkflow(fake_agent)
+
+    with pytest.raises(ValueError, match="objectif"):
+        workflow.run(
+            extraction_result=extraction,
+            questions=[
+                {"identifier": "RQ1"},
+                {"identifier": "RQ2"},
+            ],
+            objective="   ",
+        )
+
+
+def test_writing_workflow_rejects_unknown_extraction_question():
+    extraction = make_extraction_result()
+
+    with pytest.raises(ValueError, match="question inconnue"):
+        WritingWorkflow._build_evidence_catalog(
+            extraction_result=extraction,
+            required_question_ids={"RQ1"},
+        )

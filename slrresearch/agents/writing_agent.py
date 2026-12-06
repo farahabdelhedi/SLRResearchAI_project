@@ -186,6 +186,58 @@ class WritingAgent:
             normalized.append(evidence)
 
         return normalized
+    
+    @staticmethod
+    def _normalize_candidate_evidence_ids(
+        data: dict,
+        evidence_catalog: list[dict],
+    ) -> dict:
+        """
+        Corriger les différences de casse des identifiants
+        lorsque la correspondance est unique.
+
+        Les identifiants réellement absents du catalogue
+        restent inchangés et seront rejetés par la validation.
+        """
+
+        evidence_by_casefold = {}
+
+        for evidence in evidence_catalog:
+            evidence_id = evidence["id"]
+            key = evidence_id.casefold()
+
+            evidence_by_casefold.setdefault(key, []).append(
+                evidence_id
+            )
+
+        for step in data.get("steps", []):
+            normalized_ids = []
+
+            for evidence_id in step.get("evidence_ids", []):
+                matches = evidence_by_casefold.get(
+                    evidence_id.casefold(),
+                    [],
+                )
+
+                if evidence_id in {
+                    item["id"] for item in evidence_catalog
+                }:
+                    normalized_ids.append(evidence_id)
+
+                elif len(matches) == 1:
+                    normalized_ids.append(matches[0])
+
+                else:
+                    # Ne pas inventer ni deviner un identifiant.
+                    normalized_ids.append(evidence_id)
+
+            step["evidence_ids"] = list(dict.fromkeys(normalized_ids))
+
+        return data
+
+
+
+
 
     @staticmethod
     def _get_question_id(question) -> str:
@@ -245,22 +297,52 @@ class WritingAgent:
             candidate_number=candidate_number,
         )
 
-        data = self._invoke_json(
-            system_prompt=(
-                "Tu es un expert en méthodologie des revues "
-                "systématiques de littérature scientifique. "
-                "Respecte strictement le format JSON demandé."
-            ),
-            user_prompt=prompt,
+        system_prompt = (
+            "Tu es un expert en méthodologie des revues "
+            "systématiques de littérature scientifique. "
+            "Respecte strictement le format JSON demandé."
         )
+        allowed_evidence_ids = {
+            evidence["id"] for evidence in evidence_catalog
+        }
 
-        # Normaliser la réponse du LLM.
-        data = self._normalize_plan_data(data)
+        for attempt in range(2):
+            data = self._invoke_json(
+                system_prompt=system_prompt,
+                user_prompt=prompt,
+            )
 
-        # Valider le candidat avec Pydantic.
-        candidate = WritingPlanCandidate.model_validate(data)
+            data = self._normalize_plan_data(data)
+            data = self._normalize_candidate_evidence_ids(
+                data=data,
+                evidence_catalog=evidence_catalog,
+            )
+            candidate = WritingPlanCandidate.model_validate(data)
 
-        return candidate
+            unknown_evidence_ids = {
+                evidence_id
+                for step in candidate.steps
+                for evidence_id in step.evidence_ids
+                if evidence_id not in allowed_evidence_ids
+            }
+
+            if not unknown_evidence_ids or attempt == 1:
+                return candidate
+
+            prompt = f"""
+{prompt}
+
+CORRECTION REQUIRED:
+The previous candidate referenced evidence IDs that are not in the
+catalog: {json.dumps(sorted(unknown_evidence_ids), ensure_ascii=False)}.
+Rewrite the complete candidate using only these exact authorized IDs:
+{json.dumps(sorted(allowed_evidence_ids), ensure_ascii=False)}.
+Copy each ID exactly, character for character. Do not invent, shorten,
+or reconstruct evidence IDs. Keep all required research questions covered.
+Return only the required JSON object.
+"""
+
+        raise RuntimeError("La génération du candidat n'a pas abouti.")
 
     def _generate_candidates(
         self,
@@ -582,6 +664,10 @@ RÈGLES OBLIGATOIRES :
 
         # Normaliser également le candidat de replanning.
         data = self._normalize_plan_data(data)
+        data = self._normalize_candidate_evidence_ids(
+            data=data,
+            evidence_catalog=evidence_catalog,
+        )
 
         return WritingPlanCandidate.model_validate(data)
 
