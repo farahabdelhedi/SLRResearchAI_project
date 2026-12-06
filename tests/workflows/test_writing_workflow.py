@@ -11,8 +11,16 @@ from slrresearch.core.adaptive_rag.contracts import (
     ExtractionAgentResult,
 )
 from slrresearch.schemas.evidence_extraction import Chunk
+from slrresearch.schemas.research_question import ResearchQuestion
 import pytest
-from slrresearch.schemas.writing_plan import WritingExecutionResult
+from slrresearch.schemas.writing_plan import (
+    WritingExecutionResult,
+    WritingPlanCandidate,
+    WritingPlanMetrics,
+    WritingPlanStep,
+    WritingStepResult,
+)
+from slrresearch.agents.quality_agent import QualityAgent
 
 def make_extraction_result():
     chunk1 = Chunk(
@@ -252,3 +260,115 @@ def test_writing_workflow_rejects_unknown_extraction_question():
             extraction_result=extraction,
             required_question_ids={"RQ1"},
         )
+
+
+class FakeStructuredQualityModel:
+    def invoke(self, messages):
+        return {
+            "verdict": "ACCEPT",
+            "quality_score": 0.95,
+            "feedback": "The report is grounded.",
+            "findings": [],
+            "recommendation": "",
+        }
+
+
+class FakeQualityModel:
+    def with_structured_output(self, schema):
+        return FakeStructuredQualityModel()
+
+
+class WorkflowWritingAgent:
+    def run(self, **kwargs):
+        catalog = kwargs["evidence_catalog"]
+        question_ids = ["RQ1", "RQ2"]
+        sections = []
+        steps = []
+        for index, question_id in enumerate(question_ids):
+            evidence = next(
+                item for item in catalog
+                if item["question_id"] == question_id
+            )
+            step_id = f"S{index + 1}"
+            steps.append(
+                WritingPlanStep(
+                    id=step_id,
+                    question_ids=[question_id],
+                    objective=f"Answer {question_id}.",
+                    evidence_ids=[evidence["id"]],
+                )
+            )
+            sections.append(
+                WritingStepResult(
+                    step_id=step_id,
+                    status="success",
+                    content=f"{evidence['text']} [[{evidence['id']}]]",
+                    citations=[evidence["id"]],
+                )
+            )
+
+        return WritingExecutionResult(
+            status="completed",
+            plan=WritingPlanCandidate(
+                objective=kwargs["objective"],
+                steps=steps,
+            ),
+            plan_metrics=WritingPlanMetrics(
+                valid=True,
+                question_coverage=1.0,
+                evidence_coverage=1.0,
+                facet_coverage=1.0,
+                dependency_consistency=1.0,
+            ),
+            sections=sections,
+        )
+
+
+def test_quality_agent_accepts_writing_workflow_execution_context():
+    extraction = make_extraction_result()
+    questions = [
+        ResearchQuestion(
+            identifier="RQ1",
+            question="How is machine learning used in software testing?",
+        ),
+        ResearchQuestion(
+            identifier="RQ2",
+            question="How is deep learning used for defect prediction?",
+        ),
+    ]
+    writing_workflow = WritingWorkflow(WorkflowWritingAgent())
+    writing_result = writing_workflow.run(
+        extraction_result=extraction,
+        questions=questions,
+        objective="Study machine learning in software testing.",
+    )
+    evidence_catalog = WritingWorkflow._build_evidence_catalog(
+        extraction_result=extraction,
+        required_question_ids={"RQ1", "RQ2"},
+    )
+    quality_agent = QualityAgent(
+        model=FakeQualityModel(),
+        provider="test",
+    )
+
+    quality_result = quality_agent.evaluate(
+        report=writing_result.execution_result,
+        evidence_catalog=evidence_catalog,
+        questions=questions,
+        objective="Study machine learning in software testing.",
+        project_id=writing_result.project_id,
+        available_facets_by_question=WritingWorkflow._build_available_facets(
+            extraction_result=extraction,
+            required_question_ids={"RQ1", "RQ2"},
+        ),
+    )
+
+    assert quality_result.verdict == "ACCEPT"
+    assert quality_result.project_id == writing_result.project_id
+    assert quality_result.rq_coverage == 1.0
+    assert {
+        reference.evidence_id
+        for reference in quality_result.evidence_traceability
+    } == {
+        evidence["id"] for evidence in evidence_catalog
+    }

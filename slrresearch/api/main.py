@@ -1,8 +1,9 @@
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from slrresearch.config import Settings, build_model
+from slrresearch.agents.quality_agent import QualityAgent
 from slrresearch.agents.research_question_agent import ResearchQuestionAgent
 from slrresearch.workflows.research_question_workflow import (
     ResearchQuestionWorkflow,
@@ -22,22 +23,20 @@ from slrresearch.agents.llm_screening_agent import LLMScreeningAgent
 from slrresearch.agents.screening_agent import ScreeningAgent
 from slrresearch.schemas.screening import ScreeningCriteria
 from slrresearch.core.react.contracts import PaperRecord
-from pydantic import BaseModel, Field
 from slrresearch.agents.facet_generation_agent import (
     FacetGenerationAgent,
 )
 from slrresearch.schemas.research_question import ResearchQuestion
 from slrresearch.rag.embedding_factory import build_embedding_provider
 from slrresearch.rag.vector_store import QdrantVectorStore
-from slrresearch.workflows.extraction_workflow import (
-    ExtractionWorkflow,
-)
 from slrresearch.workflows.writing_workflow import (
     WritingWorkflow,
+    WritingWorkflowResult,
 )
 from slrresearch.schemas.download_eligibility import (
     DownloadEligibilityResult,
 )
+from slrresearch.schemas.quality import QualityReport
 from slrresearch.agents.writing_agent import WritingAgent
 from slrresearch.workflows.extraction_workflow import (
     ExtractionWorkflow,
@@ -138,6 +137,17 @@ class WritingWorkflowRequest(BaseModel):
     max_retries: int = Field(default=1, ge=0)
     max_revisions: int = Field(default=1, ge=0)
     max_actions: int = Field(default=10, ge=1)
+    include_quality: bool = Field(
+        default=False,
+        description=(
+            "Évaluer le résultat avec le QualityAgent après la rédaction. "
+            "Désactivé par défaut pour éviter un appel LLM supplémentaire."
+        ),
+    )
+
+
+class WritingExecutionResponse(WritingWorkflowResult):
+    quality_report: QualityReport | None = None
 
 
 
@@ -422,8 +432,13 @@ def execute_extraction(request: ExtractionWorkflowRequest):
 
 
 
-@app.post("/api/writing/execute")
+@app.post(
+    "/api/writing/execute",
+    response_model=WritingExecutionResponse,
+    response_model_exclude_none=True,
+)
 def execute_writing(request: WritingWorkflowRequest):
+    phase = "la rédaction"
     try:
         # 1. Reconstruire le résultat de l'extraction.
         extraction_result = ExtractionWorkflowResult.model_validate(
@@ -451,10 +466,45 @@ def execute_writing(request: WritingWorkflowRequest):
             max_actions=request.max_actions,
         )
 
-        # 5. Retourner le résultat.
-        return result.model_dump(mode="json")
+        # 5. Évaluer le résultat si demandé dans Swagger.
+        response = result.model_dump(mode="json")
+        if request.include_quality:
+            phase = "l'évaluation qualité"
+            required_question_ids = {
+                question.identifier for question in request.questions
+            }
+            quality_agent = QualityAgent(
+                model=model,
+                provider=settings.provider,
+            )
+            quality_report = quality_agent.evaluate(
+                report=result.execution_result,
+                evidence_catalog=WritingWorkflow._build_evidence_catalog(
+                    extraction_result=extraction_result,
+                    required_question_ids=required_question_ids,
+                ),
+                questions=request.questions,
+                objective=request.objective,
+                project_id=result.project_id,
+                available_facets_by_question=(
+                    WritingWorkflow._build_available_facets(
+                        extraction_result=extraction_result,
+                        required_question_ids=required_question_ids,
+                    )
+                ),
+            )
+            response["quality_report"] = quality_report.model_dump(
+                mode="json"
+            )
+
+        return response
 
     except ValueError as error:
+        if phase != "la rédaction":
+            raise HTTPException(
+                status_code=500,
+                detail=f"Erreur pendant {phase} : {str(error)}",
+            )
         raise HTTPException(
             status_code=400,
             detail=str(error),
@@ -463,5 +513,5 @@ def execute_writing(request: WritingWorkflowRequest):
     except Exception as error:
         raise HTTPException(
             status_code=500,
-            detail=f"Erreur pendant la rédaction : {str(error)}",
+            detail=f"Erreur pendant {phase} : {str(error)}",
         )

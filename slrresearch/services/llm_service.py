@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from time import perf_counter
 from typing import Any
 
+from pydantic import BaseModel
+
 
 @dataclass
 class LLMResponse:
@@ -59,6 +61,7 @@ def invoke_model(
     model: Any,
     messages: Any,
     provider: str = "demo",
+    output_schema: type[BaseModel] | None = None,
 ) -> LLMResponse:
     """
     Exécute un appel au modèle et retourne une réponse standardisée.
@@ -74,11 +77,21 @@ def invoke_model(
 
     started = perf_counter()
 
-    response = model.invoke(messages)
+    if output_schema is None:
+        response = model.invoke(messages)
+        content = str(response.content).strip()
+    else:
+        if not hasattr(model, "with_structured_output"):
+            raise TypeError(
+                "Le modèle ne prend pas en charge les sorties structurées."
+            )
+        response = model.with_structured_output(output_schema).invoke(
+            messages
+        )
+        structured_response = output_schema.model_validate(response)
+        content = structured_response.model_dump_json()
 
     latency = perf_counter() - started
-
-    content = str(response.content).strip()
 
     input_tokens, output_tokens, finish_reason = extract_metadata(
         response
