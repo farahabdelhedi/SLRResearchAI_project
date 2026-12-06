@@ -32,6 +32,9 @@ from slrresearch.rag.vector_store import QdrantVectorStore
 from slrresearch.workflows.extraction_workflow import (
     ExtractionWorkflow,
 )
+from slrresearch.workflows.writing_workflow import (
+    WritingWorkflow,
+)
 from slrresearch.schemas.download_eligibility import (
     DownloadEligibilityResult,
 )
@@ -120,6 +123,15 @@ class ExtractionWorkflowRequest(BaseModel):
     max_iterations: int = Field(default=3, ge=1, le=5)
     chunk_size: int = Field(default=400, gt=0)
     chunk_overlap: int = Field(default=80, ge=0)
+
+
+class WritingWorkflowRequest(BaseModel):
+    project_id: str = ""
+    questions: list[ResearchQuestion] = Field(min_length=1)
+    extraction_results: dict | list
+    paper_titles: dict[str, str] | None = None
+    top_k: int = Field(default=5, ge=1)
+    save: bool = False
 
 
 
@@ -400,4 +412,36 @@ def execute_extraction(request: ExtractionWorkflowRequest):
         raise HTTPException(
             status_code=500,
             detail=f"Erreur pendant l'extraction : {str(error)}",
+        )
+
+
+@app.post("/api/writing/execute")
+def execute_writing(request: WritingWorkflowRequest):
+    try:
+        writing_workflow = WritingWorkflow(
+            model=model,
+            provider=settings.provider,
+            top_k=request.top_k,
+        )
+
+        result = writing_workflow.run(
+            questions=request.questions,
+            extraction_results=request.extraction_results,
+            project_id=request.project_id,
+            paper_titles=request.paper_titles,
+            save=request.save,
+        )
+
+        return result.model_dump()
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        )
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erreur pendant la rédaction : {str(error)}",
         )
