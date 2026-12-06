@@ -1,222 +1,722 @@
-from __future__ import annotations
 
 import json
 import re
-from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from slrresearch.prompts.writing_prompts import (
-    build_writing_prompt,
-    build_writing_system_prompt,
+from slrresearch.core.writing_plan_executor import (
+    run_with_replanning,
+    select_best_plan,
 )
-from slrresearch.rag.embedding_provider import EmbeddingProvider
-from slrresearch.rag.writing_retriever import WritingRetriever
-from slrresearch.schemas.research_question import ResearchQuestion
-from slrresearch.schemas.writing import (
-    WritingChunk,
-    WritingLLMOutput,
-    WritingResult,
+
+from slrresearch.prompts.writing_planning_prompts import (
+    build_tot_planning_prompt,
 )
+
+from slrresearch.schemas.writing_plan import (
+    WritingPlanCandidate,
+    WritingPlanStep,
+    WritingStepResult,
+)
+
 from slrresearch.services.llm_service import invoke_model
-from slrresearch.validators.writing_validator import WritingValidator
 
 
 class WritingAgent:
     """
-    Agent autonome responsable de rédiger une synthèse scientifique structurée
-    pour chaque Research Question à partir des données d'extraction, avec
-    retrieval Top-K et validation stricte des preuves et provenances.
+    Agent responsable de la planification et de la rédaction
+    des sections d'une Systematic Literature Review.
+
+    Architecture :
+    1. Génération de trois plans candidats avec ToT.
+    2. Évaluation et sélection du meilleur plan.
+    3. Exécution séquentielle des étapes.
+    4. Observation des résultats.
+    5. Retry et replanning si nécessaire.
     """
 
     def __init__(
         self,
-        model: Any,
+        model,
         provider: str = "demo",
-        top_k: int = 5,
-        embedding_provider: EmbeddingProvider | None = None,
-        retriever: WritingRetriever | None = None,
-        validator: WritingValidator | None = None,
     ):
         self.model = model
         self.provider = provider
-        self.retriever = retriever or WritingRetriever(
-            top_k=top_k,
-            embedding_provider=embedding_provider,
-        )
-        self.validator = validator or WritingValidator()
+
+    # ========================================================
+    # 1. Helpers
+    # ========================================================
 
     @staticmethod
-    def _extract_json(content: str) -> dict[str, Any]:
-        """Extrait un objet JSON valide depuis la réponse textuelle du LLM."""
-        cleaned = re.sub(
+    def _extract_json(content: str) -> dict:
+        """Extraire un objet JSON depuis la réponse du LLM."""
+
+        content = content.strip()
+
+        content = re.sub(
             r"^```(?:json)?\s*",
             "",
-            content.strip(),
+            content,
             flags=re.IGNORECASE,
         )
-        cleaned = re.sub(r"\s*```$", "", cleaned)
+        content = re.sub(r"\s*```$", "", content)
 
-        start = cleaned.find("{")
-        end = cleaned.rfind("}")
+        start = content.find("{")
+        end = content.rfind("}")
 
-        if start < 0 or end < start:
+        if start == -1 or end == -1 or end < start:
             raise ValueError(
-                "Aucun objet JSON trouvé dans la réponse du Writing LLM."
+                "Le LLM n'a pas retourné un objet JSON valide."
             )
 
         try:
-            data = json.loads(cleaned[start : end + 1])
+            return json.loads(content[start:end + 1])
         except json.JSONDecodeError as error:
             raise ValueError(
-                "Le Writing LLM a retourné un JSON invalide."
+                "Impossible de parser la réponse JSON du LLM."
             ) from error
 
+    @staticmethod
+    def _normalize_plan_data(data: dict) -> dict:
+        """
+        Normaliser la réponse du LLM avant validation Pydantic.
+
+        Cette méthode garantit la compatibilité entre les noms
+        de champs générés par le LLM et le schéma WritingPlanCandidate.
+        """
+
         if not isinstance(data, dict):
-            raise ValueError("Le résultat JSON du Writing LLM doit être un objet.")
+            raise ValueError(
+                "Le candidat généré doit être un objet JSON."
+            )
+
+        # 1. Vérifier et normaliser les étapes.
+        steps = data.get("steps", [])
+
+        if not isinstance(steps, list):
+            raise ValueError(
+                "Le champ 'steps' doit être une liste."
+            )
+
+        for step in steps:
+
+            if not isinstance(step, dict):
+                raise ValueError(
+                    "Chaque étape du plan doit être un objet JSON."
+                )
+
+            # Compatibilité avec l'ancien nom de champ.
+            if "question_ids" not in step:
+                step["question_ids"] = step.pop(
+                    "research_question_ids",
+                    [],
+                )
+            else:
+                step.pop("research_question_ids", None)
+
+        # 2. Normaliser les champs qui doivent être des listes.
+        for field in (
+            "reasoning_summary",
+            "explored_alternatives",
+        ):
+
+            value = data.get(field, [])
+
+            if isinstance(value, str):
+                data[field] = [value]
+
+            elif value is None:
+                data[field] = []
+
+            elif not isinstance(value, list):
+                raise ValueError(
+                    f"Le champ '{field}' doit être une liste."
+                )
+
+        # 3. Le nombre d'appels est contrôlé par l'application.
+        data["llm_calls"] = 1
 
         return data
 
-    def _invoke_llm(
-        self,
-        research_question: str,
-        chunks: list[WritingChunk],
-        question_id: str,
-    ) -> WritingLLMOutput:
-        system_prompt = build_writing_system_prompt()
-        user_prompt = build_writing_prompt(
-            research_question=research_question,
-            chunks=chunks,
-            question_id=question_id,
+    @staticmethod
+    def _serialize(item):
+        """Convertir les objets Pydantic en dictionnaires."""
+
+        if hasattr(item, "model_dump"):
+            return item.model_dump(mode="json")
+
+        if isinstance(item, dict):
+            return item
+
+        raise TypeError(
+            f"Type de données non supporté : {type(item)}"
         )
 
-        messages = [
-            SystemMessage(content=system_prompt),
-            HumanMessage(content=user_prompt),
-        ]
+    @staticmethod
+    def _normalize_evidence_catalog(
+        evidence_catalog: list,
+    ) -> list[dict]:
+        """Normaliser et vérifier le catalogue des preuves."""
+
+        if not evidence_catalog:
+            raise ValueError(
+                "Le catalogue des preuves est vide."
+            )
+
+        normalized = []
+        seen_ids = set()
+
+        for item in evidence_catalog:
+
+            evidence = WritingAgent._serialize(item)
+
+            evidence_id = evidence.get("id")
+
+            if not evidence_id:
+                raise ValueError(
+                    "Chaque preuve doit posséder un identifiant 'id'."
+                )
+
+            if evidence_id in seen_ids:
+                raise ValueError(
+                    f"Identifiant de preuve dupliqué : {evidence_id}"
+                )
+
+            seen_ids.add(evidence_id)
+            normalized.append(evidence)
+
+        return normalized
+
+    @staticmethod
+    def _get_question_id(question) -> str:
+        """Récupérer l'identifiant d'une Research Question."""
+
+        if isinstance(question, dict):
+            identifier = question.get("identifier")
+        else:
+            identifier = getattr(question, "identifier", None)
+
+        if not identifier:
+            raise ValueError(
+                "Une Research Question ne possède pas d'identifiant."
+            )
+
+        return identifier
+
+    # ========================================================
+    # 2. LLM invocation
+    # ========================================================
+
+    def _invoke_json(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+    ) -> dict:
+        """Appeler le LLM et récupérer une réponse JSON."""
 
         response = invoke_model(
             model=self.model,
-            messages=messages,
+            messages=[
+                SystemMessage(content=system_prompt),
+                HumanMessage(content=user_prompt),
+            ],
             provider=self.provider,
         )
 
-        raw_data = self._extract_json(response.content)
-        return WritingLLMOutput.model_validate(raw_data)
+        return self._extract_json(response.content)
 
-    def _build_insufficient_result(
+    # ========================================================
+    # 3. ToT candidate generation
+    # ========================================================
+
+    def _generate_candidate(
         self,
-        question_id: str,
-        question_text: str,
-    ) -> WritingResult:
-        answer = (
-            "Les données extraites disponibles sont insuffisantes pour "
-            f"répondre de manière fiable à la question '{question_text}'. "
-            "Aucune preuve pertinente n'a été retrouvée dans les articles analysés."
+        objective: str,
+        questions: list,
+        evidence_catalog: list[dict],
+        candidate_number: int,
+    ) -> WritingPlanCandidate:
+        """Générer un candidat de plan avec une perspective ToT."""
+
+        prompt = build_tot_planning_prompt(
+            objective=objective,
+            questions=questions,
+            evidence_catalog=evidence_catalog,
+            candidate_number=candidate_number,
         )
-        llm_output = WritingLLMOutput(
-            synthetic_answer=answer,
-            insufficient_information=True,
-            similarities=[],
-            differences=[],
-            findings=[],
-            confidence=0.0,
+
+        data = self._invoke_json(
+            system_prompt=(
+                "Tu es un expert en méthodologie des revues "
+                "systématiques de littérature scientifique. "
+                "Respecte strictement le format JSON demandé."
+            ),
+            user_prompt=prompt,
         )
-        validation = self.validator.validate(
-            research_question=question_text,
-            llm_output=llm_output,
-            retrieved_chunks=[],
+
+        # Normaliser la réponse du LLM.
+        data = self._normalize_plan_data(data)
+
+        # Valider le candidat avec Pydantic.
+        candidate = WritingPlanCandidate.model_validate(data)
+
+        return candidate
+
+    def _generate_candidates(
+        self,
+        objective: str,
+        questions: list,
+        evidence_catalog: list[dict],
+    ) -> list[WritingPlanCandidate]:
+        """Générer les trois candidats ToT."""
+
+        candidates = []
+        errors = []
+
+        for candidate_number in range(1, 4):
+
+            try:
+                candidate = self._generate_candidate(
+                    objective=objective,
+                    questions=questions,
+                    evidence_catalog=evidence_catalog,
+                    candidate_number=candidate_number,
+                )
+
+                candidates.append(candidate)
+
+            except Exception as error:
+                errors.append(
+                    f"Candidat {candidate_number} : {str(error)}"
+                )
+
+        if not candidates:
+            raise ValueError(
+                "Impossible de générer un candidat ToT valide. "
+                + " | ".join(errors)
+            )
+
+        return candidates
+
+    # ========================================================
+    # 4. Writing prompt
+    # ========================================================
+
+    def _build_writing_prompt(
+        self,
+        step: WritingPlanStep,
+        selected_evidence: list[dict],
+        completed_results: dict[str, WritingStepResult],
+        questions_by_id: dict[str, dict],
+    ) -> str:
+        """Construire le prompt de rédaction d'une étape."""
+
+        relevant_questions = [
+            questions_by_id[question_id]
+            for question_id in step.question_ids
+            if question_id in questions_by_id
+        ]
+
+        previous_sections = {
+            step_id: result.model_dump(mode="json")
+            for step_id, result in completed_results.items()
+        }
+
+        return f"""
+Tu es un expert en rédaction scientifique et en
+Systematic Literature Reviews (SLR).
+
+Ta mission est de rédiger une section scientifique
+correspondant à une étape d'un plan de rédaction.
+
+OBJECTIF GLOBAL :
+{step.objective}
+
+RESEARCH QUESTIONS CONCERNÉES :
+{json.dumps(relevant_questions, ensure_ascii=False, indent=2)}
+
+FACETTES À COUVRIR :
+{json.dumps(step.required_facets, ensure_ascii=False, indent=2)}
+
+PREUVES SCIENTIFIQUES AUTORISÉES :
+{json.dumps(selected_evidence, ensure_ascii=False, indent=2)}
+
+SECTIONS DÉJÀ RÉDIGÉES :
+{json.dumps(previous_sections, ensure_ascii=False, indent=2)}
+
+CONSIGNES SCIENTIFIQUES :
+
+1. Rédige un texte académique clair, structuré et cohérent.
+2. Utilise uniquement les preuves fournies.
+3. Ne fabrique aucune information, statistique ou référence.
+4. Ne transforme pas une absence de preuve en conclusion scientifique.
+5. Distingue les résultats des interprétations.
+6. Utilise les sections précédentes uniquement pour assurer
+   la cohérence et éviter les répétitions.
+7. Chaque référence utilisée doit correspondre à un identifiant
+   présent dans les preuves autorisées.
+8. Insère les identifiants des preuves dans le texte sous
+   cette forme : [[IDENTIFIANT_PREUVE]].
+9. Couvre les facettes demandées lorsque les preuves le permettent.
+10. Si les preuves sont insuffisantes, indique précisément
+    les facettes qui ne peuvent pas être couvertes.
+
+FORMAT DE SORTIE OBLIGATOIRE :
+
+Retourne uniquement un objet JSON :
+
+{{
+    "step_id": "{step.id}",
+    "status": "success",
+    "content": "Texte scientifique rédigé...",
+    "citations": ["IDENTIFIANT_PREUVE"],
+    "covered_facets": ["facette couverte"],
+    "missing_facets": [],
+    "explanation": "Explication concise"
+}}
+
+Le champ status doit être l'une des valeurs :
+- success
+- insufficient_evidence
+- blocked
+
+Ne retourne aucun texte en dehors du JSON.
+"""
+
+    # ========================================================
+    # 5. Execute one writing step
+    # ========================================================
+
+    def _run_step(
+        self,
+        step: WritingPlanStep,
+        selected_evidence: list[dict],
+        completed_results: dict[str, WritingStepResult],
+        questions_by_id: dict[str, dict],
+    ) -> WritingStepResult:
+        """Rédiger une section et vérifier ses références."""
+
+        prompt = self._build_writing_prompt(
+            step=step,
+            selected_evidence=selected_evidence,
+            completed_results=completed_results,
+            questions_by_id=questions_by_id,
         )
-        return WritingResult(
-            question_id=question_id,
-            research_question=question_text,
-            synthetic_answer=llm_output.synthetic_answer,
-            findings=[],
-            similarities=[],
-            differences=[],
-            referenced_papers=[],
-            retrieved_chunks=[],
-            insufficient_information=True,
-            confidence=validation.confidence,
-            validation_status=validation.status,
-            validation_issues=validation.issues,
+
+        data = self._invoke_json(
+            system_prompt=(
+                "Tu es un rédacteur scientifique spécialisé "
+                "dans les revues systématiques de littérature. "
+                "Tu dois respecter les preuves fournies et "
+                "ne jamais inventer de citations."
+            ),
+            user_prompt=prompt,
         )
+
+        result = WritingStepResult.model_validate(data)
+
+        if result.step_id != step.id:
+            raise ValueError(
+                "L'identifiant de l'étape retournée est incorrect."
+            )
+
+        # Les citations autorisées proviennent des preuves
+        # sélectionnées et des sections précédentes.
+        allowed_citations = {
+            evidence["id"]
+            for evidence in selected_evidence
+        }
+
+        for previous_result in completed_results.values():
+            allowed_citations.update(previous_result.citations)
+
+        unknown_citations = (
+            set(result.citations) - allowed_citations
+        )
+
+        if unknown_citations:
+            raise ValueError(
+                "Le LLM a utilisé des références non autorisées : "
+                f"{unknown_citations}"
+            )
+
+        # Vérifier les marqueurs de citation dans le texte.
+        inline_citations = set(
+            re.findall(
+                r"\[\[([^\]]+)\]\]",
+                result.content,
+            )
+        )
+
+        unknown_inline_citations = (
+            inline_citations - allowed_citations
+        )
+
+        if unknown_inline_citations:
+            raise ValueError(
+                "Le texte contient des marqueurs de citation "
+                "non autorisés : "
+                f"{unknown_inline_citations}"
+            )
+
+        # Vérifier les facettes réellement couvertes.
+        expected_facets = set(step.required_facets)
+
+        covered_facets = (
+            set(result.covered_facets) & expected_facets
+        )
+
+        missing_facets = expected_facets - covered_facets
+
+        result.covered_facets = sorted(covered_facets)
+        result.missing_facets = sorted(missing_facets)
+
+        # Une étape ne peut pas être déclarée réussie
+        # si ses facettes obligatoires restent manquantes.
+        if (
+            result.status == "success"
+            and missing_facets
+        ):
+            result.status = "insufficient_evidence"
+
+        if (
+            result.status == "success"
+            and not result.content.strip()
+        ):
+            raise ValueError(
+                "Le LLM a retourné un contenu vide."
+            )
+
+        if (
+            result.status == "success"
+            and selected_evidence
+            and not result.citations
+        ):
+            raise ValueError(
+                "La section ne contient aucune référence "
+                "aux preuves fournies."
+            )
+
+        return result
+
+    # ========================================================
+    # 6. Replanning
+    # ========================================================
+
+    def _replan(
+        self,
+        objective: str,
+        questions: list,
+        evidence_catalog: list[dict],
+        current_plan: WritingPlanCandidate,
+        failed_step: WritingPlanStep,
+        completed_steps: set[str],
+        missing_facets: list[str],
+    ) -> WritingPlanCandidate:
+        """
+        Générer un nouveau plan en préservant les étapes terminées.
+
+        Le moteur d'exécution vérifiera ensuite que les étapes
+        terminées sont conservées sans modification.
+        """
+
+        locked_steps = [
+            step.model_dump(mode="json")
+            for step in current_plan.steps
+            if step.id in completed_steps
+        ]
+
+        base_prompt = build_tot_planning_prompt(
+            objective=objective,
+            questions=questions,
+            evidence_catalog=evidence_catalog,
+            candidate_number=1,
+        )
+
+        replanning_prompt = f"""
+{base_prompt}
+
+CONTEXTE DU REPLANNING :
+
+PLAN ACTUEL :
+{json.dumps(current_plan.model_dump(mode="json"), ensure_ascii=False, indent=2)}
+
+ÉTAPE QUI A ÉCHOUÉ :
+{json.dumps(failed_step.model_dump(mode="json"), ensure_ascii=False, indent=2)}
+
+ÉTAPES DÉJÀ TERMINÉES ET VERROUILLÉES :
+{json.dumps(locked_steps, ensure_ascii=False, indent=2)}
+
+IDENTIFIANTS DES ÉTAPES TERMINÉES :
+{json.dumps(sorted(completed_steps), ensure_ascii=False)}
+
+FACETTES NON COUVERTES :
+{json.dumps(missing_facets, ensure_ascii=False)}
+
+RÈGLES OBLIGATOIRES :
+
+1. Retourne un plan complet, pas uniquement les nouvelles étapes.
+2. Conserve exactement les étapes terminées.
+3. Ne modifie ni leur objectif, ni leurs preuves,
+   ni leurs facettes, ni leurs dépendances.
+4. Place toutes les étapes terminées au début du nouveau plan,
+   dans le même ordre.
+5. Réorganise uniquement les étapes qui ne sont pas terminées.
+6. Essaie de résoudre les facettes manquantes.
+7. Utilise uniquement les identifiants de preuves autorisés.
+8. Conserve la couverture de toutes les Research Questions.
+9. Utilise "question_ids" pour les identifiants des questions.
+10. "reasoning_summary" et "explored_alternatives"
+    doivent être des listes de chaînes.
+11. Retourne uniquement un objet JSON valide.
+"""
+
+        data = self._invoke_json(
+            system_prompt=(
+                "Tu es un expert en planification de rédaction "
+                "scientifique. Tu dois réparer un plan sans "
+                "modifier les étapes déjà exécutées."
+            ),
+            user_prompt=replanning_prompt,
+        )
+
+        # Normaliser également le candidat de replanning.
+        data = self._normalize_plan_data(data)
+
+        return WritingPlanCandidate.model_validate(data)
+
+    # ========================================================
+    # 7. Main execution
+    # ========================================================
 
     def run(
         self,
-        research_question: ResearchQuestion | str,
-        extraction_results: Any,
-        question_id: str | None = None,
-        top_k: int | None = None,
-        paper_titles: dict[str, str] | None = None,
-    ) -> WritingResult:
+        objective: str,
+        questions: list,
+        evidence_catalog: list[dict],
+        available_facets_by_question: dict[str, set[str]] | None = None,
+        max_retries: int = 1,
+        max_revisions: int = 1,
+        max_actions: int = 10,
+    ):
         """
-        Exécute le workflow complet du Writing Agent pour une Research Question :
-        1. Retrieve Top-K chunks
-        2. Analyze retrieved chunks & generate synthesis
-        3. Validate evidence and provenance
-        4. Return WritingResult
+        Exécuter le processus complet de rédaction d'une SLR.
+
+        Args:
+            objective:
+                Objectif global de la revue.
+
+            questions:
+                Research Questions approuvées.
+
+            evidence_catalog:
+                Preuves associées aux questions.
+
+            available_facets_by_question:
+                Facettes disponibles pour chaque question.
+
+            max_retries:
+                Nombre maximal de nouvelles tentatives par étape.
+
+            max_revisions:
+                Nombre maximal de replannings acceptés.
+
+            max_actions:
+                Nombre maximal de tentatives d'exécution.
         """
-        if isinstance(research_question, ResearchQuestion):
-            resolved_qid = question_id or research_question.identifier
-            question_text = research_question.question.strip()
-        else:
-            resolved_qid = (question_id or "RQ1").strip() or "RQ1"
-            question_text = str(research_question).strip()
 
-        if not question_text:
-            raise ValueError("La Research Question ne doit pas être vide.")
-
-        # 1. Retrieve Top-K chunks
-        retrieved_chunks = self.retriever.retrieve(
-            research_question=question_text,
-            extraction_results=extraction_results,
-            question_id=resolved_qid,
-            top_k=top_k,
-            paper_titles=paper_titles,
-        )
-
-        # 2. Aucun chunk pertinent -> réponse prudente sans appel LLM halluciné
-        if not retrieved_chunks:
-            return self._build_insufficient_result(
-                question_id=resolved_qid,
-                question_text=question_text,
+        if not objective or not objective.strip():
+            raise ValueError(
+                "L'objectif de la revue est obligatoire."
             )
 
-        # 3. Générer la synthèse scientifique avec le LLM
-        llm_output = self._invoke_llm(
-            research_question=question_text,
-            chunks=retrieved_chunks,
-            question_id=resolved_qid,
+        if not questions:
+            raise ValueError(
+                "Aucune Research Question n'a été fournie."
+            )
+
+        # 1. Normaliser les entrées.
+        evidence_catalog = self._normalize_evidence_catalog(
+            evidence_catalog
         )
 
-        # 4. Valider les preuves et les provenances
-        validation = self.validator.validate(
-            research_question=question_text,
-            llm_output=llm_output,
-            retrieved_chunks=retrieved_chunks,
+        questions_by_id = {}
+
+        for question in questions:
+
+            question_data = self._serialize(question)
+            question_id = self._get_question_id(question)
+
+            if question_id in questions_by_id:
+                raise ValueError(
+                    f"Research Question dupliquée : {question_id}"
+                )
+
+            questions_by_id[question_id] = question_data
+
+        required_question_ids = set(questions_by_id)
+
+        if available_facets_by_question is not None:
+            available_facets_by_question = {
+                question_id: set(facets)
+                for question_id, facets
+                in available_facets_by_question.items()
+            }
+
+        # 2. Générer les candidats ToT.
+        candidates = self._generate_candidates(
+            objective=objective,
+            questions=questions,
+            evidence_catalog=evidence_catalog,
         )
 
-        # 5. Extraire les références uniques des articles cités
-        seen_papers: set[str] = set()
-        referenced_papers: list[str] = []
-        for finding in llm_output.findings:
-            pid = finding.source.paper_id
-            if pid not in seen_papers:
-                seen_papers.add(pid)
-                referenced_papers.append(pid)
+        # 3. Sélectionner le meilleur plan valide.
+        best_plan, _ = select_best_plan(
+            candidates=candidates,
+            evidence_catalog=evidence_catalog,
+            required_question_ids=required_question_ids,
+            available_facets_by_question=available_facets_by_question,
+        )
 
-        return WritingResult(
-            question_id=resolved_qid,
-            research_question=question_text,
-            synthetic_answer=llm_output.synthetic_answer,
-            findings=llm_output.findings,
-            similarities=llm_output.similarities,
-            differences=llm_output.differences,
-            referenced_papers=referenced_papers,
-            retrieved_chunks=retrieved_chunks,
-            insufficient_information=llm_output.insufficient_information,
-            confidence=validation.confidence,
-            validation_status=validation.status,
-            validation_issues=validation.issues,
+        # 4. Préparer le StepRunner.
+        def step_runner(
+            step,
+            selected_evidence,
+            completed_results,
+        ):
+            return self._run_step(
+                step=step,
+                selected_evidence=selected_evidence,
+                completed_results=completed_results,
+                questions_by_id=questions_by_id,
+            )
+
+        # 5. Préparer le Replanner.
+        def replanner(
+            current_plan,
+            failed_step,
+            completed_steps,
+            missing_facets,
+        ):
+            return self._replan(
+                objective=objective,
+                questions=questions,
+                evidence_catalog=evidence_catalog,
+                current_plan=current_plan,
+                failed_step=failed_step,
+                completed_steps=completed_steps,
+                missing_facets=missing_facets,
+            )
+
+        # 6. Exécuter le plan avec observation et replanning.
+        return run_with_replanning(
+            plan=best_plan,
+            evidence_catalog=evidence_catalog,
+            required_question_ids=required_question_ids,
+            step_runner=step_runner,
+            replanner=replanner,
+            available_facets_by_question=available_facets_by_question,
+            max_retries=max_retries,
+            max_revisions=max_revisions,
+            max_actions=max_actions,
         )

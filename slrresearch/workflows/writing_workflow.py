@@ -1,182 +1,305 @@
-from __future__ import annotations
 
-from typing import Any
+from typing import Literal
+
+from pydantic import BaseModel, Field
 
 from slrresearch.agents.writing_agent import WritingAgent
-from slrresearch.rag.embedding_provider import EmbeddingProvider
-from slrresearch.repositories.writing_repository import WritingRepository
-from slrresearch.schemas.download_eligibility import DownloadEligibilityResult
-from slrresearch.schemas.research_question import ResearchQuestion
-from slrresearch.schemas.writing import (
-    ValidationStatus,
-    WritingResult,
-    WritingWorkflowResult,
+from slrresearch.schemas.writing_plan import WritingExecutionResult
+from slrresearch.workflows.extraction_workflow import (
+    ExtractionWorkflowResult,
 )
+
+
+class WritingWorkflowResult(BaseModel):
+    """Résultat global du processus de rédaction."""
+
+    project_id: str
+    execution_result: WritingExecutionResult
+    evidence_count: int = Field(ge=0)
+    source_paper_ids: list[str] = Field(default_factory=list)
 
 
 class WritingWorkflow:
     """
-    Orchestre l'intégration du Writing Agent dans le pipeline SLR :
-    Screening Agent -> Extraction Agent -> Writing Agent -> Quality Agent -> Final SLR Report.
+    Workflow responsable de l'orchestration de la rédaction.
+
+    Il réutilise les résultats de l'ExtractionWorkflow :
+    - passages récupérés ;
+    - Research Questions ;
+    - facettes associées à chaque question.
+
+    Il ne relance aucune recherche documentaire.
     """
 
-    def __init__(
-        self,
-        model: Any = None,
-        provider: str = "demo",
-        top_k: int = 5,
-        embedding_provider: EmbeddingProvider | None = None,
-        writing_agent: WritingAgent | None = None,
-        repository: WritingRepository | None = None,
-    ):
-        if writing_agent is None and model is None:
+    def __init__(self, writing_agent: WritingAgent):
+        self.writing_agent = writing_agent
+
+    # ========================================================
+    # 1. Build evidence catalog
+    # ========================================================
+
+    @staticmethod
+    def _build_evidence_catalog(
+        extraction_result: ExtractionWorkflowResult,
+        required_question_ids: set[str],
+    ) -> list[dict]:
+        """
+        Transformer les RetrievedChunk en catalogue de passages.
+
+        Chaque passage reçoit :
+        - un identifiant unique ;
+        - son Research Question ;
+        - son article source ;
+        - son identifiant de chunk ;
+        - sa page ;
+        - son texte ;
+        - sa provenance de récupération.
+        """
+
+        catalog = []
+        seen_ids = set()
+        questions_with_evidence = set()
+
+        for question_result in extraction_result.extraction_result.results:
+
+            question_id = question_result.question_id
+
+            if question_id not in required_question_ids:
+                raise ValueError(
+                    f"Résultat d'extraction associé à une "
+                    f"question inconnue : {question_id}"
+                )
+
+            for retrieved_item in question_result.retrieved_chunks:
+
+                chunk = retrieved_item.chunk
+
+                # L'identifiant est propre à une question.
+                # Un même chunk récupéré pour deux RQ constitue
+                # deux associations de preuve distinctes.
+                evidence_id = (
+                    f"{question_id}::"
+                    f"{chunk.paper_id}::"
+                    f"{chunk.chunk_id}"
+                )
+
+                if evidence_id in seen_ids:
+                    continue
+
+                seen_ids.add(evidence_id)
+
+                provenance = [
+                    item.model_dump(mode="json")
+                    for item in retrieved_item.provenance
+                ]
+
+                catalog.append(
+                    {
+                        "id": evidence_id,
+                        "question_id": question_id,
+                        "paper_id": chunk.paper_id,
+                        "chunk_id": chunk.chunk_id,
+                        "page": chunk.page,
+                        "text": chunk.text,
+                        "provenance": provenance,
+                        "evidence_type": "retrieved_chunk",
+                    }
+                )
+
+                questions_with_evidence.add(question_id)
+
+        missing_questions = (
+            required_question_ids - questions_with_evidence
+        )
+
+        if missing_questions:
             raise ValueError(
-                "Un modèle LLM ou un WritingAgent configuré est obligatoire."
+                "Aucun passage récupéré pour les Research "
+                f"Questions suivantes : {sorted(missing_questions)}. "
+                "La rédaction ne peut pas être lancée sans "
+                "passages sources."
             )
 
-        self.writing_agent = writing_agent or WritingAgent(
-            model=model,
-            provider=provider,
-            top_k=top_k,
-            embedding_provider=embedding_provider,
-        )
-        self.repository = repository
-
-    @staticmethod
-    def _resolve_paper_titles(
-        paper_titles: dict[str, str] | None,
-        download_result: DownloadEligibilityResult | None,
-    ) -> dict[str, str]:
-        resolved = dict(paper_titles or {})
-        if download_result is not None:
-            for paper in download_result.included_papers:
-                if paper.id and paper.title and paper.id not in resolved:
-                    resolved[paper.id] = paper.title
-        return resolved
-
-    @staticmethod
-    def _compute_overall_status(
-        results: list[WritingResult],
-    ) -> ValidationStatus:
-        statuses = {res.validation_status for res in results}
-        if "invalid" in statuses:
-            return "invalid"
-        if statuses == {"insufficient_evidence"}:
-            return "insufficient_evidence"
-        if "partial" in statuses or "insufficient_evidence" in statuses:
-            return "partial"
-        return "valid"
-
-    @staticmethod
-    def _build_markdown_report(
-        project_id: str,
-        results: list[WritingResult],
-    ) -> str:
-        lines: list[str] = []
-        title = (
-            f"# SLR Synthesis Report ({project_id})"
-            if project_id
-            else "# SLR Synthesis Report"
-        )
-        lines.append(title)
-        lines.append("")
-
-        for res in results:
-            lines.append(f"## {res.question_id}: {res.research_question}")
-            lines.append("")
-            lines.append(res.synthetic_answer)
-            lines.append("")
-
-            if res.similarities:
-                lines.append("### Similarities across studies")
-                for item in res.similarities:
-                    lines.append(f"- {item}")
-                lines.append("")
-
-            if res.differences:
-                lines.append("### Differences across studies")
-                for item in res.differences:
-                    lines.append(f"- {item}")
-                lines.append("")
-
-            if res.findings:
-                lines.append("### Verified Findings & Evidence")
-                for finding in res.findings:
-                    src = finding.source
-                    ref_parts = [src.paper_id]
-                    if src.article_title:
-                        ref_parts.append(src.article_title)
-                    if src.section:
-                        ref_parts.append(f"Section: {src.section}")
-                    ref_parts.append(f"p. {src.page}")
-                    ref = ", ".join(ref_parts)
-                    lines.append(
-                        f"- **{finding.statement}** ({ref}) — *\"{finding.evidence}\"*"
-                    )
-                lines.append("")
-
-            lines.append(
-                f"*Validation status: `{res.validation_status}` "
-                f"(confidence: {res.confidence:.2f})*"
+        if not catalog:
+            raise ValueError(
+                "Le catalogue de passages est vide."
             )
-            lines.append("")
 
-        return "\n".join(lines).strip()
+        return catalog
+
+    # ========================================================
+    # 2. Build available facets
+    # ========================================================
+
+    @staticmethod
+    def _build_available_facets(
+        extraction_result: ExtractionWorkflowResult,
+        required_question_ids: set[str],
+    ) -> dict[str, set[str]]:
+        """
+        Construire les facettes disponibles par Research Question.
+        """
+
+        available_facets = {}
+
+        for question_id, facets in (
+            extraction_result.facets_by_question.items()
+        ):
+
+            if question_id not in required_question_ids:
+                continue
+
+            available_facets[question_id] = {
+                facet.id for facet in facets
+            }
+
+        # Garantir la présence de chaque RQ dans le dictionnaire.
+        for question_id in required_question_ids:
+            available_facets.setdefault(question_id, set())
+
+        return available_facets
+
+    # ========================================================
+    # 3. Main workflow
+    # ========================================================
 
     def run(
         self,
-        questions: list[ResearchQuestion],
-        extraction_results: Any,
-        project_id: str = "",
-        paper_titles: dict[str, str] | None = None,
-        download_result: DownloadEligibilityResult | None = None,
-        save: bool = False,
+        extraction_result: ExtractionWorkflowResult,
+        questions: list,
+        objective: str,
+        max_retries: int = 1,
+        max_revisions: int = 1,
+        max_actions: int = 10,
     ) -> WritingWorkflowResult:
         """
-        Exécute la rédaction structurée pour toutes les Research Questions
-        à partir des résultats de l'Extraction Agent.
+        Exécuter le workflow complet de rédaction.
+
+        Args:
+            extraction_result:
+                Résultat du ExtractionWorkflow.
+
+            questions:
+                Research Questions approuvées.
+
+            objective:
+                Objectif global de la revue.
+
+            max_retries:
+                Nombre maximal de nouvelles tentatives par étape.
+
+            max_revisions:
+                Nombre maximal de replannings acceptés.
+
+            max_actions:
+                Nombre maximal de tentatives d'exécution.
         """
+
+        if not isinstance(
+            extraction_result,
+            ExtractionWorkflowResult,
+        ):
+            raise TypeError(
+                "extraction_result doit être un "
+                "ExtractionWorkflowResult."
+            )
+
+        if not objective or not objective.strip():
+            raise ValueError(
+                "L'objectif de la revue est obligatoire."
+            )
+
         if not questions:
             raise ValueError(
-                "Au moins une question de recherche est obligatoire pour la rédaction."
+                "Aucune Research Question n'a été fournie."
             )
 
-        question_ids = [q.identifier for q in questions]
-        if len(question_ids) != len(set(question_ids)):
+        if extraction_result.project_id is None:
             raise ValueError(
-                "Les identifiants des questions de recherche doivent être uniques."
+                "Le résultat d'extraction ne possède pas "
+                "de project_id."
             )
 
-        resolved_titles = self._resolve_paper_titles(
-            paper_titles=paper_titles,
-            download_result=download_result,
+        # --------------------------------------------
+        # 1. Identifier les Research Questions
+        # --------------------------------------------
+
+        required_question_ids = set()
+
+        for question in questions:
+
+            if isinstance(question, dict):
+                question_id = question.get("identifier")
+            else:
+                question_id = getattr(
+                    question,
+                    "identifier",
+                    None,
+                )
+
+            if not question_id:
+                raise ValueError(
+                    "Une Research Question ne possède pas "
+                    "d'identifiant."
+                )
+
+            if question_id in required_question_ids:
+                raise ValueError(
+                    f"Research Question dupliquée : {question_id}"
+                )
+
+            required_question_ids.add(question_id)
+
+        # --------------------------------------------
+        # 2. Construire le catalogue de passages
+        # --------------------------------------------
+
+        evidence_catalog = self._build_evidence_catalog(
+            extraction_result=extraction_result,
+            required_question_ids=required_question_ids,
         )
 
-        results: list[WritingResult] = [
-            self.writing_agent.run(
-                research_question=question,
-                extraction_results=extraction_results,
-                paper_titles=resolved_titles,
+        # --------------------------------------------
+        # 3. Récupérer les facettes disponibles
+        # --------------------------------------------
+
+        available_facets_by_question = (
+            self._build_available_facets(
+                extraction_result=extraction_result,
+                required_question_ids=required_question_ids,
             )
-            for question in questions
-        ]
-
-        overall_status = self._compute_overall_status(results)
-        report_markdown = self._build_markdown_report(
-            project_id=project_id,
-            results=results,
         )
 
-        workflow_result = WritingWorkflowResult(
-            project_id=project_id,
-            results=results,
-            report_markdown=report_markdown,
-            overall_validation_status=overall_status,
-            ready_for_quality_check=(overall_status != "invalid"),
+        # --------------------------------------------
+        # 4. Lancer le Writing Agent
+        # --------------------------------------------
+
+        execution_result = self.writing_agent.run(
+            objective=objective,
+            questions=questions,
+            evidence_catalog=evidence_catalog,
+            available_facets_by_question=(
+                available_facets_by_question
+            ),
+            max_retries=max_retries,
+            max_revisions=max_revisions,
+            max_actions=max_actions,
         )
 
-        if save and project_id.strip():
-            repo = self.repository or WritingRepository()
-            repo.save_result(project_id=project_id.strip(), result=workflow_result)
+        # --------------------------------------------
+        # 5. Construire le résultat final
+        # --------------------------------------------
 
-        return workflow_result
+        source_paper_ids = sorted(
+            {
+                evidence["paper_id"]
+                for evidence in evidence_catalog
+            }
+        )
+
+        return WritingWorkflowResult(
+            project_id=extraction_result.project_id,
+            execution_result=execution_result,
+            evidence_count=len(evidence_catalog),
+            source_paper_ids=source_paper_ids,
+        )

@@ -1,175 +1,141 @@
-import json
-from types import SimpleNamespace
 
-import pytest
-
+from slrresearch.workflows.writing_workflow import WritingWorkflow
+from slrresearch.workflows.extraction_workflow import (
+    ExtractionWorkflowResult,
+)
 from slrresearch.core.adaptive_rag.contracts import (
-    ExtractionAgentResult,
-    ExtractionResult,
+    EvidenceFacet,
     RetrievalProvenance,
     RetrievedChunk,
-)
-from slrresearch.core.react.contracts import PaperRecord
-from slrresearch.repositories.writing_repository import WritingRepository
-from slrresearch.schemas.download_eligibility import (
-    DownloadEligibilityResult,
-    FullTextEligibilityDecision,
-    PDFRetrievalResult,
-    PaperDownloadEligibilityResult,
+    ExtractionResult,
+    ExtractionAgentResult,
 )
 from slrresearch.schemas.evidence_extraction import Chunk
-from slrresearch.schemas.research_question import ResearchQuestion
-from slrresearch.workflows.writing_workflow import WritingWorkflow
 
 
-class SequencedFakeModel:
-    """Retourne successivement une réponse JSON par question."""
+def make_extraction_result():
+    chunk1 = Chunk(
+        paper_id="PAPER_01",
+        chunk_id="CHUNK_01",
+        page=2,
+        text="Machine learning is used for software testing.",
+    )
 
-    def __init__(self, payloads: list[dict]):
-        self.payloads = list(payloads)
+    chunk2 = Chunk(
+        paper_id="PAPER_02",
+        chunk_id="CHUNK_02",
+        page=5,
+        text="Deep learning improves defect prediction.",
+    )
 
-    def invoke(self, messages):
-        payload = self.payloads.pop(0)
-        return SimpleNamespace(
-            content=json.dumps(payload, ensure_ascii=False),
-            usage_metadata={"input_tokens": 50, "output_tokens": 40},
-            response_metadata={"finish_reason": "stop"},
-        )
+    provenance1 = RetrievalProvenance(
+        retriever="semantic",
+        query="machine learning software testing",
+        iteration=1,
+    )
 
+    provenance2 = RetrievalProvenance(
+        retriever="lexical",
+        query="deep learning defect prediction",
+        iteration=1,
+    )
 
-def test_writing_workflow_integrates_extraction_and_download_results(tmp_path):
-    questions = [
-        ResearchQuestion(
-            identifier="RQ1",
-            question="What architectures are used in Agentic AI in Education?",
-        ),
-        ResearchQuestion(
-            identifier="RQ2",
-            question="What evaluation metrics are reported across studies?",
-        ),
-    ]
-
-    download_result = DownloadEligibilityResult(
-        papers=[
-            PaperDownloadEligibilityResult(
-                paper_id="paper_1",
-                retrieval=PDFRetrievalResult(
-                    paper_id="paper_1",
-                    status="found",
-                ),
-                eligibility=FullTextEligibilityDecision(
-                    paper_id="paper_1",
-                    decision="include",
-                    confidence=0.95,
-                ),
-                status="completed",
+    result_rq1 = ExtractionResult(
+        question_id="RQ1",
+        question="How is machine learning used in software testing?",
+        retrieved_chunks=[
+            RetrievedChunk(
+                chunk=chunk1,
+                provenance=[provenance1],
             )
         ],
-        included_papers=[
-            PaperRecord(
-                id="paper_1",
-                title="Agentic AI Architectures for Education",
-                source="openalex",
+        covered_facets=["applications"],
+        missing_facets=[],
+        status="completed",
+    )
+
+    result_rq2 = ExtractionResult(
+        question_id="RQ2",
+        question="How is deep learning used for defect prediction?",
+        retrieved_chunks=[
+            RetrievedChunk(
+                chunk=chunk2,
+                provenance=[provenance2],
             )
         ],
+        covered_facets=["techniques"],
+        missing_facets=[],
+        status="completed",
     )
 
-    extraction_result = ExtractionAgentResult(
-        results=[
-            ExtractionResult(
-                question_id="RQ1",
-                question=questions[0].question,
-                retrieved_chunks=[
-                    RetrievedChunk(
-                        chunk=Chunk(
-                            paper_id="paper_1",
-                            chunk_id="paper_1_p3_c1",
-                            page=3,
-                            text="The system uses a multi-agent planner-tutor architecture.",
-                        ),
-                        provenance=[
-                            RetrievalProvenance(
-                                retriever="semantic",
-                                query="architectures agentic AI",
-                                iteration=1,
-                            )
-                        ],
-                    )
-                ],
-                status="completed",
-            ),
-            ExtractionResult(
-                question_id="RQ2",
-                question=questions[1].question,
-                retrieved_chunks=[],
-                status="abstained",
-            ),
-        ]
+    facet_rq1 = EvidenceFacet(
+        id="applications",
+        label="Applications",
+        keywords=["application"],
+        query_hint="Applications of machine learning",
     )
 
-    model = SequencedFakeModel(
-        [
-            {
-                "synthetic_answer": "Studies use a multi-agent planner-tutor architecture.",
-                "insufficient_information": False,
-                "similarities": ["Multi-agent coordination is emphasized."],
-                "differences": [],
-                "findings": [
-                    {
-                        "statement": "A multi-agent planner-tutor architecture is employed.",
-                        "theme": "Architecture",
-                        "evidence": "The system uses a multi-agent planner-tutor architecture.",
-                        "source": {
-                            "paper_id": "paper_1",
-                            "chunk_id": "paper_1_p3_c1",
-                            "article_title": "Agentic AI Architectures for Education",
-                            "section": "",
-                            "page": 3,
-                        },
-                    }
-                ],
-                "confidence": 0.9,
-            }
-        ]
+    facet_rq2 = EvidenceFacet(
+        id="techniques",
+        label="Techniques",
+        keywords=["technique"],
+        query_hint="Deep learning techniques",
     )
 
-    repo = WritingRepository(storage_dir=tmp_path)
-    workflow = WritingWorkflow(model=model, top_k=5, repository=repo)
-
-    report = workflow.run(
-        questions=questions,
-        extraction_results=extraction_result,
-        project_id="slr_proj_1",
-        download_result=download_result,
-        save=True,
-    )
-
-    assert report.project_id == "slr_proj_1"
-    assert len(report.results) == 2
-    assert report.results[0].validation_status == "valid"
-    assert report.results[1].validation_status == "insufficient_evidence"
-    assert report.overall_validation_status == "partial"
-    assert report.ready_for_quality_check is True
-    assert "Agentic AI Architectures for Education" in report.report_markdown
-    assert (tmp_path / "slr_proj_1.json").exists()
-
-
-def test_writing_workflow_rejects_empty_or_duplicate_questions():
-    workflow = WritingWorkflow(model=SequencedFakeModel([]))
-
-    with pytest.raises(ValueError, match="Au moins une question"):
-        workflow.run(questions=[], extraction_results=[])
-
-    dup_questions = [
-        ResearchQuestion(
-            identifier="RQ1",
-            question="What architectures are used in Agentic AI in Education?",
+    return ExtractionWorkflowResult(
+        project_id="PROJECT_01",
+        processed_papers=["PAPER_01", "PAPER_02"],
+        total_chunks=2,
+        facets_by_question={
+            "RQ1": [facet_rq1],
+            "RQ2": [facet_rq2],
+        },
+        extraction_result=ExtractionAgentResult(
+            results=[result_rq1, result_rq2]
         ),
-        ResearchQuestion(
-            identifier="RQ1",
-            question="What datasets are used in Agentic AI in Education?",
-        ),
-    ]
+    )
 
-    with pytest.raises(ValueError, match="uniques"):
-        workflow.run(questions=dup_questions, extraction_results=[])
+
+def test_build_evidence_catalog():
+    extraction = make_extraction_result()
+
+    catalog = WritingWorkflow._build_evidence_catalog(
+        extraction_result=extraction,
+        required_question_ids={"RQ1", "RQ2"},
+    )
+
+    assert len(catalog) == 2
+
+    assert catalog[0]["id"] == "RQ1::PAPER_01::CHUNK_01"
+    assert catalog[0]["question_id"] == "RQ1"
+    assert catalog[0]["paper_id"] == "PAPER_01"
+    assert catalog[0]["page"] == 2
+
+    assert catalog[1]["id"] == "RQ2::PAPER_02::CHUNK_02"
+    assert catalog[1]["question_id"] == "RQ2"
+
+
+def test_build_available_facets():
+    extraction = make_extraction_result()
+
+    facets = WritingWorkflow._build_available_facets(
+        extraction_result=extraction,
+        required_question_ids={"RQ1", "RQ2"},
+    )
+
+    assert facets == {
+        "RQ1": {"applications"},
+        "RQ2": {"techniques"},
+    }
+
+
+def test_catalog_preserves_retrieval_provenance():
+    extraction = make_extraction_result()
+
+    catalog = WritingWorkflow._build_evidence_catalog(
+        extraction_result=extraction,
+        required_question_ids={"RQ1", "RQ2"},
+    )
+
+    assert catalog[0]["provenance"][0]["retriever"] == "semantic"
+    assert catalog[1]["provenance"][0]["retriever"] == "lexical"

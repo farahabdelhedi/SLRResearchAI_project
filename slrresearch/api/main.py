@@ -38,6 +38,11 @@ from slrresearch.workflows.writing_workflow import (
 from slrresearch.schemas.download_eligibility import (
     DownloadEligibilityResult,
 )
+from slrresearch.agents.writing_agent import WritingAgent
+from slrresearch.workflows.extraction_workflow import (
+    ExtractionWorkflow,
+    ExtractionWorkflowResult,
+)
 
 app = FastAPI(
     title="SLRResearchAI API",
@@ -126,12 +131,13 @@ class ExtractionWorkflowRequest(BaseModel):
 
 
 class WritingWorkflowRequest(BaseModel):
-    project_id: str = ""
+    objective: str = Field(min_length=1)
     questions: list[ResearchQuestion] = Field(min_length=1)
-    extraction_results: dict | list
-    paper_titles: dict[str, str] | None = None
-    top_k: int = Field(default=5, ge=1)
-    save: bool = False
+    extraction_result: dict
+
+    max_retries: int = Field(default=1, ge=0)
+    max_revisions: int = Field(default=1, ge=0)
+    max_actions: int = Field(default=10, ge=1)
 
 
 
@@ -415,24 +421,38 @@ def execute_extraction(request: ExtractionWorkflowRequest):
         )
 
 
+
 @app.post("/api/writing/execute")
 def execute_writing(request: WritingWorkflowRequest):
     try:
-        writing_workflow = WritingWorkflow(
+        # 1. Reconstruire le résultat de l'extraction.
+        extraction_result = ExtractionWorkflowResult.model_validate(
+            request.extraction_result
+        )
+
+        # 2. Initialiser le Writing Agent.
+        writing_agent = WritingAgent(
             model=model,
             provider=settings.provider,
-            top_k=request.top_k,
         )
 
+        # 3. Initialiser le Writing Workflow.
+        writing_workflow = WritingWorkflow(
+            writing_agent=writing_agent,
+        )
+
+        # 4. Exécuter la rédaction.
         result = writing_workflow.run(
+            extraction_result=extraction_result,
             questions=request.questions,
-            extraction_results=request.extraction_results,
-            project_id=request.project_id,
-            paper_titles=request.paper_titles,
-            save=request.save,
+            objective=request.objective,
+            max_retries=request.max_retries,
+            max_revisions=request.max_revisions,
+            max_actions=request.max_actions,
         )
 
-        return result.model_dump()
+        # 5. Retourner le résultat.
+        return result.model_dump(mode="json")
 
     except ValueError as error:
         raise HTTPException(
