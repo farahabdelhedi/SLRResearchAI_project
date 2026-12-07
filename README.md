@@ -31,7 +31,7 @@ The project follows a modular and extensible architecture. Each agent can be dev
 | Information Extraction Agent | Extract structured information from eligible studies | Planned |
 | Writing Agent | Assist in generating the SLR document | Planned |
 | Quality Agent | Evaluate the quality and consistency of the review | Planned |
-| Central Orchestrator | Coordinate agents and manage shared workflow state | Planned |
+| Central Orchestrator | Coordinate agents and manage shared workflow state | Implemented (Swagger API) |
 
 ## Current Workflow
 
@@ -195,6 +195,19 @@ Open the Swagger documentation:
 
 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
+### Testing the Supervisor–Workers orchestrator
+
+Use the `/api/orchestration` endpoints in Swagger:
+
+1. `POST /api/orchestration/start` with a project ID, topic, objective, and optional run limits.
+2. Inspect the returned questions and session ID. Submit the research-question decision with `POST /api/orchestration/{session_id}/questions/review`.
+3. Call `POST /api/orchestration/{session_id}/resume`. The workflow runs until its next human review or completion.
+4. Approve or reject generated criteria with `POST /api/orchestration/{session_id}/criteria/review`, then resume.
+5. If screening or full-text eligibility returns a review queue, submit a decision for every queued paper to the corresponding `/screening/review` or `/eligibility/review` endpoint, then resume.
+6. Use `GET /api/orchestration/{session_id}` to inspect the state, worker results, decisions, and human-review history.
+
+The orchestration session store is in memory. Run one API process for this local test; restarting the server loses active orchestration sessions. Search uses external bibliographic sources, PDF eligibility may download files, and RAG requires a reachable Qdrant service and a configured embedding provider. The API does not expose a human override for a Quality `ESCALATE` verdict.
+
 ## Running Tests
 
 Run the complete automated test suite from the project root:
@@ -203,7 +216,7 @@ Run the complete automated test suite from the project root:
 python -m pytest
 ```
 
-The current development test suite contains **136 passing tests**.
+The tests that call a real LLM or Qdrant require those services to be available.
 
 To run a specific test file:
 
@@ -220,9 +233,9 @@ SLRResearchAI follows several architectural principles:
 - **Structured communication:** Pydantic models define clear input and output contracts.
 - **Controlled execution:** The ReAct engine uses an authorized tool registry.
 - **Human-in-the-loop:** Researchers retain control over research question approval and can review uncertain screening and eligibility decisions.
-- **Extensibility:** The architecture supports adding specialized agents and future orchestration.
+- **Extensibility:** The Supervisor–Workers orchestrator coordinates specialized agents through a shared workflow state.
 
-Agents are designed to communicate through structured inputs and outputs. A central orchestrator and shared workflow state are planned to coordinate the complete process.
+Agents are designed to communicate through structured inputs and outputs. A central orchestrator and shared workflow state coordinate the workflow through the API.
 
 ## Roadmap
 
@@ -247,8 +260,8 @@ Agents are designed to communicate through structured inputs and outputs. A cent
 - [ ] RAG-based information extraction
 - [ ] Writing Agent
 - [ ] Quality Agent
-- [ ] Central Orchestrator and shared workflow state
-- [ ] Full multi-agent integration
+- [x] Central Orchestrator and shared workflow state
+- [x] Supervisor–Workers multi-agent integration
 - [ ] Web user interface
 
 ## Project Goal
