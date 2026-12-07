@@ -3,6 +3,10 @@ from pydantic import BaseModel, Field
 
 from slrresearch.core.adaptive_rag.contracts import EvidenceFacet
 from slrresearch.schemas.research_question import ResearchQuestion
+from slrresearch.services.structured_output import (
+    invoke_structured_output,
+    output_repair_policy,
+)
 
 
 class QuestionFacetGroup(BaseModel):
@@ -27,9 +31,7 @@ class FacetGenerationAgent:
     """
 
     def __init__(self, model):
-        self.model = model.with_structured_output(
-            FacetGenerationOutput
-        )
+        self.model = model
 
     def run(
         self,
@@ -129,68 +131,78 @@ IMPORTANT INSTRUCTIONS:
 Return the structured output only.
 """
 
-        # 4. Invoke LLM once for all questions
-        output = self.model.invoke(prompt)
-
-        # 5. Validate generated question groups
         expected_ids = set(question_ids)
 
-        received_ids = [
-            group.question_id
-            for group in output.groups
-        ]
+        def validate_output(output: FacetGenerationOutput) -> None:
+            received_ids = [
+                group.question_id
+                for group in output.groups
+            ]
 
-        if len(received_ids) != len(set(received_ids)):
-            raise ValueError(
-                "Le LLM a retourné plusieurs groupes pour une même question."
+            if len(received_ids) != len(set(received_ids)):
+                raise ValueError(
+                    "Le LLM a retourné plusieurs groupes pour une "
+                    "même question."
+                )
+
+            received_set = set(received_ids)
+
+            unknown_ids = received_set - expected_ids
+            missing_ids = expected_ids - received_set
+
+            if unknown_ids:
+                raise ValueError(
+                    f"Identifiants de questions inconnus : {unknown_ids}"
+                )
+
+            if missing_ids:
+                raise ValueError(
+                    f"Questions sans facettes générées : {missing_ids}"
+                )
+
+            for group in output.groups:
+                facet_ids = [
+                    facet.id for facet in group.facets
+                ]
+
+                if len(facet_ids) != len(set(facet_ids)):
+                    raise ValueError(
+                        f"IDs de facettes dupliqués pour "
+                        f"{group.question_id}."
+                    )
+
+                for facet in group.facets:
+                    if not facet.keywords:
+                        raise ValueError(
+                            f"La facette {facet.id} ne contient aucun "
+                            "mot-clé."
+                        )
+
+                    if not facet.label.strip():
+                        raise ValueError(
+                            f"La facette {facet.id} possède un label vide."
+                        )
+
+                    if not facet.query_hint.strip():
+                        raise ValueError(
+                            f"La facette {facet.id} possède un "
+                            "query_hint vide."
+                        )
+
+        # 4. Invoke and validate, with one bounded repair for invalid output.
+        with output_repair_policy(True):
+            output = invoke_structured_output(
+                model=self.model,
+                messages=prompt,
+                output_schema=FacetGenerationOutput,
+                output_validator=validate_output,
+                repair_all_validation_errors=True,
             )
 
-        received_set = set(received_ids)
-
-        unknown_ids = received_set - expected_ids
-        missing_ids = expected_ids - received_set
-
-        if unknown_ids:
-            raise ValueError(
-                f"Identifiants de questions inconnus : {unknown_ids}"
-            )
-
-        if missing_ids:
-            raise ValueError(
-                f"Questions sans facettes générées : {missing_ids}"
-            )
-
-        # 6. Build facets_by_question
+        # 5. Build facets_by_question from the validated output.
         facets_by_question = {}
 
         for group in output.groups:
-
-            facet_ids = [
-                facet.id for facet in group.facets
-            ]
-
-            if len(facet_ids) != len(set(facet_ids)):
-                raise ValueError(
-                    f"IDs de facettes dupliqués pour {group.question_id}."
-                )
-
-            for facet in group.facets:
-
-                if not facet.keywords:
-                    raise ValueError(
-                        f"La facette {facet.id} ne contient aucun mot-clé."
-                    )
-
-                if not facet.label.strip():
-                    raise ValueError(
-                        f"La facette {facet.id} possède un label vide."
-                    )
-
-                if not facet.query_hint.strip():
-                    raise ValueError(
-                        f"La facette {facet.id} possède un query_hint vide."
-                    )
-
             facets_by_question[group.question_id] = group.facets
 
         return facets_by_question

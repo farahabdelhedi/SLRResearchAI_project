@@ -1,11 +1,9 @@
 
-import json
-
 from slrresearch.prompts.screening_criteria_prompts import (
     build_screening_criteria_prompt,
 )
 from slrresearch.schemas.screening import ScreeningCriteria
-from slrresearch.services.llm_service import invoke_model
+from slrresearch.services.structured_output import invoke_structured_output
 
 
 class CriteriaGenerationAgent:
@@ -29,30 +27,9 @@ class CriteriaGenerationAgent:
             approved_questions=approved_questions,
         )
 
-        response = invoke_model(
+        return invoke_structured_output(
             model=self.model,
             messages=prompt,
+            output_schema=ScreeningCriteria,
             provider=self.provider,
         )
-
-        if hasattr(response, "content"):
-            response = response.content
-
-        if not isinstance(response, str):
-            raise ValueError("La réponse du LLM doit être une chaîne de caractères.")
-
-        content = response.strip()
-
-        # Supprimer les éventuelles balises Markdown JSON.
-        if content.startswith("```"):
-            content = content.replace("```json", "", 1)
-            content = content.replace("```", "").strip()
-
-        try:
-            data = json.loads(content)
-        except json.JSONDecodeError as exc:
-            raise ValueError(
-                "Le LLM n'a pas retourné un JSON valide pour les critères."
-            ) from exc
-
-        return ScreeningCriteria.model_validate(data)

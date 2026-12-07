@@ -1,0 +1,67 @@
+{
+  "state": {
+    "session_id": "6ad3dcfa-a08a-4357-8380-cb93aebc9c1d",
+    "project_id": "test-project",
+    "topic": "Large language models in systematic reviews",
+    "objective": "Evaluate their use in evidence synthesis",
+    "context": "",
+    "status": "waiting_for_human",
+    "current_step": "screening_criteria",
+    "next_step": null,
+    "research_question_outcome": null,
+    "generated_questions": [],
+    "validated_questions": [],
+    "modified_questions": [],
+    "approved_questions": [],
+    "human_question_approval": "pending",
+    "question_rejection_reason": null,
+    "screening_criteria": {
+      "inclusion_criteria": [
+        "Studies use language models."
+      ],
+      "exclusion_criteria": [
+        "Studies do not concern evidence synthesis."
+      ],
+      "inclusion_terms": [],
+      "exclusion_terms": []
+    },
+    "human_criteria_approval": "approved",
+    "query_construction": null,
+    "search_state": null,
+    "screening_result": null,
+    "download_eligibility": null,
+    "extraction_result": null,
+    "evidence_catalog": [],
+    "facets_by_question": {},
+    "retrieved_chunks": [],
+    "writing_result": null,
+    "quality_report": null,
+    "completed_steps": [],
+    "failed_steps": [],
+    "execution_history": [],
+    "supervisor_decisions": [],
+    "execution_attempts": [],
+    "human_review_history": [
+      {
+        "step": "screening_criteria",
+        "decision": "approved",
+        "subject_id": null,
+        "reason": "",
+        "created_at": "2026-12-07T19:56:09.624657Z"
+      }
+    ],
+    "revision_history": [],
+    "retry_counts": {},
+    "revision_count": 0,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "error": null,
+    "errors": [],
+    "output_validation_issue": null,
+    "final_result": null,
+    "created_at": "2026-12-07T19:56:09.616103Z",
+    "updated_at": "2026-12-07T19:56:09.624657Z"
+  },
+  "config": {},
+  "saved_at": "2026-12-07T19:56:09.625381Z"
+}

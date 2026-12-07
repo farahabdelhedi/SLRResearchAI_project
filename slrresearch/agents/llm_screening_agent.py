@@ -1,8 +1,6 @@
 
-import json
-import re
-
 from langchain_core.messages import HumanMessage
+from pydantic import ValidationError
 
 from slrresearch.prompts.llm_screening_prompts import (
     build_llm_screening_prompt,
@@ -15,7 +13,10 @@ from slrresearch.schemas.screening import (
 
 from slrresearch.core.react.contracts import PaperRecord
 
-from slrresearch.services.llm_service import invoke_model
+from slrresearch.services.structured_output import (
+    StructuredOutputValidationError,
+    invoke_structured_output,
+)
 
 
 class LLMScreeningAgent:
@@ -48,55 +49,19 @@ class LLMScreeningAgent:
 
         # 2. Envoyer le prompt au LLM.
         try:
-            response = invoke_model(
+            decision = invoke_structured_output(
                 model=self.model,
                 messages=[
                     HumanMessage(content=prompt)
                 ],
+                output_schema=LLMScreeningDecision,
                 provider=self.provider,
             )
+        except (StructuredOutputValidationError, ValidationError):
+            raise
         except Exception as error:
             raise RuntimeError(
                 f"Échec de l'analyse LLM de l'article {paper.id}."
-            ) from error
-
-        # 3. Récupérer le contenu de la réponse.
-        content = response.content.strip()
-
-        
-        # 4. Nettoyer et extraire le JSON de la réponse.
-        content = re.sub(
-            r"^```(?:json)?\s*",
-            "",
-            content,
-            flags=re.IGNORECASE,
-        )
-        content = re.sub(r"\s*```$", "", content)
-
-        # 5. Extraire le JSON même si le LLM ajoute du texte autour.
-        try:
-            json_start = content.find("{")
-
-            if json_start == -1:
-                raise ValueError("Aucun objet JSON trouvé dans la réponse.")
-
-            data, _ = json.JSONDecoder().raw_decode(
-                content[json_start:]
-            )
-
-        except (json.JSONDecodeError, ValueError) as error:
-            raise ValueError(
-                "Le LLM a retourné un JSON invalide."
-            ) from error
-
-
-        # 6. Vérifier et valider la structure Pydantic.
-        try:
-            decision = LLMScreeningDecision.model_validate(data)
-        except Exception as error:
-            raise ValueError(
-                "La décision retournée par le LLM "
-                "ne respecte pas le schéma attendu."
             ) from error
 
         # 7. Vérifier que la décision concerne le bon article.

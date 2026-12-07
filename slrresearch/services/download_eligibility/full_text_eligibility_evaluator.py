@@ -1,16 +1,14 @@
 
-import json
-import re
-
-from pydantic import ValidationError
-
 from slrresearch.prompts.full_text_eligibility_prompts import (
     build_full_text_eligibility_prompt,
 )
 from slrresearch.schemas.download_eligibility import (
     FullTextEligibilityDecision,
 )
-from slrresearch.services.llm_service import invoke_model
+from slrresearch.services.structured_output import (
+    invoke_structured_output,
+    output_repair_policy,
+)
 
 
 class FullTextEligibilityEvaluator:
@@ -47,50 +45,21 @@ class FullTextEligibilityEvaluator:
             exclusion_criteria=exclusion_criteria,
         )
 
-        response = invoke_model(
-            model=self.model,
-            messages=messages,
-            provider=self.provider,
-        )
+        def validate_decision(
+            decision: FullTextEligibilityDecision,
+        ) -> None:
+            if decision.paper_id != paper_id:
+                raise ValueError(
+                    "L'identifiant de l'article retourné par le LLM "
+                    "ne correspond pas à l'article évalué."
+                )
 
-        content = self._clean_json_response(response.content)
-
-        try:
-            data = json.loads(content)
-        except json.JSONDecodeError as exc:
-            raise ValueError(
-                "Le LLM n'a pas retourné un JSON valide."
-            ) from exc
-
-        try:
-            decision = FullTextEligibilityDecision.model_validate(data)
-        except ValidationError as exc:
-            raise ValueError(
-                "La décision retournée par le LLM ne respecte pas "
-                "le schéma FullTextEligibilityDecision."
-            ) from exc
-
-        if decision.paper_id != paper_id:
-            raise ValueError(
-                "L'identifiant de l'article retourné par le LLM "
-                "ne correspond pas à l'article évalué."
+        with output_repair_policy(True):
+            return invoke_structured_output(
+                model=self.model,
+                messages=messages,
+                output_schema=FullTextEligibilityDecision,
+                provider=self.provider,
+                output_validator=validate_decision,
+                repair_all_validation_errors=True,
             )
-
-        return decision
-
-    @staticmethod
-    def _clean_json_response(content: str) -> str:
-        """
-        Retire les éventuelles balises Markdown autour du JSON.
-        """
-        content = content.strip()
-
-        content = re.sub(
-            r"^```(?:json)?\s*",
-            "",
-            content,
-            flags=re.IGNORECASE,
-        )
-        content = re.sub(r"\s*```$", "", content)
-
-        return content.strip()

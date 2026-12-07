@@ -1,0 +1,487 @@
+{
+  "state": {
+    "session_id": "55e43a0e-53aa-4aaf-ba63-eef6ef340e18",
+    "project_id": "0b86b16f-848f-4f45-b9c4-d5d13c5026cc",
+    "topic": "Deep Learning and Computer Vision Techniques for Medical Image Analysis and Disease Detection",
+    "objective": "Analyze recent advances in deep learning and computer vision techniques for medical image analysis and disease detection. Identify the most commonly used architectures, including Convolutional Neural Networks (CNNs), Vision Transformers (ViTs), and hybrid models. Evaluate their performance in medical image classification, segmentation, and abnormality detection. Compare their accuracy, robustness, interpretability, and generalization capabilities across different medical imaging modalities.",
+    "context": "Focus on peer-reviewed scientific publications published between 2020 and 2026 in Artificial Intelligence, Medical Imaging, and Biomedical Engineering. Include studies using MRI, CT scans, X-rays, and ultrasound images. Consider datasets, evaluation metrics such as Accuracy, Precision, Recall, F1-score, and AUC. Prioritize experimental studies that compare deep learning architectures and discuss challenges related to data quality, class imbalance, model explainability, and clinical deployment.",
+    "status": "failed",
+    "current_step": "query_construction",
+    "next_step": null,
+    "research_question_outcome": {
+      "status": "accepted",
+      "text": "RQ1. Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?\n\nRQ2. Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?\n\nRQ3. Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?",
+      "questions": [
+        {
+          "identifier": "RQ1",
+          "question": "Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?"
+        },
+        {
+          "identifier": "RQ2",
+          "question": "Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?"
+        },
+        {
+          "identifier": "RQ3",
+          "question": "Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?"
+        }
+      ],
+      "error": null,
+      "repair_attempts": 0
+    },
+    "generated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?"
+      }
+    ],
+    "validated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?"
+      }
+    ],
+    "modified_questions": [],
+    "approved_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?"
+      }
+    ],
+    "human_question_approval": "approved",
+    "question_rejection_reason": null,
+    "screening_criteria": null,
+    "human_criteria_approval": null,
+    "query_construction": null,
+    "search_state": null,
+    "screening_result": null,
+    "download_eligibility": null,
+    "extraction_result": null,
+    "evidence_catalog": [],
+    "facets_by_question": {},
+    "retrieved_chunks": [],
+    "writing_result": null,
+    "quality_report": null,
+    "completed_steps": [
+      "research_questions"
+    ],
+    "failed_steps": [
+      "query_construction"
+    ],
+    "execution_history": [
+      {
+        "step": "research_questions",
+        "status": "waiting_for_human",
+        "result": {
+          "outcome": {
+            "status": "accepted",
+            "text": "RQ1. Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?\n\nRQ2. Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?\n\nRQ3. Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?",
+            "questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?"
+              }
+            ],
+            "error": null,
+            "repair_attempts": 0
+          },
+          "review": {
+            "original_questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?"
+              }
+            ],
+            "questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les architectures de deep learning les plus couramment utilisés dans l'analyse d'images médicales et la détection de maladies, et comment leurs performances varient-elles en fonction de la modality d'imagerie médicale ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les principaux défis liés à la qualité des données, à l'imbalancement des classes et à l'interprétabilité des modèles dans l'utilisation de deep learning pour l'analyse d'images médicales, et comment les chercheurs les abordent-ils ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les résultats de performance les plus récents et les plus significatifs en termes d'exactitude, de robustesse et de généralisation des architectures de deep learning dans l'analyse d'images médicales, et comment ils sont-ils comparés entre les différentes modalités d'imagerie médicale ?"
+              }
+            ],
+            "status": "pending",
+            "rejection_reason": null
+          }
+        },
+        "message": "Questions generated and validated; human approval is pending.",
+        "error": null,
+        "metadata": {
+          "human_approval": "pending",
+          "duration_seconds": 11.631168599997181
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-07T19:41:59.747323Z",
+        "completed_at": "2026-12-07T19:42:11.378636Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "failure",
+        "result": null,
+        "message": "StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "metadata": {
+          "error_type": "slrresearch.services.structured_output.StructuredOutputValidationError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\structured_output.py\", line 202, in invoke_structured_output\n    output_validator(result)\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 49, in _validate_concepts\n    raise ValueError(\nValueError: Aucun concept pertinent n'a été extrait.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 39, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 75, in _execute\n    result = self.workflow.run(state.approved_questions)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\workflows\\query_construction_workflow.py\", line 20, in run\n    extraction = self.technology_agent.extract(approved_questions)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 61, in extract\n    result = invoke_structured_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\structured_output.py\", line 214, in invoke_structured_output\n    raise StructuredOutputValidationError(\nslrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.\n",
+          "duration_seconds": 5.868469599998207,
+          "failure_category": "output_validation",
+          "output_validation_issue": {
+            "step": "query_construction",
+            "schema_name": "TechnologyExtractionResult",
+            "message": "Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+            "raw_output_preview": "{\"content\":\"{\\n    \\\"technologies\\\": [\\n        \\\"Deep Learning\\\",\\n        \\\"Artificial Intelligence\\\",\\n        \\\"Machine Learning\\\",\\n        \\\"CNN\\\"\\n    ],\\n    \\\"domain_concepts\\\": [\\n        \\\"Medical Imaging\\\",\\n        \\\"Healthcare\\\"\\n    ],\\n    \\\"research_tasks\\\": [\\n        \\\"Disease Detection\\\",\\n        \\\"Image Classification\\\"\\n    ]\\n}\",\"additional_kwargs\":{},\"response_metadata\":{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-07T19:42:23.2755947Z\",\"done\":true,\"done_reason\":\"stop\",\"total_duration\":3827278000,\"load_duration\":17536700,\"prompt_eval_count\":708,\"prompt_eval_duration\":763231000,\"eval_count\":69,\"eval_duration\":2963792000,\"logprobs\":null,\"model_name\":\"llama3.1:8b\",\"model_provider\":\"ollama\"},\"type\":\"ai\",\"name\":null,\"id\":\"lc_run--01a25207-4347-7533-b443-2a011295122b-0\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"usage_metadata\":{\"input_tokens\":708,\"output_tokens\":69,\"total_tokens\":777}}",
+            "repair_attempts": 0
+          }
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-07T19:42:17.414591Z",
+        "completed_at": "2026-12-07T19:42:23.283332Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "failure",
+        "result": null,
+        "message": "StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "metadata": {
+          "error_type": "slrresearch.services.structured_output.StructuredOutputValidationError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\structured_output.py\", line 202, in invoke_structured_output\n    output_validator(result)\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 49, in _validate_concepts\n    raise ValueError(\nValueError: Aucun concept pertinent n'a été extrait.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 39, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 75, in _execute\n    result = self.workflow.run(state.approved_questions)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\workflows\\query_construction_workflow.py\", line 20, in run\n    extraction = self.technology_agent.extract(approved_questions)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 61, in extract\n    result = invoke_structured_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\structured_output.py\", line 214, in invoke_structured_output\n    raise StructuredOutputValidationError(\nslrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.\n",
+          "duration_seconds": 3.0264004999989993,
+          "failure_category": "output_validation",
+          "output_validation_issue": {
+            "step": "query_construction",
+            "schema_name": "TechnologyExtractionResult",
+            "message": "Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+            "raw_output_preview": "{\"content\":\"{\\n    \\\"technologies\\\": [\\n        \\\"Deep Learning\\\",\\n        \\\"Artificial Intelligence\\\",\\n        \\\"Machine Learning\\\",\\n        \\\"CNN\\\"\\n    ],\\n    \\\"domain_concepts\\\": [\\n        \\\"Medical Imaging\\\",\\n        \\\"Healthcare\\\"\\n    ],\\n    \\\"research_tasks\\\": [\\n        \\\"Disease Detection\\\",\\n        \\\"Image Classification\\\"\\n    ]\\n}\",\"additional_kwargs\":{},\"response_metadata\":{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-07T19:42:26.3880176Z\",\"done\":true,\"done_reason\":\"stop\",\"total_duration\":3022267000,\"load_duration\":8452900,\"prompt_eval_count\":708,\"prompt_eval_duration\":45547000,\"eval_count\":69,\"eval_duration\":2961088000,\"logprobs\":null,\"model_name\":\"llama3.1:8b\",\"model_provider\":\"ollama\"},\"type\":\"ai\",\"name\":null,\"id\":\"lc_run--01a25207-5a84-7264-8928-f0a9344955da-0\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"usage_metadata\":{\"input_tokens\":708,\"output_tokens\":69,\"total_tokens\":777}}",
+            "repair_attempts": 0
+          }
+        },
+        "attempt": 2,
+        "revision": 0,
+        "started_at": "2026-12-07T19:42:23.364346Z",
+        "completed_at": "2026-12-07T19:42:26.390044Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "failure",
+        "result": null,
+        "message": "StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "metadata": {
+          "error_type": "slrresearch.services.structured_output.StructuredOutputValidationError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\structured_output.py\", line 202, in invoke_structured_output\n    output_validator(result)\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 49, in _validate_concepts\n    raise ValueError(\nValueError: Aucun concept pertinent n'a été extrait.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 39, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 75, in _execute\n    result = self.workflow.run(state.approved_questions)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\workflows\\query_construction_workflow.py\", line 20, in run\n    extraction = self.technology_agent.extract(approved_questions)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 61, in extract\n    result = invoke_structured_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\structured_output.py\", line 214, in invoke_structured_output\n    raise StructuredOutputValidationError(\nslrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.\n",
+          "duration_seconds": 3.0196959000022616,
+          "failure_category": "output_validation",
+          "output_validation_issue": {
+            "step": "query_construction",
+            "schema_name": "TechnologyExtractionResult",
+            "message": "Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+            "raw_output_preview": "{\"content\":\"{\\n    \\\"technologies\\\": [\\n        \\\"Deep Learning\\\",\\n        \\\"Artificial Intelligence\\\",\\n        \\\"Machine Learning\\\",\\n        \\\"CNN\\\"\\n    ],\\n    \\\"domain_concepts\\\": [\\n        \\\"Medical Imaging\\\",\\n        \\\"Healthcare\\\"\\n    ],\\n    \\\"research_tasks\\\": [\\n        \\\"Disease Detection\\\",\\n        \\\"Image Classification\\\"\\n    ]\\n}\",\"additional_kwargs\":{},\"response_metadata\":{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-07T19:42:29.4856449Z\",\"done\":true,\"done_reason\":\"stop\",\"total_duration\":3014580800,\"load_duration\":12413300,\"prompt_eval_count\":708,\"prompt_eval_duration\":44380000,\"eval_count\":69,\"eval_duration\":2951031000,\"logprobs\":null,\"model_name\":\"llama3.1:8b\",\"model_provider\":\"ollama\"},\"type\":\"ai\",\"name\":null,\"id\":\"lc_run--01a25207-66a5-75ff-8af5-11dd61066eb3-0\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"usage_metadata\":{\"input_tokens\":708,\"output_tokens\":69,\"total_tokens\":777}}",
+            "repair_attempts": 0
+          }
+        },
+        "attempt": 3,
+        "revision": 0,
+        "started_at": "2026-12-07T19:42:26.469071Z",
+        "completed_at": "2026-12-07T19:42:29.488912Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "failure",
+        "result": null,
+        "message": "StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "metadata": {
+          "error_type": "slrresearch.services.structured_output.StructuredOutputValidationError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\structured_output.py\", line 239, in invoke_structured_output\n    output_validator(repaired_result)\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 49, in _validate_concepts\n    raise ValueError(\nValueError: Aucun concept pertinent n'a été extrait.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 39, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 75, in _execute\n    result = self.workflow.run(state.approved_questions)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\workflows\\query_construction_workflow.py\", line 20, in run\n    extraction = self.technology_agent.extract(approved_questions)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 61, in extract\n    result = invoke_structured_output(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\structured_output.py\", line 242, in invoke_structured_output\n    raise StructuredOutputValidationError(\nslrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.\n",
+          "duration_seconds": 11.791977799999586,
+          "failure_category": "output_validation",
+          "output_validation_issue": {
+            "step": "query_construction",
+            "schema_name": "TechnologyExtractionResult",
+            "message": "Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+            "raw_output_preview": "{\"content\":\"{\\n    \\\"technologies\\\": [\\n        \\\"Deep Learning\\\",\\n        \\\"Artificial Intelligence\\\",\\n        \\\"Machine Learning\\\",\\n        \\\"CNN\\\"\\n    ],\\n    \\\"domain_concepts\\\": [\\n        \\\"Medical Imaging\\\",\\n        \\\"Healthcare\\\"\\n    ],\\n    \\\"research_tasks\\\": [\\n        \\\"Disease Detection\\\",\\n        \\\"Image Classification\\\"\\n    ]\\n}\",\"additional_kwargs\":{},\"response_metadata\":{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-07T19:42:32.5980384Z\",\"done\":true,\"done_reason\":\"stop\",\"total_duration\":3024835100,\"load_duration\":7570100,\"prompt_eval_count\":708,\"prompt_eval_duration\":44117000,\"eval_count\":69,\"eval_duration\":2961584000,\"logprobs\":null,\"model_name\":\"llama3.1:8b\",\"model_provider\":\"ollama\"},\"type\":\"ai\",\"name\":null,\"id\":\"lc_run--01a25207-72c4-7570-ad75-c1cd77a48561-0\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"usage_metadata\":{\"input_tokens\":708,\"output_tokens\":69,\"total_tokens\":777}}",
+            "repair_attempts": 1
+          }
+        },
+        "attempt": 4,
+        "revision": 0,
+        "started_at": "2026-12-07T19:42:29.572203Z",
+        "completed_at": "2026-12-07T19:42:41.363980Z"
+      }
+    ],
+    "supervisor_decisions": [
+      {
+        "decision_type": "wait_for_human",
+        "current_step": "research_questions",
+        "next_step": "research_questions",
+        "reason": "The Worker suspended execution for human intervention.",
+        "preconditions": [
+          "worker_human_review: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "status": "waiting_for_human"
+        },
+        "created_at": "2026-12-07T19:42:11.385547Z"
+      },
+      {
+        "decision_type": "next_step",
+        "current_step": "research_questions",
+        "next_step": "query_construction",
+        "reason": "Approved Research Questions are available.",
+        "preconditions": [
+          "questions_approved: satisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {},
+        "created_at": "2026-12-07T19:42:17.305903Z"
+      },
+      {
+        "decision_type": "retry",
+        "current_step": "query_construction",
+        "next_step": "query_construction",
+        "reason": "Worker error on query_construction; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "query_construction": 1
+          }
+        },
+        "created_at": "2026-12-07T19:42:23.300609Z"
+      },
+      {
+        "decision_type": "retry",
+        "current_step": "query_construction",
+        "next_step": "query_construction",
+        "reason": "Worker error on query_construction; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 1,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "query_construction": 2
+          }
+        },
+        "created_at": "2026-12-07T19:42:26.409044Z"
+      },
+      {
+        "decision_type": "retry",
+        "current_step": "query_construction",
+        "next_step": "query_construction",
+        "reason": "Worker error on query_construction; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 2,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "query_construction": 3
+          }
+        },
+        "created_at": "2026-12-07T19:42:29.508875Z"
+      },
+      {
+        "decision_type": "fail",
+        "current_step": "query_construction",
+        "next_step": null,
+        "reason": "Worker retry limit exceeded.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 3,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "status": "failed",
+          "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait."
+        },
+        "created_at": "2026-12-07T19:42:41.382379Z"
+      }
+    ],
+    "execution_attempts": [
+      {
+        "step": "research_questions",
+        "attempt": 1,
+        "status": "waiting_for_human",
+        "started_at": "2026-12-07T19:41:59.747323Z",
+        "completed_at": "2026-12-07T19:42:11.378636Z",
+        "error": null
+      },
+      {
+        "step": "query_construction",
+        "attempt": 1,
+        "status": "failure",
+        "started_at": "2026-12-07T19:42:17.414591Z",
+        "completed_at": "2026-12-07T19:42:23.283332Z",
+        "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait."
+      },
+      {
+        "step": "query_construction",
+        "attempt": 2,
+        "status": "failure",
+        "started_at": "2026-12-07T19:42:23.364346Z",
+        "completed_at": "2026-12-07T19:42:26.390044Z",
+        "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait."
+      },
+      {
+        "step": "query_construction",
+        "attempt": 3,
+        "status": "failure",
+        "started_at": "2026-12-07T19:42:26.469071Z",
+        "completed_at": "2026-12-07T19:42:29.488912Z",
+        "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait."
+      },
+      {
+        "step": "query_construction",
+        "attempt": 4,
+        "status": "failure",
+        "started_at": "2026-12-07T19:42:29.572203Z",
+        "completed_at": "2026-12-07T19:42:41.363980Z",
+        "error": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait."
+      }
+    ],
+    "human_review_history": [
+      {
+        "step": "research_questions",
+        "decision": "approved",
+        "subject_id": null,
+        "reason": "",
+        "created_at": "2026-12-07T19:42:17.262042Z"
+      }
+    ],
+    "revision_history": [],
+    "retry_counts": {
+      "query_construction": 3
+    },
+    "revision_count": 0,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "error": {
+      "step": "query_construction",
+      "message": "Worker retry limit exceeded. slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+      "error_type": "retry_limit_exceeded",
+      "attempt": 4,
+      "created_at": "2026-12-07T19:42:41.407850Z"
+    },
+    "errors": [
+      {
+        "step": "query_construction",
+        "message": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error_type": "slrresearch.services.structured_output.StructuredOutputValidationError",
+        "attempt": 1,
+        "created_at": "2026-12-07T19:42:23.283332Z"
+      },
+      {
+        "step": "query_construction",
+        "message": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error_type": "slrresearch.services.structured_output.StructuredOutputValidationError",
+        "attempt": 2,
+        "created_at": "2026-12-07T19:42:26.390044Z"
+      },
+      {
+        "step": "query_construction",
+        "message": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 0 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error_type": "slrresearch.services.structured_output.StructuredOutputValidationError",
+        "attempt": 3,
+        "created_at": "2026-12-07T19:42:29.488912Z"
+      },
+      {
+        "step": "query_construction",
+        "message": "slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error_type": "slrresearch.services.structured_output.StructuredOutputValidationError",
+        "attempt": 4,
+        "created_at": "2026-12-07T19:42:41.363980Z"
+      },
+      {
+        "step": "query_construction",
+        "message": "Worker retry limit exceeded. slrresearch.services.structured_output.StructuredOutputValidationError: Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+        "error_type": "retry_limit_exceeded",
+        "attempt": 4,
+        "created_at": "2026-12-07T19:42:41.407850Z"
+      }
+    ],
+    "output_validation_issue": {
+      "step": "query_construction",
+      "schema_name": "TechnologyExtractionResult",
+      "message": "Le LLM n'a pas retourné un JSON valide conforme à TechnologyExtractionResult après 1 tentative(s) de réparation : Aucun concept pertinent n'a été extrait.",
+      "raw_output_preview": "{\"content\":\"{\\n    \\\"technologies\\\": [\\n        \\\"Deep Learning\\\",\\n        \\\"Artificial Intelligence\\\",\\n        \\\"Machine Learning\\\",\\n        \\\"CNN\\\"\\n    ],\\n    \\\"domain_concepts\\\": [\\n        \\\"Medical Imaging\\\",\\n        \\\"Healthcare\\\"\\n    ],\\n    \\\"research_tasks\\\": [\\n        \\\"Disease Detection\\\",\\n        \\\"Image Classification\\\"\\n    ]\\n}\",\"additional_kwargs\":{},\"response_metadata\":{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-07T19:42:32.5980384Z\",\"done\":true,\"done_reason\":\"stop\",\"total_duration\":3024835100,\"load_duration\":7570100,\"prompt_eval_count\":708,\"prompt_eval_duration\":44117000,\"eval_count\":69,\"eval_duration\":2961584000,\"logprobs\":null,\"model_name\":\"llama3.1:8b\",\"model_provider\":\"ollama\"},\"type\":\"ai\",\"name\":null,\"id\":\"lc_run--01a25207-72c4-7570-ad75-c1cd77a48561-0\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"usage_metadata\":{\"input_tokens\":708,\"output_tokens\":69,\"total_tokens\":777}}",
+      "repair_attempts": 1,
+      "created_at": "2026-12-07T19:42:41.363980Z"
+    },
+    "final_result": null,
+    "created_at": "2026-12-07T19:41:59.451929Z",
+    "updated_at": "2026-12-07T19:42:41.407850Z"
+  },
+  "config": {
+    "project_id": "0b86b16f-848f-4f45-b9c4-d5d13c5026cc",
+    "topic": "Deep Learning and Computer Vision Techniques for Medical Image Analysis and Disease Detection",
+    "objective": "Analyze recent advances in deep learning and computer vision techniques for medical image analysis and disease detection. Identify the most commonly used architectures, including Convolutional Neural Networks (CNNs), Vision Transformers (ViTs), and hybrid models. Evaluate their performance in medical image classification, segmentation, and abnormality detection. Compare their accuracy, robustness, interpretability, and generalization capabilities across different medical imaging modalities.",
+    "context": "Focus on peer-reviewed scientific publications published between 2020 and 2026 in Artificial Intelligence, Medical Imaging, and Biomedical Engineering. Include studies using MRI, CT scans, X-rays, and ultrasound images. Consider datasets, evaluation metrics such as Accuracy, Precision, Recall, F1-score, and AUC. Prioritize experimental studies that compare deep learning architectures and discuss challenges related to data quality, class imbalance, model explainability, and clinical deployment.",
+    "max_worker_executions": 100,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "search_max_steps": 5,
+    "target_papers": 10,
+    "rag_top_k": 5,
+    "rag_max_iterations": 3,
+    "chunk_size": 400,
+    "chunk_overlap": 80
+  },
+  "saved_at": "2026-12-07T19:42:41.431227Z"
+}

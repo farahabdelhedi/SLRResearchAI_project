@@ -22,6 +22,7 @@ from slrresearch.core.orchestration.contracts import (
     HumanReviewRecord,
     OrchestrationError,
     OrchestrationStep,
+    OutputValidationIssue,
     RevisionAttempt,
     SLRExecutionStatus,
     SupervisorDecision,
@@ -97,6 +98,7 @@ class SLRState(BaseModel):
 
     error: OrchestrationError | None = None
     errors: list[OrchestrationError] = Field(default_factory=list)
+    output_validation_issue: OutputValidationIssue | None = None
     final_result: dict[str, Any] | None = None
 
     created_at: datetime = Field(

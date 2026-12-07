@@ -1,0 +1,9 @@
+{
+    "project_id": "bb2c5a04-8ec8-4c98-83ed-6da73e5ffb84",
+    "topic": "Applications of Artificial Intelligence in Personalized Learning in Higher Education",
+    "objective": "The objective of this systematic literature review is to investigate how artificial intelligence technologies support personalized learning in higher education. It aims to identify the main AI techniques, analyze their applications, evaluate their reported benefits, and identify challenges related to their implementation.",
+    "context": "This review focuses on scientific studies published between 2020 and 2026 concerning AI-based personalized learning systems in universities and higher education institutions. It considers machine learning, deep learning, recommender systems, intelligent tutoring systems, and generative AI.\n\nThe review investigates learning adaptation, student performance prediction, personalized content recommendation, and automated feedback. Studies focusing exclusively on primary or secondary education should be excluded.",
+    "status": "in_progress",
+    "created_at": "2026-12-07T21:33:28.398065Z",
+    "updated_at": "2026-12-07T21:47:45.650949Z"
+}

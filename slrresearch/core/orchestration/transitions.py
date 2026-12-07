@@ -70,6 +70,29 @@ def _worker_error_decision(
             },
         )
 
+    if (
+        worker_result.step in {
+            OrchestrationStep.RESEARCH_QUESTIONS,
+            OrchestrationStep.SCREENING_CRITERIA,
+        }
+        and worker_result.metadata.get("failure_category")
+        == "output_validation"
+    ):
+        return _make_decision(
+            state,
+            SupervisorDecisionType.WAIT_FOR_HUMAN,
+            OrchestrationStep.WAIT_FOR_HUMAN,
+            (
+                "The output remains invalid after Worker retries; "
+                "researcher input is required."
+            ),
+            [_precondition("worker_output_valid", False)],
+            retry_count=retry_count,
+            optional_state_updates={
+                "status": SLRExecutionStatus.WAITING_FOR_HUMAN.value,
+            },
+        )
+
     return _make_decision(
         state,
         SupervisorDecisionType.FAIL,

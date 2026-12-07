@@ -1,0 +1,117 @@
+{
+  "state": {
+    "session_id": "1274e9e5-4607-4627-88d6-d99d0abe6e31",
+    "project_id": "94030b20-cc6a-4b72-ab01-e5023260cabe",
+    "topic": "Applications of Large Language Models and Multi-Agent Systems in Automating Scientific Research and Systematic Literature Reviews",
+    "objective": "Analyze how Large Language Models (LLMs) and Multi-Agent Systems are used to automate the systematic literature review process. Identify the main agent architectures, orchestration strategies, retrieval techniques (RAG), and methods used for paper screening, scientific information extraction, and evidence synthesis. Evaluate their performance, reliability, limitations, and the role of Human-in-the-Loop validation.",
+    "context": "Focus on peer-reviewed scientific publications published between 2020 and 2026 in Artificial Intelligence, Natural Language Processing, and Computer Science. Include empirical studies, experimental evaluations, and proposed multi-agent frameworks. Consider research conducted using LangChain, LangGraph, Retrieval-Augmented Generation (RAG), and autonomous AI agents. Prioritize studies that evaluate accuracy, efficiency, reproducibility, and scientific traceability.",
+    "status": "waiting_for_human",
+    "current_step": "research_questions",
+    "next_step": "wait_for_human",
+    "research_question_outcome": {
+      "status": "human_required",
+      "text": "{\"content\":\"RQ1. Quels sont les différents types d'architectures d'agents utilisés dans les systèmes multi-agents pour automatiser les revues systématiques de la littérature, et comment sont-ils comparés en termes d'efficacité et de précision ?\\n\\nRQ2. Quels sont les principaux techniques de récupération et de génération utilisées dans les modèles de langage large pour extraire des informations scientifiques et synthétiser des preuves, et comment sont-elles évaluées en termes d'exactitude et de fiabilité ?\\n\\nRQ3. Quelle est la contribution des mécanismes de validation humaine dans la loop pour garantir la qualité et la fiabilité des résultats obtenus avec les systèmes multi-agents et les modèles de langage large pour les revues systématiques de la littérature ?\",\"additional_kwargs\":{},\"response_metadata\":{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-07T19:18:41.0257641Z\",\"done\":true,\"done_reason\":\"stop\",\"total_duration\":8747158600,\"load_duration\":8531300,\"prompt_eval_count\":444,\"prompt_eval_duration\":327632000,\"eval_count\":194,\"eval_duration\":8220600000,\"logprobs\":null,\"model_name\":\"llama3.1:8b\",\"model_provider\":\"ollama\"},\"type\":\"ai\",\"name\":null,\"id\":\"lc_run--01a251f1-7c64-708c-9ee8-9159f7a3018c-0\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"usage_metadata\":{\"input_tokens\":444,\"output_tokens\":194,\"total_tokens\":638}}",
+      "questions": [],
+      "error": "Trois questions sont attendues, mais 1 ligne(s) non vide(s) ont été détectées.",
+      "repair_attempts": 1
+    },
+    "generated_questions": [],
+    "validated_questions": [],
+    "modified_questions": [],
+    "approved_questions": [],
+    "human_question_approval": "pending",
+    "question_rejection_reason": null,
+    "screening_criteria": null,
+    "human_criteria_approval": null,
+    "query_construction": null,
+    "search_state": null,
+    "screening_result": null,
+    "download_eligibility": null,
+    "extraction_result": null,
+    "evidence_catalog": [],
+    "facets_by_question": {},
+    "retrieved_chunks": [],
+    "writing_result": null,
+    "quality_report": null,
+    "completed_steps": [],
+    "failed_steps": [],
+    "execution_history": [
+      {
+        "step": "research_questions",
+        "status": "waiting_for_human",
+        "result": {
+          "status": "human_required",
+          "text": "{\"content\":\"RQ1. Quels sont les différents types d'architectures d'agents utilisés dans les systèmes multi-agents pour automatiser les revues systématiques de la littérature, et comment sont-ils comparés en termes d'efficacité et de précision ?\\n\\nRQ2. Quels sont les principaux techniques de récupération et de génération utilisées dans les modèles de langage large pour extraire des informations scientifiques et synthétiser des preuves, et comment sont-elles évaluées en termes d'exactitude et de fiabilité ?\\n\\nRQ3. Quelle est la contribution des mécanismes de validation humaine dans la loop pour garantir la qualité et la fiabilité des résultats obtenus avec les systèmes multi-agents et les modèles de langage large pour les revues systématiques de la littérature ?\",\"additional_kwargs\":{},\"response_metadata\":{\"model\":\"llama3.1:8b\",\"created_at\":\"2026-12-07T19:18:41.0257641Z\",\"done\":true,\"done_reason\":\"stop\",\"total_duration\":8747158600,\"load_duration\":8531300,\"prompt_eval_count\":444,\"prompt_eval_duration\":327632000,\"eval_count\":194,\"eval_duration\":8220600000,\"logprobs\":null,\"model_name\":\"llama3.1:8b\",\"model_provider\":\"ollama\"},\"type\":\"ai\",\"name\":null,\"id\":\"lc_run--01a251f1-7c64-708c-9ee8-9159f7a3018c-0\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"usage_metadata\":{\"input_tokens\":444,\"output_tokens\":194,\"total_tokens\":638}}",
+          "questions": [],
+          "error": "Trois questions sont attendues, mais 1 ligne(s) non vide(s) ont été détectées.",
+          "repair_attempts": 1
+        },
+        "message": "Automatic question validation requires human intervention.",
+        "error": null,
+        "metadata": {
+          "human_approval": "pending",
+          "duration_seconds": 19.951635800000076
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-07T19:18:30.234693Z",
+        "completed_at": "2026-12-07T19:18:50.194973Z"
+      }
+    ],
+    "supervisor_decisions": [
+      {
+        "decision_type": "wait_for_human",
+        "current_step": "research_questions",
+        "next_step": "research_questions",
+        "reason": "The Worker suspended execution for human intervention.",
+        "preconditions": [
+          "worker_human_review: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "status": "waiting_for_human"
+        },
+        "created_at": "2026-12-07T19:18:50.202263Z"
+      }
+    ],
+    "execution_attempts": [
+      {
+        "step": "research_questions",
+        "attempt": 1,
+        "status": "waiting_for_human",
+        "started_at": "2026-12-07T19:18:30.234693Z",
+        "completed_at": "2026-12-07T19:18:50.194973Z",
+        "error": null
+      }
+    ],
+    "human_review_history": [],
+    "revision_history": [],
+    "retry_counts": {},
+    "revision_count": 0,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "error": null,
+    "errors": [],
+    "output_validation_issue": null,
+    "final_result": null,
+    "created_at": "2026-12-07T19:18:29.957253Z",
+    "updated_at": "2026-12-07T19:18:50.211182Z"
+  },
+  "config": {
+    "project_id": "94030b20-cc6a-4b72-ab01-e5023260cabe",
+    "topic": "Applications of Large Language Models and Multi-Agent Systems in Automating Scientific Research and Systematic Literature Reviews",
+    "objective": "Analyze how Large Language Models (LLMs) and Multi-Agent Systems are used to automate the systematic literature review process. Identify the main agent architectures, orchestration strategies, retrieval techniques (RAG), and methods used for paper screening, scientific information extraction, and evidence synthesis. Evaluate their performance, reliability, limitations, and the role of Human-in-the-Loop validation.",
+    "context": "Focus on peer-reviewed scientific publications published between 2020 and 2026 in Artificial Intelligence, Natural Language Processing, and Computer Science. Include empirical studies, experimental evaluations, and proposed multi-agent frameworks. Consider research conducted using LangChain, LangGraph, Retrieval-Augmented Generation (RAG), and autonomous AI agents. Prioritize studies that evaluate accuracy, efficiency, reproducibility, and scientific traceability.",
+    "max_worker_executions": 100,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "search_max_steps": 5,
+    "target_papers": 10,
+    "rag_top_k": 5,
+    "rag_max_iterations": 3,
+    "chunk_size": 400,
+    "chunk_overlap": 80
+  },
+  "saved_at": "2026-12-07T19:18:50.231903Z"
+}

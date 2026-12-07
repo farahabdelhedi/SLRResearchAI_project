@@ -1,0 +1,461 @@
+{
+  "state": {
+    "session_id": "f1af34aa-aea2-4f80-8030-1117a498e497",
+    "project_id": "2e8fc865-82ed-4c66-bedd-ecb74d2b3630",
+    "topic": "Applications of Large Language Models and Multi-Agent Systems in Automating Scientific Research and Systematic Literature Reviews",
+    "objective": "Analyze how Large Language Models (LLMs) and Multi-Agent Systems are used to automate the systematic literature review process. Identify the main agent architectures, orchestration strategies, retrieval techniques (RAG), and methods used for paper screening, scientific information extraction, and evidence synthesis. Evaluate their performance, reliability, limitations, and the role of Human-in-the-Loop validation.",
+    "context": "Focus on peer-reviewed scientific publications published between 2020 and 2026 in Artificial Intelligence, Natural Language Processing, and Computer Science. Include empirical studies, experimental evaluations, and proposed multi-agent frameworks. Consider research conducted using LangChain, LangGraph, Retrieval-Augmented Generation (RAG), and autonomous AI agents. Prioritize studies that evaluate accuracy, efficiency, reproducibility, and scientific traceability.",
+    "status": "failed",
+    "current_step": "query_construction",
+    "next_step": null,
+    "research_question_outcome": {
+      "status": "accepted",
+      "text": "RQ1. Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?\n\nRQ2. Quels sont les principaux techniques de récupération et de génération (RAG) utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?\n\nRQ3. Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents, et quel est le rôle de la validation par l'humain dans ces approches ?",
+      "questions": [
+        {
+          "identifier": "RQ1",
+          "question": "Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?"
+        },
+        {
+          "identifier": "RQ2",
+          "question": "Quels sont les principaux techniques de récupération et de génération (RAG) utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?"
+        },
+        {
+          "identifier": "RQ3",
+          "question": "Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents, et quel est le rôle de la validation par l'humain dans ces approches ?"
+        }
+      ],
+      "error": null,
+      "repair_attempts": 0
+    },
+    "generated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les principaux techniques de récupération et de génération (RAG) utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents, et quel est le rôle de la validation par l'humain dans ces approches ?"
+      }
+    ],
+    "validated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les principaux techniques de récupération et de génération  utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents , et quel est le rôle de la validation par l'humain dans ces approches ?"
+      }
+    ],
+    "modified_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les principaux techniques de récupération et de génération  utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents , et quel est le rôle de la validation par l'humain dans ces approches ?"
+      }
+    ],
+    "approved_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les principaux techniques de récupération et de génération  utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents , et quel est le rôle de la validation par l'humain dans ces approches ?"
+      }
+    ],
+    "human_question_approval": "approved",
+    "question_rejection_reason": null,
+    "screening_criteria": null,
+    "human_criteria_approval": null,
+    "query_construction": null,
+    "search_state": null,
+    "screening_result": null,
+    "download_eligibility": null,
+    "extraction_result": null,
+    "evidence_catalog": [],
+    "facets_by_question": {},
+    "retrieved_chunks": [],
+    "writing_result": null,
+    "quality_report": null,
+    "completed_steps": [
+      "research_questions"
+    ],
+    "failed_steps": [
+      "query_construction"
+    ],
+    "execution_history": [
+      {
+        "step": "research_questions",
+        "status": "waiting_for_human",
+        "result": {
+          "outcome": {
+            "status": "accepted",
+            "text": "RQ1. Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?\n\nRQ2. Quels sont les principaux techniques de récupération et de génération (RAG) utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?\n\nRQ3. Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents, et quel est le rôle de la validation par l'humain dans ces approches ?",
+            "questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les principaux techniques de récupération et de génération (RAG) utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents, et quel est le rôle de la validation par l'humain dans ces approches ?"
+              }
+            ],
+            "error": null,
+            "repair_attempts": 0
+          },
+          "review": {
+            "original_questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les principaux techniques de récupération et de génération (RAG) utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents, et quel est le rôle de la validation par l'humain dans ces approches ?"
+              }
+            ],
+            "questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les principaux architectures d'agents et stratégies d'orchestration utilisés pour automatiser le processus de revue systématique de la littérature avec des Modèles de Langage Largement (LLM) et des Systèmes Multi-Agents ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les principaux techniques de récupération et de génération (RAG) utilisées pour extraire des informations scientifiques et synthétiser des preuves avec des LLM et des Systèmes Multi-Agents ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quelle est la performance, la fiabilité et les limites des approches d'automatisation de la revue systématique de la littérature avec des LLM et des Systèmes Multi-Agents, et quel est le rôle de la validation par l'humain dans ces approches ?"
+              }
+            ],
+            "status": "pending",
+            "rejection_reason": null
+          }
+        },
+        "message": "Questions generated and validated; human approval is pending.",
+        "error": null,
+        "metadata": {
+          "human_approval": "pending",
+          "duration_seconds": 11.162648699999409
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-07T19:34:50.072802Z",
+        "completed_at": "2026-12-07T19:35:01.235950Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "failure",
+        "result": null,
+        "message": "ValueError: Aucun concept pertinent n'a été extrait.",
+        "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "metadata": {
+          "error_type": "builtins.ValueError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 39, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 75, in _execute\n    result = self.workflow.run(state.approved_questions)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\workflows\\query_construction_workflow.py\", line 20, in run\n    extraction = self.technology_agent.extract(approved_questions)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 58, in extract\n    raise ValueError(\nValueError: Aucun concept pertinent n'a été extrait.\n",
+          "duration_seconds": 7.220033499997953
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-07T19:35:34.727682Z",
+        "completed_at": "2026-12-07T19:35:41.947609Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "failure",
+        "result": null,
+        "message": "ValueError: Aucun concept pertinent n'a été extrait.",
+        "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "metadata": {
+          "error_type": "builtins.ValueError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 39, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 75, in _execute\n    result = self.workflow.run(state.approved_questions)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\workflows\\query_construction_workflow.py\", line 20, in run\n    extraction = self.technology_agent.extract(approved_questions)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 58, in extract\n    raise ValueError(\nValueError: Aucun concept pertinent n'a été extrait.\n",
+          "duration_seconds": 4.382613199999469
+        },
+        "attempt": 2,
+        "revision": 0,
+        "started_at": "2026-12-07T19:35:42.024187Z",
+        "completed_at": "2026-12-07T19:35:46.410854Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "failure",
+        "result": null,
+        "message": "ValueError: Aucun concept pertinent n'a été extrait.",
+        "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "metadata": {
+          "error_type": "builtins.ValueError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 39, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 75, in _execute\n    result = self.workflow.run(state.approved_questions)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\workflows\\query_construction_workflow.py\", line 20, in run\n    extraction = self.technology_agent.extract(approved_questions)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 58, in extract\n    raise ValueError(\nValueError: Aucun concept pertinent n'a été extrait.\n",
+          "duration_seconds": 4.385666999998648
+        },
+        "attempt": 3,
+        "revision": 0,
+        "started_at": "2026-12-07T19:35:46.486523Z",
+        "completed_at": "2026-12-07T19:35:50.872531Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "failure",
+        "result": null,
+        "message": "ValueError: Aucun concept pertinent n'a été extrait.",
+        "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "metadata": {
+          "error_type": "builtins.ValueError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 39, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 75, in _execute\n    result = self.workflow.run(state.approved_questions)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\workflows\\query_construction_workflow.py\", line 20, in run\n    extraction = self.technology_agent.extract(approved_questions)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\technology_extraction_agent.py\", line 58, in extract\n    raise ValueError(\nValueError: Aucun concept pertinent n'a été extrait.\n",
+          "duration_seconds": 4.38630159999957
+        },
+        "attempt": 4,
+        "revision": 0,
+        "started_at": "2026-12-07T19:35:50.946433Z",
+        "completed_at": "2026-12-07T19:35:55.333647Z"
+      }
+    ],
+    "supervisor_decisions": [
+      {
+        "decision_type": "wait_for_human",
+        "current_step": "research_questions",
+        "next_step": "research_questions",
+        "reason": "The Worker suspended execution for human intervention.",
+        "preconditions": [
+          "worker_human_review: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "status": "waiting_for_human"
+        },
+        "created_at": "2026-12-07T19:35:01.243541Z"
+      },
+      {
+        "decision_type": "next_step",
+        "current_step": "research_questions",
+        "next_step": "query_construction",
+        "reason": "Approved Research Questions are available.",
+        "preconditions": [
+          "questions_approved: satisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {},
+        "created_at": "2026-12-07T19:35:34.612570Z"
+      },
+      {
+        "decision_type": "retry",
+        "current_step": "query_construction",
+        "next_step": "query_construction",
+        "reason": "Worker error on query_construction; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "query_construction": 1
+          }
+        },
+        "created_at": "2026-12-07T19:35:41.965900Z"
+      },
+      {
+        "decision_type": "retry",
+        "current_step": "query_construction",
+        "next_step": "query_construction",
+        "reason": "Worker error on query_construction; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 1,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "query_construction": 2
+          }
+        },
+        "created_at": "2026-12-07T19:35:46.429247Z"
+      },
+      {
+        "decision_type": "retry",
+        "current_step": "query_construction",
+        "next_step": "query_construction",
+        "reason": "Worker error on query_construction; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 2,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "query_construction": 3
+          }
+        },
+        "created_at": "2026-12-07T19:35:50.890447Z"
+      },
+      {
+        "decision_type": "fail",
+        "current_step": "query_construction",
+        "next_step": null,
+        "reason": "Worker retry limit exceeded.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 3,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "status": "failed",
+          "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait."
+        },
+        "created_at": "2026-12-07T19:35:55.349235Z"
+      }
+    ],
+    "execution_attempts": [
+      {
+        "step": "research_questions",
+        "attempt": 1,
+        "status": "waiting_for_human",
+        "started_at": "2026-12-07T19:34:50.072802Z",
+        "completed_at": "2026-12-07T19:35:01.235950Z",
+        "error": null
+      },
+      {
+        "step": "query_construction",
+        "attempt": 1,
+        "status": "failure",
+        "started_at": "2026-12-07T19:35:34.727682Z",
+        "completed_at": "2026-12-07T19:35:41.947609Z",
+        "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait."
+      },
+      {
+        "step": "query_construction",
+        "attempt": 2,
+        "status": "failure",
+        "started_at": "2026-12-07T19:35:42.024187Z",
+        "completed_at": "2026-12-07T19:35:46.410854Z",
+        "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait."
+      },
+      {
+        "step": "query_construction",
+        "attempt": 3,
+        "status": "failure",
+        "started_at": "2026-12-07T19:35:46.486523Z",
+        "completed_at": "2026-12-07T19:35:50.872531Z",
+        "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait."
+      },
+      {
+        "step": "query_construction",
+        "attempt": 4,
+        "status": "failure",
+        "started_at": "2026-12-07T19:35:50.946433Z",
+        "completed_at": "2026-12-07T19:35:55.333647Z",
+        "error": "builtins.ValueError: Aucun concept pertinent n'a été extrait."
+      }
+    ],
+    "human_review_history": [
+      {
+        "step": "research_questions",
+        "decision": "approved",
+        "subject_id": null,
+        "reason": "",
+        "created_at": "2026-12-07T19:35:34.543729Z"
+      }
+    ],
+    "revision_history": [],
+    "retry_counts": {
+      "query_construction": 3
+    },
+    "revision_count": 0,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "error": {
+      "step": "query_construction",
+      "message": "Worker retry limit exceeded. builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+      "error_type": "retry_limit_exceeded",
+      "attempt": 4,
+      "created_at": "2026-12-07T19:35:55.371242Z"
+    },
+    "errors": [
+      {
+        "step": "query_construction",
+        "message": "builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "error_type": "builtins.ValueError",
+        "attempt": 1,
+        "created_at": "2026-12-07T19:35:41.947609Z"
+      },
+      {
+        "step": "query_construction",
+        "message": "builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "error_type": "builtins.ValueError",
+        "attempt": 2,
+        "created_at": "2026-12-07T19:35:46.410854Z"
+      },
+      {
+        "step": "query_construction",
+        "message": "builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "error_type": "builtins.ValueError",
+        "attempt": 3,
+        "created_at": "2026-12-07T19:35:50.872531Z"
+      },
+      {
+        "step": "query_construction",
+        "message": "builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "error_type": "builtins.ValueError",
+        "attempt": 4,
+        "created_at": "2026-12-07T19:35:55.333647Z"
+      },
+      {
+        "step": "query_construction",
+        "message": "Worker retry limit exceeded. builtins.ValueError: Aucun concept pertinent n'a été extrait.",
+        "error_type": "retry_limit_exceeded",
+        "attempt": 4,
+        "created_at": "2026-12-07T19:35:55.371242Z"
+      }
+    ],
+    "output_validation_issue": null,
+    "final_result": null,
+    "created_at": "2026-12-07T19:34:49.804009Z",
+    "updated_at": "2026-12-07T19:35:55.371242Z"
+  },
+  "config": {
+    "project_id": "2e8fc865-82ed-4c66-bedd-ecb74d2b3630",
+    "topic": "Applications of Large Language Models and Multi-Agent Systems in Automating Scientific Research and Systematic Literature Reviews",
+    "objective": "Analyze how Large Language Models (LLMs) and Multi-Agent Systems are used to automate the systematic literature review process. Identify the main agent architectures, orchestration strategies, retrieval techniques (RAG), and methods used for paper screening, scientific information extraction, and evidence synthesis. Evaluate their performance, reliability, limitations, and the role of Human-in-the-Loop validation.",
+    "context": "Focus on peer-reviewed scientific publications published between 2020 and 2026 in Artificial Intelligence, Natural Language Processing, and Computer Science. Include empirical studies, experimental evaluations, and proposed multi-agent frameworks. Consider research conducted using LangChain, LangGraph, Retrieval-Augmented Generation (RAG), and autonomous AI agents. Prioritize studies that evaluate accuracy, efficiency, reproducibility, and scientific traceability.",
+    "max_worker_executions": 100,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "search_max_steps": 5,
+    "target_papers": 10,
+    "rag_top_k": 5,
+    "rag_max_iterations": 3,
+    "chunk_size": 400,
+    "chunk_overlap": 80
+  },
+  "saved_at": "2026-12-07T19:35:55.394491Z"
+}

@@ -18,7 +18,7 @@ from slrresearch.schemas.research_question import ResearchQuestion
 from slrresearch.schemas.writing_plan import (
     WritingExecutionResult,
 )
-from slrresearch.services.llm_service import invoke_model
+from slrresearch.services.structured_output import invoke_structured_output
 
 
 QualityRepairer = Callable[
@@ -460,7 +460,7 @@ class QualityAgent:
             "rq_coverage": rq_coverage,
             "facet_coverage": facet_coverage,
         }
-        response = invoke_model(
+        decision = invoke_structured_output(
             model=self.model,
             messages=[
                 SystemMessage(
@@ -491,10 +491,9 @@ RÈGLES :
 """
                 ),
             ],
-            provider=self.provider,
             output_schema=QualityJudgeDecision,
+            provider=self.provider,
         )
-        decision = QualityJudgeDecision.model_validate_json(response.content)
 
         known_claim_ids = {claim.id for claim in claims}
         known_evidence_ids = set(

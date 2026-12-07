@@ -1,0 +1,109 @@
+{
+  "state": {
+    "session_id": "3152be46-40e0-4ccf-9adc-6204862b3b05",
+    "project_id": "test-project",
+    "topic": "Large language models in systematic reviews",
+    "objective": "Evaluate their use in evidence synthesis",
+    "context": "",
+    "status": "waiting_for_human",
+    "current_step": "research_questions",
+    "next_step": "wait_for_human",
+    "research_question_outcome": {
+      "status": "accepted",
+      "text": "RQ1. How are large language models applied in systematic reviews?\nRQ2. What methods evaluate their effectiveness and reliability?\nRQ3. What challenges limit their use in evidence synthesis?",
+      "questions": [
+        {
+          "identifier": "RQ1",
+          "question": "How are large language models applied in systematic reviews?"
+        },
+        {
+          "identifier": "RQ2",
+          "question": "What methods evaluate their effectiveness and reliability?"
+        },
+        {
+          "identifier": "RQ3",
+          "question": "What challenges limit their use in evidence synthesis?"
+        }
+      ],
+      "error": null,
+      "repair_attempts": 0
+    },
+    "generated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "How are large language models applied in systematic reviews?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "What methods evaluate their effectiveness and reliability?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "What challenges limit their use in evidence synthesis?"
+      }
+    ],
+    "validated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "How are large language models applied in systematic reviews?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "What methods evaluate their effectiveness and reliability?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "What challenges limit their use in evidence synthesis?"
+      }
+    ],
+    "modified_questions": [],
+    "approved_questions": [],
+    "human_question_approval": "pending",
+    "question_rejection_reason": null,
+    "screening_criteria": null,
+    "human_criteria_approval": null,
+    "query_construction": null,
+    "search_state": null,
+    "screening_result": null,
+    "download_eligibility": null,
+    "extraction_result": null,
+    "evidence_catalog": [],
+    "facets_by_question": {},
+    "retrieved_chunks": [],
+    "writing_result": null,
+    "quality_report": null,
+    "completed_steps": [],
+    "failed_steps": [],
+    "execution_history": [],
+    "supervisor_decisions": [],
+    "execution_attempts": [],
+    "human_review_history": [],
+    "revision_history": [],
+    "retry_counts": {},
+    "revision_count": 0,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "error": null,
+    "errors": [],
+    "output_validation_issue": null,
+    "final_result": null,
+    "created_at": "2026-12-07T19:39:40.335418Z",
+    "updated_at": "2026-12-07T19:39:40.335418Z"
+  },
+  "config": {
+    "project_id": "test-project",
+    "topic": "Large language models in systematic reviews",
+    "objective": "Evaluate their use in evidence synthesis",
+    "context": "",
+    "max_worker_executions": 100,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "search_max_steps": 5,
+    "target_papers": 10,
+    "rag_top_k": 5,
+    "rag_max_iterations": 3,
+    "chunk_size": 400,
+    "chunk_overlap": 80
+  },
+  "saved_at": "2026-12-07T19:39:40.345242Z"
+}

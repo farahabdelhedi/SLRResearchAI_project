@@ -26,6 +26,7 @@ from slrresearch.schemas.research_question import (
 )
 from slrresearch.schemas.screening import (
     DeduplicationResult,
+    ScreeningCriteria,
     ScreeningResult,
 )
 from slrresearch.schemas.writing_plan import (
@@ -381,6 +382,192 @@ def test_retry_runs_only_target_worker_and_tracks_attempts():
     assert [attempt.attempt for attempt in completed.execution_attempts] == [1, 2]
     assert len(completed.errors) == 1
     assert completed.error is None
+
+
+def test_retry_success_waiting_for_approval_clears_active_error_and_resumes():
+    state = make_state()
+    state.max_retries = 2
+    questions = make_questions()
+    outcome = make_outcome()
+    query_value = make_query_result()
+    rq_worker = SequenceWorker(
+        OrchestrationStep.RESEARCH_QUESTIONS,
+        [
+            result(
+                OrchestrationStep.RESEARCH_QUESTIONS,
+                WorkerExecutionStatus.FAILURE,
+                error="temporary Ollama CUDA failure",
+            ),
+            result(
+                OrchestrationStep.RESEARCH_QUESTIONS,
+                WorkerExecutionStatus.WAITING_FOR_HUMAN,
+                outcome,
+            ),
+        ],
+    )
+    query_worker = SequenceWorker(
+        OrchestrationStep.QUERY_CONSTRUCTION,
+        [result(
+            OrchestrationStep.QUERY_CONSTRUCTION,
+            WorkerExecutionStatus.SUCCESS,
+            query_value,
+        )],
+    )
+    criteria_worker = SequenceWorker(
+        OrchestrationStep.SCREENING_CRITERIA,
+        [result(
+            OrchestrationStep.SCREENING_CRITERIA,
+            WorkerExecutionStatus.WAITING_FOR_HUMAN,
+            {
+                "criteria": ScreeningCriteria(
+                    inclusion_criteria=["empirical research"],
+                    exclusion_criteria=["not relevant"],
+                )
+            },
+        )],
+    )
+    orchestrator = Orchestrator(
+        Supervisor(),
+        make_registry(rq_worker, query_worker, criteria_worker),
+    )
+
+    waiting_for_questions = orchestrator.run(state)
+    assert waiting_for_questions.status == SLRExecutionStatus.WAITING_FOR_HUMAN
+    assert waiting_for_questions.error is None
+    assert waiting_for_questions.errors[0].message == (
+        "temporary Ollama CUDA failure"
+    )
+    assert OrchestrationStep.RESEARCH_QUESTIONS not in (
+        waiting_for_questions.failed_steps
+    )
+
+    waiting_for_questions.approved_questions = questions
+    waiting_for_questions.human_question_approval = (
+        HumanApprovalStatus.APPROVED
+    )
+    waiting_for_criteria = orchestrator.resume(waiting_for_questions)
+
+    assert waiting_for_criteria.status == SLRExecutionStatus.WAITING_FOR_HUMAN
+    assert waiting_for_criteria.current_step == (
+        OrchestrationStep.SCREENING_CRITERIA
+    )
+    assert waiting_for_criteria.query_construction == query_value
+    assert waiting_for_criteria.error is None
+    assert len(waiting_for_criteria.errors) == 1
+    assert [attempt.status for attempt in waiting_for_criteria.execution_history] == [
+        WorkerExecutionStatus.FAILURE,
+        WorkerExecutionStatus.WAITING_FOR_HUMAN,
+        WorkerExecutionStatus.SUCCESS,
+        WorkerExecutionStatus.WAITING_FOR_HUMAN,
+    ]
+
+
+def test_exhausted_criteria_output_validation_pauses_for_human_recovery():
+    state = make_state(OrchestrationStep.SCREENING_CRITERIA)
+    state.max_retries = 1
+    state.approved_questions = make_questions()
+    state.human_question_approval = HumanApprovalStatus.APPROVED
+    issue = {
+        "step": OrchestrationStep.SCREENING_CRITERIA.value,
+        "schema_name": "ScreeningCriteria",
+        "message": "The generated criteria output is invalid.",
+        "raw_output_preview": "not valid json",
+        "repair_attempts": 1,
+    }
+    worker = SequenceWorker(
+        OrchestrationStep.SCREENING_CRITERIA,
+        [
+            result(
+                OrchestrationStep.SCREENING_CRITERIA,
+                WorkerExecutionStatus.FAILURE,
+                error="invalid structured output",
+            ).model_copy(update={
+                "metadata": {
+                    "failure_category": "output_validation",
+                    "output_validation_issue": issue,
+                }
+            }),
+            result(
+                OrchestrationStep.SCREENING_CRITERIA,
+                WorkerExecutionStatus.FAILURE,
+                error="invalid structured output",
+            ).model_copy(update={
+                "metadata": {
+                    "failure_category": "output_validation",
+                    "output_validation_issue": issue,
+                }
+            }),
+        ],
+    )
+
+    waiting = Orchestrator(
+        Supervisor(),
+        make_registry(worker),
+    ).run(state)
+
+    assert waiting.status == SLRExecutionStatus.WAITING_FOR_HUMAN
+    assert waiting.current_step == OrchestrationStep.SCREENING_CRITERIA
+    assert waiting.next_step == OrchestrationStep.WAIT_FOR_HUMAN
+    assert waiting.human_criteria_approval == HumanApprovalStatus.PENDING
+    assert waiting.output_validation_issue.schema_name == "ScreeningCriteria"
+    assert waiting.error is not None
+    assert len(waiting.errors) == 2
+    assert waiting.supervisor_decisions[-1].decision_type == (
+        SupervisorDecisionType.WAIT_FOR_HUMAN
+    )
+
+
+def test_invalid_research_questions_retry_before_human_fallback():
+    state = make_state()
+    state.max_retries = 2
+    invalid_outcome = WorkflowOutcome(
+        status="human_required",
+        text="Only one invalid question line.",
+        questions=[],
+        error="Three questions are required.",
+        repair_attempts=1,
+    )
+    issue = {
+        "step": OrchestrationStep.RESEARCH_QUESTIONS.value,
+        "schema_name": "ResearchQuestionFormat",
+        "message": invalid_outcome.error,
+        "raw_output_preview": invalid_outcome.text,
+        "repair_attempts": invalid_outcome.repair_attempts,
+    }
+    worker = SequenceWorker(
+        OrchestrationStep.RESEARCH_QUESTIONS,
+        [
+            result(
+                OrchestrationStep.RESEARCH_QUESTIONS,
+                WorkerExecutionStatus.FAILURE,
+                value=invalid_outcome,
+                error=invalid_outcome.error,
+            ).model_copy(update={
+                "metadata": {
+                    "failure_category": "output_validation",
+                    "output_validation_issue": issue,
+                }
+            })
+            for _ in range(state.max_retries + 1)
+        ],
+    )
+
+    waiting = Orchestrator(
+        Supervisor(),
+        make_registry(worker),
+    ).run(state)
+
+    assert len(worker.calls) == state.max_retries + 1
+    assert waiting.status == SLRExecutionStatus.WAITING_FOR_HUMAN
+    assert waiting.research_question_outcome.status == "human_required"
+    assert waiting.human_question_approval == HumanApprovalStatus.PENDING
+    assert (
+        waiting.output_validation_issue.schema_name
+        == "ResearchQuestionFormat"
+    )
+    assert waiting.supervisor_decisions[-1].decision_type == (
+        SupervisorDecisionType.WAIT_FOR_HUMAN
+    )
 
 
 def test_retry_budget_and_max_steps_are_enforced():

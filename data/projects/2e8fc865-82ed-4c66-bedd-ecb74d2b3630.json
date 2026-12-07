@@ -1,0 +1,9 @@
+{
+    "project_id": "2e8fc865-82ed-4c66-bedd-ecb74d2b3630",
+    "topic": "Applications of Large Language Models and Multi-Agent Systems in Automating Scientific Research and Systematic Literature Reviews",
+    "objective": "Analyze how Large Language Models (LLMs) and Multi-Agent Systems are used to automate the systematic literature review process. Identify the main agent architectures, orchestration strategies, retrieval techniques (RAG), and methods used for paper screening, scientific information extraction, and evidence synthesis. Evaluate their performance, reliability, limitations, and the role of Human-in-the-Loop validation.",
+    "context": "Focus on peer-reviewed scientific publications published between 2020 and 2026 in Artificial Intelligence, Natural Language Processing, and Computer Science. Include empirical studies, experimental evaluations, and proposed multi-agent frameworks. Consider research conducted using LangChain, LangGraph, Retrieval-Augmented Generation (RAG), and autonomous AI agents. Prioritize studies that evaluate accuracy, efficiency, reproducibility, and scientific traceability.",
+    "status": "failed",
+    "created_at": "2026-12-07T19:34:49.802010Z",
+    "updated_at": "2026-12-07T19:35:55.371242Z"
+}

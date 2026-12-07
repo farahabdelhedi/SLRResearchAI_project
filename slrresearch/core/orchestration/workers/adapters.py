@@ -38,10 +38,23 @@ class ResearchQuestionsWorker(BaseWorker):
                 {"human_approval": HumanApprovalStatus.PENDING.value},
             )
         return (
-            WorkerExecutionStatus.WAITING_FOR_HUMAN,
+            WorkerExecutionStatus.FAILURE,
             outcome,
-            "Automatic question validation requires human intervention.",
-            {"human_approval": HumanApprovalStatus.PENDING.value},
+            outcome.error or "Automatic question validation failed.",
+            {
+                "error_type": "output_validation",
+                "failure_category": "output_validation",
+                "output_validation_issue": {
+                    "step": self.step.value,
+                    "schema_name": "ResearchQuestionFormat",
+                    "message": (
+                        outcome.error
+                        or "The Research Questions did not pass validation."
+                    ),
+                    "raw_output_preview": outcome.text[:4000],
+                    "repair_attempts": outcome.repair_attempts,
+                },
+            },
         )
 
 

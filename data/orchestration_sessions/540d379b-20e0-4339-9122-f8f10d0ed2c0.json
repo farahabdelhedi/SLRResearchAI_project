@@ -1,0 +1,98 @@
+{
+  "state": {
+    "session_id": "540d379b-20e0-4339-9122-f8f10d0ed2c0",
+    "project_id": "test-project",
+    "topic": "Large language models in systematic reviews",
+    "objective": "Evaluate their use in evidence synthesis",
+    "context": "",
+    "status": "failed",
+    "current_step": "screening_criteria",
+    "next_step": null,
+    "research_question_outcome": null,
+    "generated_questions": [],
+    "validated_questions": [],
+    "modified_questions": [],
+    "approved_questions": [],
+    "human_question_approval": "pending",
+    "question_rejection_reason": null,
+    "screening_criteria": {
+      "inclusion_criteria": [
+        "Studies use language models."
+      ],
+      "exclusion_criteria": [
+        "Studies do not concern evidence synthesis."
+      ],
+      "inclusion_terms": [],
+      "exclusion_terms": []
+    },
+    "human_criteria_approval": "approved",
+    "query_construction": null,
+    "search_state": null,
+    "screening_result": null,
+    "download_eligibility": null,
+    "extraction_result": null,
+    "evidence_catalog": [],
+    "facets_by_question": {},
+    "retrieved_chunks": [],
+    "writing_result": null,
+    "quality_report": null,
+    "completed_steps": [],
+    "failed_steps": [
+      "screening_criteria"
+    ],
+    "execution_history": [],
+    "supervisor_decisions": [
+      {
+        "decision_type": "fail",
+        "current_step": "screening_criteria",
+        "next_step": null,
+        "reason": "Screening criteria require approved questions and an objective.",
+        "preconditions": [
+          "questions_approved: unsatisfied",
+          "objective: satisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {},
+        "created_at": "2026-12-07T19:26:58.711084Z"
+      }
+    ],
+    "execution_attempts": [],
+    "human_review_history": [
+      {
+        "step": "screening_criteria",
+        "decision": "approved",
+        "subject_id": null,
+        "reason": "",
+        "created_at": "2026-12-07T18:43:40.146864Z"
+      }
+    ],
+    "revision_history": [],
+    "retry_counts": {},
+    "revision_count": 0,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "error": {
+      "step": "screening_criteria",
+      "message": "Screening criteria require approved questions and an objective.",
+      "error_type": "supervisor_failure",
+      "attempt": 1,
+      "created_at": "2026-12-07T19:26:58.737178Z"
+    },
+    "errors": [
+      {
+        "step": "screening_criteria",
+        "message": "Screening criteria require approved questions and an objective.",
+        "error_type": "supervisor_failure",
+        "attempt": 1,
+        "created_at": "2026-12-07T19:26:58.737178Z"
+      }
+    ],
+    "output_validation_issue": null,
+    "final_result": null,
+    "created_at": "2026-12-07T18:43:40.135259Z",
+    "updated_at": "2026-12-07T19:26:58.737178Z"
+  },
+  "config": {},
+  "saved_at": "2026-12-07T19:26:58.782071Z"
+}

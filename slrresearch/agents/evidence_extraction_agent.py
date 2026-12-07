@@ -1,6 +1,5 @@
 
-import json
-import re
+from pydantic import BaseModel, Field
 
 from slrresearch.prompts.evidence_extraction_prompts import (
     build_evidence_extraction_prompt,
@@ -15,7 +14,17 @@ from slrresearch.core.adaptive_rag.contracts import (
     EvidenceFacet,
 )
 
-from slrresearch.services.llm_service import invoke_model
+from slrresearch.services.structured_output import invoke_structured_output
+
+
+class _EvidenceCandidate(BaseModel):
+    chunk_id: str = Field(min_length=1)
+    answer: str = Field(min_length=1)
+    supporting_quote: str = Field(min_length=1)
+
+
+class _EvidenceCandidateBatch(BaseModel):
+    evidences: list[_EvidenceCandidate]
 
 
 class EvidenceExtractionAgent:
@@ -27,39 +36,6 @@ class EvidenceExtractionAgent:
     def __init__(self, model, provider: str = "demo"):
         self.model = model
         self.provider = provider
-
-    @staticmethod
-    def _extract_json(content: str) -> dict:
-        """Extrait un objet JSON depuis la réponse du LLM."""
-
-        cleaned = re.sub(
-            r"^```(?:json)?\s*",
-            "",
-            content.strip(),
-            flags=re.IGNORECASE,
-        )
-
-        cleaned = re.sub(
-            r"\s*```$",
-            "",
-            cleaned,
-        )
-
-        start = cleaned.find("{")
-        end = cleaned.rfind("}")
-
-        if start < 0 or end < start:
-            raise ValueError(
-                "Aucun objet JSON trouvé dans la réponse du LLM."
-            )
-
-        try:
-            return json.loads(cleaned[start:end + 1])
-
-        except json.JSONDecodeError as error:
-            raise ValueError(
-                "Le LLM a retourné un JSON invalide."
-            ) from error
 
     def extract(
         self,
@@ -88,25 +64,13 @@ class EvidenceExtractionAgent:
             facets=facets,
         )
 
-        response = invoke_model(
+        data = invoke_structured_output(
             model=self.model,
             messages=prompt,
+            output_schema=_EvidenceCandidateBatch,
             provider=self.provider,
         )
-
-        data = self._extract_json(response.content)
-
-        if not isinstance(data, dict):
-            raise ValueError(
-                "Le résultat doit être un objet JSON."
-            )
-
-        raw_evidences = data.get("evidences")
-
-        if not isinstance(raw_evidences, list):
-            raise ValueError(
-                "Le champ 'evidences' doit être une liste."
-            )
+        raw_evidences = data.evidences
 
         # Associer chaque identifiant à son chunk original.
         chunks_by_id = {
@@ -118,20 +82,9 @@ class EvidenceExtractionAgent:
         seen = set()
 
         for item in raw_evidences:
-
-            if not isinstance(item, dict):
-                continue
-
-            chunk_id = item.get("chunk_id")
-            answer = item.get("answer")
-            quote = item.get("supporting_quote")
-
-            if not all([
-                isinstance(chunk_id, str),
-                isinstance(answer, str),
-                isinstance(quote, str),
-            ]):
-                continue
+            chunk_id = item.chunk_id
+            answer = item.answer
+            quote = item.supporting_quote
 
             answer = answer.strip()
             quote = quote.strip()

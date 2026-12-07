@@ -1,0 +1,9 @@
+{
+    "project_id": "77249e4d-eeea-471d-a760-d255e9d44b28",
+    "topic": "L'utilisation de l'intelligence artificielle et des systèmes multi-agents pour l'automatisation de l'analyse et du diagnostic des images médicales.",
+    "objective": "Étudier les avancées récentes de l'intelligence artificielle dans l'analyse automatisée des images médicales. Identifier et comparer les principales architectures utilisées, notamment les réseaux de neurones convolutifs (CNN), les Transformers visuels et les systèmes multi-agents. Analyser leurs performances dans la détection, la classification et la segmentation des anomalies médicales. Évaluer leur précision, leur fiabilité, leur capacité de généralisation et leur explicabilité afin d'identifier les avantages et les limites de ces approches dans le domaine médical.",
+    "context": "Cette étude porte sur les publications scientifiques évaluées par des pairs entre 2020 et 2026 dans les domaines de l'intelligence artificielle, de la vision par ordinateur et de l'imagerie médicale. Elle prend en considération les travaux utilisant des images IRM, des scanners et des radiographies. Les études doivent présenter des résultats expérimentaux et utiliser des métriques d'évaluation telles que l'exactitude (Accuracy), la précision (Precision), le rappel (Recall), le score F1 et l'AUC. Une attention particulière sera accordée à l'explicabilité des modèles, à la qualité des données et à la validation humaine des résultats.",
+    "status": "failed",
+    "created_at": "2026-12-07T19:58:36.304532Z",
+    "updated_at": "2026-12-07T21:11:42.792347Z"
+}

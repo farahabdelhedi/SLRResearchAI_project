@@ -45,6 +45,10 @@ from slrresearch.schemas.writing_plan import (
     WritingPlanMetrics,
     WritingPlanStep,
 )
+from slrresearch.services.structured_output import (
+    StructuredOutputValidationError,
+    invoke_structured_output,
+)
 
 
 def question() -> ResearchQuestion:
@@ -334,6 +338,86 @@ def test_worker_exceptions_are_structured_with_context():
     assert "dependency failed" in result.metadata["traceback"]
 
 
+def test_worker_preserves_structured_output_validation_context():
+    error = StructuredOutputValidationError(
+        raw_output="not json",
+        schema_name="ScreeningCriteria",
+        validation_error="Invalid JSON",
+        repair_attempts=1,
+    )
+
+    result = FakeWorker(error=error).execute(
+        make_state(OrchestrationStep.SEARCH)
+    )
+
+    assert result.status == WorkerExecutionStatus.FAILURE
+    assert result.metadata["failure_category"] == "output_validation"
+    issue = result.metadata["output_validation_issue"]
+    assert issue["schema_name"] == "ScreeningCriteria"
+    assert issue["raw_output_preview"] == "not json"
+    assert issue["repair_attempts"] == 1
+
+
+def test_common_output_repair_runs_only_on_final_worker_attempt():
+    class SequenceModel:
+        def __init__(self):
+            self.responses = iter([
+                "Not JSON",
+                "Still not JSON",
+                """
+                {
+                  "inclusion_criteria": ["Studies analyze systematic reviews."],
+                  "exclusion_criteria": ["Studies are unrelated to the objective."]
+                }
+                """,
+            ])
+            self.calls = 0
+
+        def invoke(self, messages):
+            self.calls += 1
+            return SimpleNamespace(content=next(self.responses))
+
+    class StructuredOutputWorker(BaseWorker):
+        step = OrchestrationStep.SCREENING_CRITERIA
+
+        def __init__(self, model):
+            self.model = model
+
+        def _execute(self, state):
+            criteria = invoke_structured_output(
+                model=self.model,
+                messages="Generate criteria.",
+                output_schema=ScreeningCriteria,
+            )
+            return (
+                WorkerExecutionStatus.SUCCESS,
+                criteria,
+                "Criteria generated.",
+                {},
+            )
+
+    state = make_state(OrchestrationStep.SCREENING_CRITERIA)
+    state.max_retries = 2
+    model = SequenceModel()
+    worker = StructuredOutputWorker(model)
+
+    first_attempt = worker.execute(state)
+    assert first_attempt.status == WorkerExecutionStatus.FAILURE
+    assert first_attempt.metadata["output_validation_issue"][
+        "repair_attempts"
+    ] == 0
+    assert model.calls == 1
+
+    state.retry_counts[OrchestrationStep.SCREENING_CRITERIA] = 2
+    final_attempt = worker.execute(state)
+
+    assert final_attempt.status == WorkerExecutionStatus.SUCCESS
+    assert final_attempt.result.inclusion_criteria == [
+        "Studies analyze systematic reviews."
+    ]
+    assert model.calls == 3
+
+
 def test_registry_registration_lookup_duplicates_and_missing_workers():
     worker = FakeWorker()
     registry = build_worker_registry([worker])
@@ -384,7 +468,7 @@ def test_research_questions_worker_starts_review_without_approval():
     assert state.human_question_approval == HumanApprovalStatus.PENDING
 
 
-def test_research_questions_worker_reports_invalid_outcome_for_human():
+def test_research_questions_worker_returns_invalid_output_for_retry():
     invalid = WorkflowOutcome(
         status="human_required",
         text="Questions need review",
@@ -398,8 +482,9 @@ def test_research_questions_worker_reports_invalid_outcome_for_human():
         workflow,
     ).execute(make_state(OrchestrationStep.RESEARCH_QUESTIONS))
 
-    assert result.status == WorkerExecutionStatus.WAITING_FOR_HUMAN
+    assert result.status == WorkerExecutionStatus.FAILURE
     assert result.result is invalid
+    assert result.metadata["failure_category"] == "output_validation"
     assert workflow.calls == []
 
 

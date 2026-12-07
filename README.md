@@ -206,6 +206,8 @@ Use the `/api/orchestration` endpoints in Swagger:
 5. If screening or full-text eligibility returns a review queue, submit a decision for every queued paper to the corresponding `/screening/review` or `/eligibility/review` endpoint, then resume.
 6. Use `GET /api/orchestration/{session_id}` to inspect the state, worker results, decisions, and human-review history.
 
+Structured LLM outputs are validated against their Pydantic schema. In an orchestration run, the shared repair call is deferred until the final Worker attempt; valid outputs do not trigger an extra LLM call. Service errors and missing/semantically invalid content are not repaired by inventing data. Invalid Research Questions also receive the configured Worker retries before the session pauses for human input. If Screening Criteria still fails validation after retries and repair, enter criteria in the review screen (or `PUT /api/orchestration/{session_id}/criteria/edit`), explicitly approve them with the criteria review endpoint, then resume. The original failures remain in the session error history.
+
 The orchestration session store is in memory. Run one API process for this local test; restarting the server loses active orchestration sessions. Search uses external bibliographic sources, PDF eligibility may download files, and RAG requires a reachable Qdrant service and a configured embedding provider. The API does not expose a human override for a Quality `ESCALATE` verdict.
 
 ## Running Tests

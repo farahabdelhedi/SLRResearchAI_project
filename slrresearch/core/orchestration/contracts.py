@@ -120,9 +120,26 @@ class OrchestrationError(BaseModel):
     )
 
 
+class OutputValidationIssue(BaseModel):
+    step: OrchestrationStep
+    schema_name: str = Field(min_length=1)
+    message: str = Field(min_length=1)
+    raw_output_preview: str = ""
+    repair_attempts: int = Field(default=0, ge=0)
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc)
+    )
+
+
 class HumanReviewRecord(BaseModel):
     step: OrchestrationStep
-    decision: Literal["approved", "rejected", "include", "exclude"]
+    decision: Literal[
+        "approved",
+        "rejected",
+        "include",
+        "exclude",
+        "corrected",
+    ]
     subject_id: str | None = None
     reason: str = ""
     created_at: datetime = Field(

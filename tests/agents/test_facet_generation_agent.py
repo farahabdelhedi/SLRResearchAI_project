@@ -27,6 +27,16 @@ class FakeStructuredModel:
         return self.output
 
 
+class SequenceStructuredModel:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.prompts = []
+
+    def invoke(self, prompt):
+        self.prompts.append(prompt)
+        return self.responses.pop(0)
+
+
 def create_questions():
     return [
         ResearchQuestion(
@@ -304,3 +314,37 @@ def test_facet_generation_agent_rejects_duplicate_facet_ids():
         match="IDs de facettes dupliqués pour RQ1",
     ):
         agent.run(create_questions())
+
+
+def test_facet_generation_agent_repairs_invalid_json():
+    model = SequenceStructuredModel([
+        "The response is not JSON.",
+        create_facets_output(),
+    ])
+    agent = FacetGenerationAgent(model)
+
+    result = agent.run(create_questions())
+
+    assert len(result) == 3
+    assert len(model.prompts) == 2
+    assert "Candidate response" in model.prompts[1]
+
+
+def test_facet_generation_agent_repairs_semantically_invalid_output():
+    invalid_output = FacetGenerationOutput(
+        groups=[
+            group
+            for group in create_facets_output().groups
+            if group.question_id != "RQ3"
+        ]
+    )
+    model = SequenceStructuredModel([
+        invalid_output,
+        create_facets_output(),
+    ])
+    agent = FacetGenerationAgent(model)
+
+    result = agent.run(create_questions())
+
+    assert set(result) == {"RQ1", "RQ2", "RQ3"}
+    assert len(model.prompts) == 2

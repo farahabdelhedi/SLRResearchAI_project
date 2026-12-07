@@ -1,6 +1,10 @@
 
 import json
 import re
+from collections.abc import Callable
+from typing import Any
+
+from pydantic import BaseModel
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
@@ -19,7 +23,7 @@ from slrresearch.schemas.writing_plan import (
     WritingStepResult,
 )
 
-from slrresearch.services.llm_service import invoke_model
+from slrresearch.services.structured_output import invoke_structured_output
 
 
 class WritingAgent:
@@ -263,19 +267,22 @@ class WritingAgent:
         self,
         system_prompt: str,
         user_prompt: str,
+        output_schema: type[BaseModel],
+        normalizer: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     ) -> dict:
         """Appeler le LLM et récupérer une réponse JSON."""
 
-        response = invoke_model(
+        result = invoke_structured_output(
             model=self.model,
             messages=[
                 SystemMessage(content=system_prompt),
                 HumanMessage(content=user_prompt),
             ],
+            output_schema=output_schema,
             provider=self.provider,
+            normalizer=normalizer,
         )
-
-        return self._extract_json(response.content)
+        return result.model_dump()
 
     # ========================================================
     # 3. ToT candidate generation
@@ -310,6 +317,11 @@ class WritingAgent:
             data = self._invoke_json(
                 system_prompt=system_prompt,
                 user_prompt=prompt,
+                output_schema=WritingPlanCandidate,
+                normalizer=lambda value: self._normalize_candidate_evidence_ids(
+                    data=self._normalize_plan_data(value),
+                    evidence_catalog=evidence_catalog,
+                ),
             )
 
             data = self._normalize_plan_data(data)
@@ -493,6 +505,7 @@ Ne retourne aucun texte en dehors du JSON.
                 "ne jamais inventer de citations."
             ),
             user_prompt=prompt,
+            output_schema=WritingStepResult,
         )
 
         result = WritingStepResult.model_validate(data)
@@ -660,9 +673,13 @@ RÈGLES OBLIGATOIRES :
                 "modifier les étapes déjà exécutées."
             ),
             user_prompt=replanning_prompt,
+            output_schema=WritingPlanCandidate,
+            normalizer=lambda value: self._normalize_candidate_evidence_ids(
+                data=self._normalize_plan_data(value),
+                evidence_catalog=evidence_catalog,
+            ),
         )
 
-        # Normaliser également le candidat de replanning.
         data = self._normalize_plan_data(data)
         data = self._normalize_candidate_evidence_ids(
             data=data,

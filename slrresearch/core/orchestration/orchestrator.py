@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from datetime import datetime, timezone
 from traceback import format_exc
 from typing import Any
@@ -8,6 +9,7 @@ from slrresearch.core.orchestration.contracts import (
     HumanApprovalStatus,
     OrchestrationError,
     OrchestrationStep,
+    OutputValidationIssue,
     RevisionAttempt,
     SLRExecutionStatus,
     SupervisorDecision,
@@ -39,12 +41,18 @@ class Orchestrator:
         supervisor: Supervisor,
         worker_registry: WorkerRegistry,
         max_steps: int = 100,
+        on_state_change: Callable[[SLRState], None] | None = None,
     ) -> None:
         if max_steps < 1:
             raise ValueError("max_steps must be at least one.")
         self.supervisor = supervisor
         self.worker_registry = worker_registry
         self.max_steps = max_steps
+        self.on_state_change = on_state_change
+
+    def _notify_state_change(self, state: SLRState) -> None:
+        if self.on_state_change is not None:
+            self.on_state_change(state)
 
     def run(self, state: SLRState) -> SLRState:
         if state.status in {
@@ -63,6 +71,7 @@ class Orchestrator:
         state.status = SLRExecutionStatus.IN_PROGRESS
         state.next_step = state.current_step
         state.updated_at = datetime.now(timezone.utc)
+        self._notify_state_change(state)
         return self._drive(state, resume_waiting_result=True)
 
     def _drive(
@@ -103,7 +112,24 @@ class Orchestrator:
             if decision.decision_type == SupervisorDecisionType.WAIT_FOR_HUMAN:
                 state.status = SLRExecutionStatus.WAITING_FOR_HUMAN
                 state.next_step = OrchestrationStep.WAIT_FOR_HUMAN
+                if (
+                    state.output_validation_issue is not None
+                    and state.output_validation_issue.step
+                    == OrchestrationStep.SCREENING_CRITERIA
+                ):
+                    state.human_criteria_approval = (
+                        HumanApprovalStatus.PENDING
+                    )
+                if (
+                    state.output_validation_issue is not None
+                    and state.output_validation_issue.step
+                    == OrchestrationStep.RESEARCH_QUESTIONS
+                ):
+                    state.human_question_approval = (
+                        HumanApprovalStatus.PENDING
+                    )
                 state.updated_at = datetime.now(timezone.utc)
+                self._notify_state_change(state)
                 return state
 
             if decision.decision_type == SupervisorDecisionType.FINISH:
@@ -161,6 +187,7 @@ class Orchestrator:
             state.next_step = target_step
             state.status = SLRExecutionStatus.IN_PROGRESS
             state.updated_at = datetime.now(timezone.utc)
+            self._notify_state_change(state)
 
             last_result = self._execute_step(state, target_step)
             if last_result is None:
@@ -326,6 +353,8 @@ class Orchestrator:
         state.current_step = step
         state.next_step = None
         state.status = SLRExecutionStatus.IN_PROGRESS
+        state.updated_at = datetime.now(timezone.utc)
+        self._notify_state_change(state)
         if len(state.execution_history) >= self.max_steps:
             self._fail(
                 state,
@@ -400,7 +429,17 @@ class Orchestrator:
             )
 
         try:
-            if result.status != WorkerExecutionStatus.FAILURE:
+            is_final_rq_validation_failure = (
+                result.status == WorkerExecutionStatus.FAILURE
+                and result.step == OrchestrationStep.RESEARCH_QUESTIONS
+                and result.metadata.get("failure_category")
+                == "output_validation"
+                and result.attempt > state.max_retries
+            )
+            if (
+                result.status != WorkerExecutionStatus.FAILURE
+                or is_final_rq_validation_failure
+            ):
                 self._update_business_state(state, result)
         except Exception as error:
             error_type = (
@@ -424,6 +463,7 @@ class Orchestrator:
         self._record_worker_result(state, result)
         state.next_step = None
         state.updated_at = datetime.now(timezone.utc)
+        self._notify_state_change(state)
         return result
 
     def _update_business_state(
@@ -573,6 +613,16 @@ class Orchestrator:
         if result.status == WorkerExecutionStatus.FAILURE:
             if result.step not in state.failed_steps:
                 state.failed_steps.append(result.step)
+            issue_data = result.metadata.get("output_validation_issue")
+            if isinstance(issue_data, dict):
+                state.output_validation_issue = (
+                    OutputValidationIssue.model_validate(issue_data)
+                )
+            elif (
+                state.output_validation_issue is not None
+                and state.output_validation_issue.step == result.step
+            ):
+                state.output_validation_issue = None
             error = OrchestrationError(
                 step=result.step,
                 message=result.error or result.message or "Worker failed.",
@@ -585,12 +635,26 @@ class Orchestrator:
             state.error = error
             state.errors.append(error)
         elif result.status == WorkerExecutionStatus.SUCCESS:
+            if (
+                state.output_validation_issue is not None
+                and state.output_validation_issue.step == result.step
+            ):
+                state.output_validation_issue = None
             self._mark_completed(state, result.step)
             if result.step in state.failed_steps:
                 state.failed_steps.remove(result.step)
             if state.error is not None and state.error.step == result.step:
                 state.error = None
         elif result.status == WorkerExecutionStatus.WAITING_FOR_HUMAN:
+            if (
+                state.output_validation_issue is not None
+                and state.output_validation_issue.step == result.step
+            ):
+                state.output_validation_issue = None
+            if result.step in state.failed_steps:
+                state.failed_steps.remove(result.step)
+            if state.error is not None and state.error.step == result.step:
+                state.error = None
             state.status = SLRExecutionStatus.WAITING_FOR_HUMAN
             state.next_step = OrchestrationStep.WAIT_FOR_HUMAN
 
@@ -609,6 +673,7 @@ class Orchestrator:
     ) -> None:
         state.supervisor_decisions.append(decision.model_copy(deep=True))
         state.updated_at = datetime.now(timezone.utc)
+        self._notify_state_change(state)
 
     def _finish(self, state: SLRState) -> None:
         self._mark_completed(state, OrchestrationStep.QUALITY)
@@ -621,6 +686,7 @@ class Orchestrator:
             else None
         )
         state.updated_at = datetime.now(timezone.utc)
+        self._notify_state_change(state)
 
     def _fail(
         self,
@@ -652,3 +718,4 @@ class Orchestrator:
         if metadata:
             state.final_result = {"failure_metadata": metadata}
         state.updated_at = datetime.now(timezone.utc)
+        self._notify_state_change(state)
