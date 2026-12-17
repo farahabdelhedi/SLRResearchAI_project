@@ -1,3 +1,6 @@
+import json
+from types import SimpleNamespace
+
 import pytest
 from pydantic import ValidationError
 
@@ -119,6 +122,16 @@ class SequencedJudgeModel:
 
     def with_structured_output(self, schema):
         return FakeStructuredModel(next(self.responses))
+
+
+class RawSequenceJudgeModel:
+    def __init__(self, responses):
+        self.responses = iter(responses)
+        self.messages = []
+
+    def invoke(self, messages):
+        self.messages.append(messages)
+        return SimpleNamespace(content=next(self.responses))
 
 
 def judge_response(**overrides):
@@ -518,6 +531,30 @@ def test_evaluate_accepts_grounded_report_and_uses_structured_judge():
     assert result.missing_rq_ids == []
     assert result.quality_score == 0.95
     assert result.evidence_traceability[0].paper_id == "PAPER_01"
+
+
+def test_quality_judge_repairs_empty_json_with_compact_task_context():
+    model = RawSequenceJudgeModel(
+        [
+            "",
+            json.dumps(judge_response()),
+        ]
+    )
+    agent = QualityAgent(model=model, provider="test")
+
+    result = agent.evaluate(
+        report=make_supported_report(),
+        evidence_catalog=make_evidence_catalog(),
+        questions=[make_question()],
+        objective="Review methods for software testing.",
+    )
+
+    prompt = model.messages[0][1].content
+    assert result.verdict == "ACCEPT"
+    assert len(model.messages) == 2
+    assert "Machine learning improves software testing." in prompt
+    assert '"tool_calls"' not in prompt
+    assert "Candidate response" in model.messages[1]
 
 
 def test_judge_cannot_accept_a_claim_with_unknown_evidence():

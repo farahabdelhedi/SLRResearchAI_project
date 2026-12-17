@@ -23,7 +23,7 @@ from slrresearch.core.orchestration.worker_registry import (
     WorkerNotRegisteredError,
     WorkerRegistry,
 )
-from slrresearch.core.orchestration.workers.base import Worker
+from slrresearch.core.orchestration.workers.base import BaseWorker, Worker
 from slrresearch.core.react.contracts import SearchState
 from slrresearch.schemas.download_eligibility import DownloadEligibilityResult
 from slrresearch.schemas.quality import QualityReport
@@ -390,7 +390,13 @@ class Orchestrator:
                         state.extraction_result
                     )
                 )
-            raw_result = worker.execute(state)
+            if isinstance(worker, BaseWorker):
+                raw_result = worker.execute(
+                    state,
+                    progress_callback=self._notify_state_change,
+                )
+            else:
+                raw_result = worker.execute(state)
             if not isinstance(raw_result, WorkerExecutionResult):
                 raw_result = WorkerExecutionResult.model_validate(raw_result)
             if raw_result.step != step:

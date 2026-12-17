@@ -1,4 +1,7 @@
 
+import json
+from types import SimpleNamespace
+
 import pytest
 
 from slrresearch.agents.writing_agent import WritingAgent
@@ -232,6 +235,116 @@ def test_generate_candidate_retries_with_authorized_ids(agent, monkeypatch):
     assert len(prompts) == 2
     assert "chunk_999" in prompts[1]
     assert "RQ1::PAPER_002::CHUNK_002" in prompts[1]
+
+
+def test_generate_candidate_repairs_missing_objective_and_invalid_mode(agent):
+    invalid_candidate = {
+        "strategy": "tot",
+        "objective": "Analyze the evidence.",
+        "steps": [
+            {
+                "id": "S1",
+                "question_ids": ["RQ1"],
+                "evidence_ids": ["E1"],
+                "mode": "identification",
+            }
+        ],
+    }
+    valid_candidate = {
+        "strategy": "tot",
+        "objective": "Analyze the evidence.",
+        "steps": [
+            {
+                "id": "S1",
+                "question_ids": ["RQ1"],
+                "objective": "Synthesize the evidence.",
+                "evidence_ids": ["E1"],
+                "mode": "synthesis",
+            }
+        ],
+    }
+
+    class SequenceModel:
+        def __init__(self):
+            self.responses = [invalid_candidate, valid_candidate]
+            self.messages = []
+
+        def invoke(self, messages):
+            self.messages.append(messages)
+            return SimpleNamespace(
+                content=json.dumps(self.responses.pop(0))
+            )
+
+    model = SequenceModel()
+    agent.model = model
+
+    candidate = agent._generate_candidate(
+        objective="Analyze the evidence.",
+        questions=[{"identifier": "RQ1"}],
+        evidence_catalog=[{"id": "E1"}],
+        candidate_number=1,
+    )
+
+    assert candidate.steps[0].objective == "Synthesize the evidence."
+    assert candidate.steps[0].mode == "synthesis"
+    assert len(model.messages) == 2
+
+
+def test_generate_candidate_retries_with_only_available_facets(
+    agent, monkeypatch
+):
+    responses = iter(
+        [
+            {
+                "strategy": "tot",
+                "objective": "Analyze the evidence.",
+                "steps": [
+                    {
+                        "id": "S1",
+                        "question_ids": ["RQ1"],
+                        "objective": "Describe benefits.",
+                        "evidence_ids": ["E1"],
+                        "required_facets": ["benefits"],
+                    }
+                ],
+            },
+            {
+                "strategy": "tot",
+                "objective": "Analyze the evidence.",
+                "steps": [
+                    {
+                        "id": "S1",
+                        "question_ids": ["RQ1"],
+                        "objective": "Describe applications.",
+                        "evidence_ids": ["E1"],
+                        "required_facets": ["applications"],
+                    }
+                ],
+            },
+        ]
+    )
+    prompts = []
+
+    def invoke_json(**kwargs):
+        prompts.append(kwargs["user_prompt"])
+        return next(responses)
+
+    monkeypatch.setattr(agent, "_invoke_json", invoke_json)
+
+    candidate = agent._generate_candidate(
+        objective="Analyze the evidence.",
+        questions=[{"identifier": "RQ1"}],
+        evidence_catalog=[{"id": "E1"}],
+        candidate_number=1,
+        available_facets_by_question={"RQ1": {"applications"}},
+    )
+
+    assert candidate.steps[0].required_facets == ["applications"]
+    assert len(prompts) == 2
+    assert '"RQ1": [' in prompts[0]
+    assert '"applications"' in prompts[0]
+    assert "unavailable facets by step" in prompts[1]
+    assert '"benefits"' in prompts[1]
 
 
 def test_replan_normalizes_evidence_ids(agent, monkeypatch):

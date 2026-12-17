@@ -1,4 +1,6 @@
 
+from collections.abc import Callable
+
 from slrresearch.core.react.contracts import PaperRecord
 
 from slrresearch.schemas.screening import ScreeningResult
@@ -66,6 +68,10 @@ class DownloadEligibilityAgent:
         papers: list[PaperRecord] | ScreeningResult,
         inclusion_criteria: list[str],
         exclusion_criteria: list[str] | None = None,
+        previous_result: DownloadEligibilityResult | None = None,
+        progress_callback: (
+            Callable[[DownloadEligibilityResult], None] | None
+        ) = None,
     ) -> DownloadEligibilityResult:
         """
         Traite les articles sélectionnés lors du screening.
@@ -107,50 +113,84 @@ class DownloadEligibilityAgent:
                 "Les critères d'exclusion ne doivent pas être vides."
             )
 
-        results = []
-        included_papers = []
-        excluded_papers = []
-        human_review_queue = []
+        paper_ids = {paper.id for paper in paper_list}
+        can_reuse_previous = (
+            previous_result is not None
+            and previous_result.evaluated_inclusion_criteria
+            == inclusion_criteria
+            and previous_result.evaluated_exclusion_criteria
+            == exclusion_criteria
+        )
+        results_by_id = {
+            result.paper_id: result
+            for result in (
+                previous_result.papers if can_reuse_previous else []
+            )
+            if result.paper_id in paper_ids
+        }
+
+        def build_result(
+            current_paper_id: str | None,
+        ) -> DownloadEligibilityResult:
+            results = [
+                results_by_id[paper.id]
+                for paper in paper_list
+                if paper.id in results_by_id
+            ]
+            included_papers = []
+            excluded_papers = []
+            human_review_queue = []
+
+            for paper in paper_list:
+                result = results_by_id.get(paper.id)
+                if result is None:
+                    continue
+                if result.status in {
+                    "download_failed",
+                    "extraction_failed",
+                    "human_review_required",
+                }:
+                    human_review_queue.append(paper.id)
+                elif result.status == "completed":
+                    decision = result.eligibility
+                    if decision is None:
+                        human_review_queue.append(paper.id)
+                    elif decision.decision == "include":
+                        included_papers.append(paper)
+                    elif decision.decision == "exclude":
+                        excluded_papers.append(paper.id)
+                    else:
+                        human_review_queue.append(paper.id)
+
+            return DownloadEligibilityResult(
+                papers=results,
+                included_papers=included_papers,
+                excluded_papers=excluded_papers,
+                human_review_queue=human_review_queue,
+                total_papers=len(paper_list),
+                current_paper_id=current_paper_id,
+                evaluated_inclusion_criteria=list(inclusion_criteria),
+                evaluated_exclusion_criteria=list(exclusion_criteria),
+            )
+
+        def publish_progress(current_paper_id: str | None) -> None:
+            if progress_callback is not None:
+                progress_callback(build_result(current_paper_id))
 
         for paper in paper_list:
+            if paper.id in results_by_id:
+                continue
+
+            publish_progress(paper.id)
             result = self._process_paper(
                 paper=paper,
                 inclusion_criteria=inclusion_criteria,
                 exclusion_criteria=exclusion_criteria,
             )
+            results_by_id[paper.id] = result
+            publish_progress(None)
 
-            results.append(result)
-
-            # Tous les cas qui ne permettent pas une décision
-            # automatique fiable doivent être examinés par un humain.
-            if result.status in {
-                "download_failed",
-                "extraction_failed",
-                "human_review_required",
-            }:
-                human_review_queue.append(paper.id)
-
-            elif result.status == "completed":
-                decision = result.eligibility
-
-                if decision is None:
-                    human_review_queue.append(paper.id)
-
-                elif decision.decision == "include":
-                    included_papers.append(paper)
-
-                elif decision.decision == "exclude":
-                    excluded_papers.append(paper.id)
-
-                else:
-                    human_review_queue.append(paper.id)
-
-        return DownloadEligibilityResult(
-            papers=results,
-            included_papers=included_papers,
-            excluded_papers=excluded_papers,
-            human_review_queue=human_review_queue,
-        )
+        return build_result(None)
 
     def _process_paper(
         self,
@@ -259,7 +299,7 @@ class DownloadEligibilityAgent:
                 error=f"Text extraction failed: {exc}",
             )
 
-        if not extraction.success or not extraction.full_text.strip():
+        if not extraction.full_text.strip():
             return PaperDownloadEligibilityResult(
                 paper_id=paper.id,
                 retrieval=retrieval,
@@ -281,6 +321,7 @@ class DownloadEligibilityAgent:
                 full_text=extraction.full_text,
                 inclusion_criteria=inclusion_criteria,
                 exclusion_criteria=exclusion_criteria,
+                pages=extraction.pages,
             )
 
         except Exception as exc:

@@ -279,13 +279,14 @@ function renderEligibilityDetails(slr) {
     }
 
     const items = dl.papers || [];
+    const totalPapers = dl.total_papers || items.length;
     return `
         <div class="section-block">
             <h4>Téléchargement PDF & Éligibilité plein texte</h4>
             <div class="kv-grid">
                 <div class="kv-box">
-                    <div class="kv-label">Articles évalués</div>
-                    <div class="kv-value">${items.length}</div>
+                    <div class="kv-label">Articles traités</div>
+                    <div class="kv-value">${items.length} / ${totalPapers}</div>
                 </div>
                 <div class="kv-box">
                     <div class="kv-label">Articles inclus</div>
@@ -300,6 +301,11 @@ function renderEligibilityDetails(slr) {
                     <div class="kv-value">${(dl.human_review_queue || []).length}</div>
                 </div>
             </div>
+            ${
+                dl.current_paper_id
+                    ? `<div class="card-subtitle" style="margin-top: 10px;">Article en cours : <code class="mono">${escapeHtml(dl.current_paper_id)}</code></div>`
+                    : ""
+            }
 
             ${
                 items.length > 0

@@ -35,9 +35,17 @@ def valid_decision():
         "paper_id": "paper-001",
         "decision": "include",
         "confidence": 0.95,
-        "criterion_assessments": [],
+        "criterion_assessments": [
+            {
+                "criterion": "Uses machine learning",
+                "status": "satisfied",
+                "evidence": "Full article text.",
+                "page_number": None,
+                "explanation": "The article provides direct evidence.",
+            }
+        ],
         "reasons": ["The study satisfies the inclusion criteria."],
-        "evidence": ["Machine learning was used in the study."],
+        "evidence": ["Full article text."],
         "needs_human_review": False,
     }
 
@@ -86,7 +94,7 @@ def test_evaluate_rejects_empty_inclusion_criteria(evaluator):
         evaluator.evaluate(
             paper_id="paper-001",
             title="Study",
-            full_text="Full article text",
+            full_text="Full article text.",
             inclusion_criteria=[],
             exclusion_criteria=[],
         )
@@ -128,7 +136,7 @@ def test_evaluate_repairs_schema_validation_errors(
     result = evaluator.evaluate(
         paper_id="paper-001",
         title="Study",
-        full_text="Full article text",
+        full_text="Full article text.",
         inclusion_criteria=["Uses machine learning"],
         exclusion_criteria=[],
     )
@@ -151,13 +159,78 @@ def test_evaluate_repairs_mismatched_paper_id(
     result = evaluator.evaluate(
         paper_id="paper-001",
         title="Study",
-        full_text="Full article text",
+        full_text="Full article text.",
         inclusion_criteria=["Uses machine learning"],
         exclusion_criteria=[],
     )
 
     assert result.paper_id == "paper-001"
     assert len(model.prompts) == 2
+
+
+def test_long_text_is_evaluated_in_bounded_segments(
+    evaluator, valid_decision, monkeypatch
+):
+    monkeypatch.setattr(
+        evaluator_module,
+        "build_chunk_evidence_prompt",
+        lambda **kwargs: "Evaluate one segment.",
+    )
+    monkeypatch.setattr(
+        evaluator_module,
+        "build_evidence_summary_decision_prompt",
+        lambda **kwargs: "Decide from collected evidence.",
+    )
+    chunk_output = {
+        "assessments": [
+            {
+                "criterion": "Uses machine learning",
+                "finding": "supports",
+                "quote": "Full article text.",
+                "page_number": None,
+            }
+        ]
+    }
+    evaluator.model = SequenceModel(
+        [
+            json.dumps(chunk_output),
+            json.dumps(chunk_output),
+            json.dumps(valid_decision),
+        ]
+    )
+
+    result = evaluator.evaluate(
+        paper_id="paper-001",
+        title="Machine Learning Study",
+        full_text="Full article text. " * 400,
+        inclusion_criteria=["Uses machine learning"],
+        exclusion_criteria=[],
+    )
+
+    assert result.decision == "include"
+    assert len(evaluator.model.prompts) == 3
+
+
+def test_long_text_stops_when_article_deadline_is_exceeded(
+    evaluator, monkeypatch
+):
+    monkeypatch.setattr(
+        evaluator_module,
+        "monotonic",
+        iter([0.0, 601.0]).__next__,
+    )
+    evaluator.model = SequenceModel([])
+
+    with pytest.raises(TimeoutError, match="600 secondes"):
+        evaluator.evaluate(
+            paper_id="paper-001",
+            title="Study",
+            full_text="Full article text. " * 400,
+            inclusion_criteria=["Uses machine learning"],
+            exclusion_criteria=[],
+        )
+
+    assert evaluator.model.prompts == []
 
 
 def test_evaluate_preserves_error_after_failed_repair(

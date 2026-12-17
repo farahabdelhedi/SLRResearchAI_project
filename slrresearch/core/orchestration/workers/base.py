@@ -1,4 +1,7 @@
 from abc import ABC, abstractmethod
+from collections.abc import Callable, Generator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from time import perf_counter
 from traceback import format_exc
@@ -17,6 +20,27 @@ from slrresearch.services.structured_output import (
     output_repair_policy,
 )
 
+_PROGRESS_CALLBACK: ContextVar[
+    Callable[[SLRState], None] | None
+] = ContextVar("worker_progress_callback", default=None)
+
+
+@contextmanager
+def worker_progress_policy(
+    callback: Callable[[SLRState], None] | None,
+) -> Generator[None, None, None]:
+    token = _PROGRESS_CALLBACK.set(callback)
+    try:
+        yield
+    finally:
+        _PROGRESS_CALLBACK.reset(token)
+
+
+def notify_worker_progress(state: SLRState) -> None:
+    callback = _PROGRESS_CALLBACK.get()
+    if callback is not None:
+        callback(state)
+
 
 class Worker(Protocol):
     step: OrchestrationStep
@@ -28,7 +52,12 @@ class Worker(Protocol):
 class BaseWorker(ABC):
     step: OrchestrationStep
 
-    def execute(self, state: SLRState) -> WorkerExecutionResult:
+    def execute(
+        self,
+        state: SLRState,
+        *,
+        progress_callback: Callable[[SLRState], None] | None = None,
+    ) -> WorkerExecutionResult:
         started_at = datetime.now(timezone.utc)
         timer = perf_counter()
         try:
@@ -36,7 +65,8 @@ class BaseWorker(ABC):
                 state.retry_counts.get(self.step, 0) >= state.max_retries
             )
             with output_repair_policy(final_attempt):
-                status, result, message, metadata = self._execute(state)
+                with worker_progress_policy(progress_callback):
+                    status, result, message, metadata = self._execute(state)
             if status == WorkerExecutionStatus.FAILURE:
                 failure_metadata = dict(metadata)
                 error = failure_metadata.pop(

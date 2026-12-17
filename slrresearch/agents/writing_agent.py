@@ -24,6 +24,7 @@ from slrresearch.schemas.writing_plan import (
 )
 
 from slrresearch.services.structured_output import invoke_structured_output
+from slrresearch.services.structured_output import output_repair_policy
 
 
 class WritingAgent:
@@ -269,19 +270,32 @@ class WritingAgent:
         user_prompt: str,
         output_schema: type[BaseModel],
         normalizer: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+        repair_all_validation_errors: bool = False,
     ) -> dict:
         """Appeler le LLM et récupérer une réponse JSON."""
 
-        result = invoke_structured_output(
-            model=self.model,
-            messages=[
-                SystemMessage(content=system_prompt),
-                HumanMessage(content=user_prompt),
-            ],
-            output_schema=output_schema,
-            provider=self.provider,
-            normalizer=normalizer,
-        )
+        messages = [
+            SystemMessage(content=system_prompt),
+            HumanMessage(content=user_prompt),
+        ]
+        if repair_all_validation_errors:
+            with output_repair_policy(True):
+                result = invoke_structured_output(
+                    model=self.model,
+                    messages=messages,
+                    output_schema=output_schema,
+                    provider=self.provider,
+                    normalizer=normalizer,
+                    repair_all_validation_errors=True,
+                )
+        else:
+            result = invoke_structured_output(
+                model=self.model,
+                messages=messages,
+                output_schema=output_schema,
+                provider=self.provider,
+                normalizer=normalizer,
+            )
         return result.model_dump()
 
     # ========================================================
@@ -294,6 +308,7 @@ class WritingAgent:
         questions: list,
         evidence_catalog: list[dict],
         candidate_number: int,
+        available_facets_by_question: dict[str, set[str]] | None = None,
     ) -> WritingPlanCandidate:
         """Générer un candidat de plan avec une perspective ToT."""
 
@@ -302,6 +317,7 @@ class WritingAgent:
             questions=questions,
             evidence_catalog=evidence_catalog,
             candidate_number=candidate_number,
+            available_facets_by_question=available_facets_by_question,
         )
 
         system_prompt = (
@@ -318,6 +334,7 @@ class WritingAgent:
                 system_prompt=system_prompt,
                 user_prompt=prompt,
                 output_schema=WritingPlanCandidate,
+                repair_all_validation_errors=True,
                 normalizer=lambda value: self._normalize_candidate_evidence_ids(
                     data=self._normalize_plan_data(value),
                     evidence_catalog=evidence_catalog,
@@ -338,21 +355,54 @@ class WritingAgent:
                 if evidence_id not in allowed_evidence_ids
             }
 
-            if not unknown_evidence_ids or attempt == 1:
+            unknown_facets_by_step = {}
+            if available_facets_by_question is not None:
+                for step in candidate.steps:
+                    allowed_facets = set()
+                    for question_id in step.question_ids:
+                        allowed_facets.update(
+                            available_facets_by_question.get(
+                                question_id,
+                                set(),
+                            )
+                        )
+                    unknown_facets = (
+                        set(step.required_facets) - allowed_facets
+                    )
+                    if unknown_facets:
+                        unknown_facets_by_step[step.id] = sorted(
+                            unknown_facets
+                        )
+
+            if (
+                not unknown_evidence_ids
+                and not unknown_facets_by_step
+            ) or attempt == 1:
                 return candidate
 
-            prompt = f"""
-{prompt}
+            corrections = []
+            if unknown_evidence_ids:
+                corrections.append(
+                    "The previous candidate referenced evidence IDs that "
+                    "are not in the catalog: "
+                    f"{json.dumps(sorted(unknown_evidence_ids), ensure_ascii=False)}.\n"
+                    "Use only these exact authorized evidence IDs: "
+                    f"{json.dumps(sorted(allowed_evidence_ids), ensure_ascii=False)}."
+                )
+            if unknown_facets_by_step:
+                corrections.append(
+                    "The previous candidate used unavailable facets by step: "
+                    f"{json.dumps(unknown_facets_by_step, ensure_ascii=False)}.\n"
+                    "Use only facet IDs allowed for each Research Question: "
+                    f"{json.dumps({key: sorted(value) for key, value in (available_facets_by_question or {}).items()}, ensure_ascii=False)}."
+                )
 
-CORRECTION REQUIRED:
-The previous candidate referenced evidence IDs that are not in the
-catalog: {json.dumps(sorted(unknown_evidence_ids), ensure_ascii=False)}.
-Rewrite the complete candidate using only these exact authorized IDs:
-{json.dumps(sorted(allowed_evidence_ids), ensure_ascii=False)}.
-Copy each ID exactly, character for character. Do not invent, shorten,
-or reconstruct evidence IDs. Keep all required research questions covered.
-Return only the required JSON object.
-"""
+            prompt = (
+                f"{prompt}\n\nCORRECTION REQUIRED:\n"
+                + "\n".join(corrections)
+                + "\nKeep all required research questions covered. "
+                "Return only the required JSON object."
+            )
 
         raise RuntimeError("La génération du candidat n'a pas abouti.")
 
@@ -361,6 +411,7 @@ Return only the required JSON object.
         objective: str,
         questions: list,
         evidence_catalog: list[dict],
+        available_facets_by_question: dict[str, set[str]] | None = None,
     ) -> list[WritingPlanCandidate]:
         """Générer les trois candidats ToT."""
 
@@ -375,6 +426,9 @@ Return only the required JSON object.
                     questions=questions,
                     evidence_catalog=evidence_catalog,
                     candidate_number=candidate_number,
+                    available_facets_by_question=(
+                        available_facets_by_question
+                    ),
                 )
 
                 candidates.append(candidate)
@@ -607,6 +661,7 @@ Ne retourne aucun texte en dehors du JSON.
         failed_step: WritingPlanStep,
         completed_steps: set[str],
         missing_facets: list[str],
+        available_facets_by_question: dict[str, set[str]] | None = None,
     ) -> WritingPlanCandidate:
         """
         Générer un nouveau plan en préservant les étapes terminées.
@@ -626,6 +681,7 @@ Ne retourne aucun texte en dehors du JSON.
             questions=questions,
             evidence_catalog=evidence_catalog,
             candidate_number=1,
+            available_facets_by_question=available_facets_by_question,
         )
 
         replanning_prompt = f"""
@@ -659,11 +715,12 @@ RÈGLES OBLIGATOIRES :
 5. Réorganise uniquement les étapes qui ne sont pas terminées.
 6. Essaie de résoudre les facettes manquantes.
 7. Utilise uniquement les identifiants de preuves autorisés.
-8. Conserve la couverture de toutes les Research Questions.
-9. Utilise "question_ids" pour les identifiants des questions.
-10. "reasoning_summary" et "explored_alternatives"
+8. Utilise uniquement les IDs de facettes autorisés par Research Question.
+9. Conserve la couverture de toutes les Research Questions.
+10. Utilise "question_ids" pour les identifiants des questions.
+11. "reasoning_summary" et "explored_alternatives"
     doivent être des listes de chaînes.
-11. Retourne uniquement un objet JSON valide.
+12. Retourne uniquement un objet JSON valide.
 """
 
         data = self._invoke_json(
@@ -674,6 +731,7 @@ RÈGLES OBLIGATOIRES :
             ),
             user_prompt=replanning_prompt,
             output_schema=WritingPlanCandidate,
+            repair_all_validation_errors=True,
             normalizer=lambda value: self._normalize_candidate_evidence_ids(
                 data=self._normalize_plan_data(value),
                 evidence_catalog=evidence_catalog,
@@ -771,6 +829,7 @@ RÈGLES OBLIGATOIRES :
             objective=objective,
             questions=questions,
             evidence_catalog=evidence_catalog,
+            available_facets_by_question=available_facets_by_question,
         )
 
         # 3. Sélectionner le meilleur plan valide.
@@ -809,6 +868,9 @@ RÈGLES OBLIGATOIRES :
                 failed_step=failed_step,
                 completed_steps=completed_steps,
                 missing_facets=missing_facets,
+                available_facets_by_question=(
+                    available_facets_by_question
+                ),
             )
 
         # 6. Exécuter le plan avec observation et replanning.

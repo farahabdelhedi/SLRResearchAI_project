@@ -1,10 +1,18 @@
+from datetime import datetime, timezone
+
 from slrresearch.core.orchestration.contracts import (
     HumanApprovalStatus,
     OrchestrationStep,
     WorkerExecutionStatus,
 )
 from slrresearch.core.orchestration.state import SLRState
-from slrresearch.core.orchestration.workers.base import BaseWorker
+from slrresearch.core.orchestration.workers.base import (
+    BaseWorker,
+    notify_worker_progress,
+)
+from slrresearch.schemas.download_eligibility import (
+    DownloadEligibilityResult,
+)
 
 
 class ResearchQuestionsWorker(BaseWorker):
@@ -216,10 +224,20 @@ class FullTextEligibilityWorker(BaseWorker):
             raise ValueError(
                 "Full-text eligibility requires approved criteria."
             )
+
+        def publish_progress(
+            partial_result: DownloadEligibilityResult,
+        ) -> None:
+            state.download_eligibility = partial_result
+            state.updated_at = datetime.now(timezone.utc)
+            notify_worker_progress(state)
+
         result = self.agent.run(
             papers=state.screening_result,
             inclusion_criteria=state.screening_criteria.inclusion_criteria,
             exclusion_criteria=state.screening_criteria.exclusion_criteria,
+            previous_result=state.download_eligibility,
+            progress_callback=publish_progress,
         )
         status = (
             WorkerExecutionStatus.WAITING_FOR_HUMAN

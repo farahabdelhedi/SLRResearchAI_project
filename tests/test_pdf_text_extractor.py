@@ -50,6 +50,24 @@ def test_extracts_text_from_multiple_pages(tmp_path):
     assert result.ocr_pages == []
 
 
+def test_extract_succeeds_when_some_pages_have_no_text(tmp_path):
+    pdf_path = tmp_path / "partially_extractable.pdf"
+
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_text((50, 50), "Extractable article text")
+        document.new_page()
+        document.save(str(pdf_path))
+
+    result = PDFTextExtractor().extract("W123", str(pdf_path))
+
+    assert result.success is True
+    assert "Extractable article text" in result.full_text
+    assert result.pages[0].success is True
+    assert result.pages[1].success is False
+    assert "Page 2" in result.error
+
+
 def test_page_numbers_start_at_one(tmp_path):
     """Vérifie que la numérotation des pages commence à 1."""
 

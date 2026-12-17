@@ -29,7 +29,12 @@ class Settings:
         "intfloat/multilingual-e5-small",
     )
 
-def build_model(settings: Settings):
+def build_model(
+    settings: Settings,
+    *,
+    timeout: float | None = None,
+    num_ctx: int | None = None,
+):
     if settings.provider == "groq":
         if not settings.groq_api_key:
             raise ValueError("GROQ_API_KEY manque dans .env")
@@ -39,6 +44,7 @@ def build_model(settings: Settings):
             api_key=settings.groq_api_key,
             model=settings.groq_model,
             temperature=0,
+            timeout=timeout,
         )
     if settings.provider == "ollama":
         from langchain_ollama import ChatOllama
@@ -47,6 +53,12 @@ def build_model(settings: Settings):
             model=settings.ollama_model,
             base_url=settings.ollama_base_url,
             temperature=0,
+            num_ctx=num_ctx,
+            client_kwargs=(
+                {"timeout": timeout}
+                if timeout is not None
+                else None
+            ),
         )
     raise ValueError("LLM_PROVIDER doit valoir groq ou ollama")
 

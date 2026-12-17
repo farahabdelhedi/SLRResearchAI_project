@@ -81,21 +81,24 @@ class LLMScreeningAgent:
             assessment.criterion
             for assessment in decision.criterion_assessments
         ]
-        print("\n========== VÉRIFICATION DES CRITÈRES ==========")
-        print("CRITÈRES ATTENDUS :")
-        for i, criterion in enumerate(expected_criteria):
-            print(f"{i}: {repr(criterion)}")
-
-        print("\nCRITÈRES ÉVALUÉS PAR LE LLM :")
-        for i, criterion in enumerate(assessed_criteria):
-            print(f"{i}: {repr(criterion)}")
-
-        print("===============================================\n")
-        if assessed_criteria != expected_criteria:
+        if (
+            len(assessed_criteria) != len(expected_criteria)
+            or len(set(assessed_criteria)) != len(assessed_criteria)
+            or set(assessed_criteria) != set(expected_criteria)
+        ):
             raise ValueError(
-                "Le LLM n'a pas évalué tous les critères "
-                "dans l'ordre attendu."
+                "Le LLM doit évaluer chaque critère approuvé "
+                "exactement une fois."
             )
+
+        assessments_by_criterion = {
+            assessment.criterion: assessment
+            for assessment in decision.criterion_assessments
+        }
+        decision.criterion_assessments = [
+            assessments_by_criterion[criterion]
+            for criterion in expected_criteria
+        ]
 
         # 9. Retourner la décision validée.
         return decision

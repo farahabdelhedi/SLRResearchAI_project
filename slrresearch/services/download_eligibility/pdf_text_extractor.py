@@ -110,7 +110,7 @@ class PDFTextExtractor:
                 pages=pages,
                 extraction_method=overall_method,
                 ocr_pages=ocr_pages,
-                success=all(page.success for page in pages),
+                success=bool(full_text.strip()),
                 error=" | ".join(page_errors) if page_errors else None,
             )
 

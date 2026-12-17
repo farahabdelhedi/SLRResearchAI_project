@@ -39,7 +39,7 @@ class PDFPageText(BaseModel):
 
 
 class PDFTextExtractionResult(BaseModel):
-    """Résultat complet de l'extraction du texte."""
+    """Extraction utilisable si au moins une page contient du texte."""
 
     paper_id: str
     full_text: str = ""
@@ -135,3 +135,7 @@ class DownloadEligibilityResult(BaseModel):
     excluded_papers: list[str] = Field(default_factory=list)
 
     human_review_queue: list[str] = Field(default_factory=list)
+    total_papers: int = Field(default=0, ge=0)
+    current_paper_id: str | None = None
+    evaluated_inclusion_criteria: list[str] = Field(default_factory=list)
+    evaluated_exclusion_criteria: list[str] = Field(default_factory=list)

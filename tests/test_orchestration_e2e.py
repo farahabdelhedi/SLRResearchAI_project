@@ -230,7 +230,7 @@ def _build_full_e2e_orchestrator(state, request):
         )
     )
     download_agent = SimpleNamespace(
-        run=lambda papers, inclusion_criteria, exclusion_criteria: DownloadEligibilityResult(
+        run=lambda papers, inclusion_criteria, exclusion_criteria, previous_result=None, progress_callback=None: DownloadEligibilityResult(
             papers=[
                 PaperDownloadEligibilityResult(
                     paper_id="P1",

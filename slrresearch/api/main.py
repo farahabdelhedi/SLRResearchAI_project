@@ -320,9 +320,19 @@ def _build_orchestrator(
         model=model,
         provider=settings.provider,
     )
+    eligibility_model = build_model(
+        settings,
+        timeout=180,
+        num_ctx=4096 if settings.provider == "ollama" else None,
+    )
     download_agent = DownloadEligibilityAgent(
-        model=model,
+        model=eligibility_model,
         provider=settings.provider,
+    )
+    quality_model = build_model(
+        settings,
+        timeout=180,
+        num_ctx=8192 if settings.provider == "ollama" else None,
     )
     extraction_workflow = ExtractionWorkflow(
         model=model,
@@ -361,7 +371,7 @@ def _build_orchestrator(
         RAGExtractionWorker(extraction_workflow),
         WritingWorker(writing_workflow),
         QualityWorker(
-            QualityAgent(model=model, provider=settings.provider)
+            QualityAgent(model=quality_model, provider=settings.provider)
         ),
     ]
     return Orchestrator(
@@ -1224,15 +1234,15 @@ def review_orchestration_eligibility(
             if item.decision == "include"
             and (
                 updated_papers[paper_id].extraction is None
-                or not updated_papers[paper_id].extraction.success
+                or not updated_papers[paper_id].extraction.full_text.strip()
             )
         ]
         if unusable_inclusions:
             raise HTTPException(
                 status_code=422,
                 detail=(
-                    "Inclusion impossible sans texte intégral extrait avec "
-                    f"succès : {sorted(unusable_inclusions)}"
+                    "Inclusion impossible sans texte exploitable extrait : "
+                    f"{sorted(unusable_inclusions)}"
                 ),
             )
 

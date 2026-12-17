@@ -602,12 +602,44 @@ def test_full_text_worker_passes_approved_criteria():
 
     result = FullTextEligibilityWorker(agent).execute(state)
 
-    assert agent.kwargs == {
-        "papers": state.screening_result,
-        "inclusion_criteria": state.screening_criteria.inclusion_criteria,
-        "exclusion_criteria": state.screening_criteria.exclusion_criteria,
-    }
+    assert agent.kwargs["papers"] is state.screening_result
+    assert (
+        agent.kwargs["inclusion_criteria"]
+        == state.screening_criteria.inclusion_criteria
+    )
+    assert (
+        agent.kwargs["exclusion_criteria"]
+        == state.screening_criteria.exclusion_criteria
+    )
+    assert agent.kwargs["previous_result"] is None
+    assert callable(agent.kwargs["progress_callback"])
     assert result.result is download
+    assert result.status == WorkerExecutionStatus.SUCCESS
+
+
+def test_full_text_worker_persists_partial_progress_through_callback():
+    state = make_state(OrchestrationStep.FULL_TEXT_ELIGIBILITY)
+    state.screening_result = make_screening_result()
+    state.screening_criteria = make_criteria()
+    state.human_criteria_approval = HumanApprovalStatus.APPROVED
+    partial_result = DownloadEligibilityResult(
+        total_papers=1,
+        current_paper_id="P1",
+    )
+
+    class ProgressAgent:
+        def run(self, **kwargs):
+            kwargs["progress_callback"](partial_result)
+            return DownloadEligibilityResult(included_papers=[paper()])
+
+    persisted = []
+    result = FullTextEligibilityWorker(ProgressAgent()).execute(
+        state,
+        progress_callback=persisted.append,
+    )
+
+    assert state.download_eligibility is partial_result
+    assert persisted == [state]
     assert result.status == WorkerExecutionStatus.SUCCESS
 
 

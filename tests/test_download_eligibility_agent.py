@@ -9,6 +9,7 @@ from slrresearch.agents.download_eligibility_agent import (
 from slrresearch.core.react.contracts import PaperRecord
 from slrresearch.schemas.download_eligibility import (
     PDFRetrievalResult,
+    PDFPageText,
     PDFTextExtractionResult,
     FullTextEligibilityDecision,
 )
@@ -114,6 +115,105 @@ def test_agent_processes_and_includes_paper(
     services["validator"].validate.assert_called_once()
     services["extractor"].extract.assert_called_once()
     services["evaluator"].evaluate.assert_called_once()
+
+
+def test_agent_evaluates_text_from_partially_extracted_pdf(
+    agent, paper, services
+):
+    services["extractor"].extract.return_value = PDFTextExtractionResult(
+        paper_id=paper.id,
+        full_text="Text from the pages that were extractable.",
+        extraction_method="direct",
+        pages=[
+            PDFPageText(
+                page_number=1,
+                text="Text from the pages that were extractable.",
+                extraction_method="direct",
+            ),
+            PDFPageText(
+                page_number=2,
+                text="",
+                extraction_method="direct",
+                success=False,
+            ),
+        ],
+        success=True,
+        error="Page 2: no extractable text.",
+    )
+
+    result = agent.run(
+        papers=[paper],
+        inclusion_criteria=["Uses artificial intelligence"],
+    )
+
+    assert result.papers[0].status == "completed"
+    assert result.included_papers == [paper]
+    services["evaluator"].evaluate.assert_called_once()
+    assert services["evaluator"].evaluate.call_args.kwargs["full_text"] == (
+        "Text from the pages that were extractable."
+    )
+
+
+def test_agent_publishes_progress_and_reuses_completed_papers(
+    agent, paper, services
+):
+    previous_result = agent.run(
+        papers=[paper],
+        inclusion_criteria=["Uses artificial intelligence"],
+    )
+    services["resolver"].reset_mock()
+    progress = []
+
+    result = agent.run(
+        papers=[paper],
+        inclusion_criteria=["Uses artificial intelligence"],
+        previous_result=previous_result,
+        progress_callback=progress.append,
+    )
+
+    assert result.papers == previous_result.papers
+    assert result.total_papers == 1
+    assert result.current_paper_id is None
+    assert progress == []
+    services["resolver"].resolve.assert_not_called()
+
+
+def test_agent_publishes_current_and_completed_article_progress(
+    agent, paper
+):
+    progress = []
+
+    result = agent.run(
+        papers=[paper],
+        inclusion_criteria=["Uses artificial intelligence"],
+        progress_callback=progress.append,
+    )
+
+    assert [item.current_paper_id for item in progress] == [
+        paper.id,
+        None,
+    ]
+    assert len(progress[0].papers) == 0
+    assert len(progress[1].papers) == 1
+    assert result.current_paper_id is None
+
+
+def test_agent_reprocesses_results_when_criteria_change(
+    agent, paper, services
+):
+    previous_result = agent.run(
+        papers=[paper],
+        inclusion_criteria=["Uses artificial intelligence"],
+    )
+    services["resolver"].reset_mock()
+
+    agent.run(
+        papers=[paper],
+        inclusion_criteria=["Uses machine learning"],
+        previous_result=previous_result,
+    )
+
+    services["resolver"].resolve.assert_called_once_with(paper)
 
 
 def test_agent_handles_pdf_not_found(agent, paper, services):

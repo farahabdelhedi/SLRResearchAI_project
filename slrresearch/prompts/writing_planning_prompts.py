@@ -44,6 +44,7 @@ def build_tot_planning_prompt(
     questions: list,
     evidence_catalog: list,
     candidate_number: int,
+    available_facets_by_question: dict[str, set[str]] | None = None,
 ) -> str:
     """
     Construit le prompt de génération d'un candidat ToT.
@@ -72,6 +73,14 @@ def build_tot_planning_prompt(
 
     questions_data = _serialize(questions)
     evidence_data = _serialize(evidence_catalog)
+    facets_data = (
+        {
+            question_id: sorted(facets)
+            for question_id, facets in available_facets_by_question.items()
+        }
+        if available_facets_by_question is not None
+        else None
+    )
 
     perspective = CANDIDATE_PERSPECTIVES[candidate_number]
 
@@ -90,6 +99,9 @@ ALL APPROVED RESEARCH QUESTIONS:
 
 AVAILABLE EVIDENCE CATALOG:
 {json.dumps(evidence_data, ensure_ascii=False, indent=2)}
+
+AVAILABLE FACET IDS BY RESEARCH QUESTION:
+{json.dumps(facets_data, ensure_ascii=False, indent=2)}
 
 EXACT AUTHORIZED EVIDENCE IDS (copy these IDs verbatim):
 {json.dumps([item["id"] for item in evidence_data], ensure_ascii=False)}
@@ -122,7 +134,11 @@ PLANNING REQUIREMENTS:
   unless that relationship is explicitly provided in the catalog.
 
 3. FACET COVERAGE
-- Use the facets supplied for each Research Question.
+- Use only the exact facet IDs supplied for each Research Question above.
+- Each step's "required_facets" must be a subset of the facet IDs available
+  for its "question_ids".
+- Never invent facet labels or replace IDs with paraphrases such as
+  "benefits", "challenges", or "limitations" unless those exact IDs are listed.
 - Organize steps so that the relevant available facets
   are addressed.
 - Do not claim that missing facets are supported by evidence.
@@ -138,6 +154,13 @@ Each step must contain:
 - Dependencies on previous steps, if necessary.
 - A suitable mode:
   synthesis, comparison, limitations, or transversal.
+- Use these exact required JSON keys for every step:
+  "id", "question_ids", "objective", "evidence_ids",
+  "required_facets", "depends_on", and "mode".
+- "objective" must be a non-empty string describing what that step will write.
+- "mode" must be exactly one of "synthesis", "comparison",
+  "limitations", or "transversal". Do not use other values such as
+  "identification".
 
 5. DEPENDENCIES
 - Dependencies must refer to existing earlier steps.
@@ -175,6 +198,14 @@ The output must contain:
 - reasoning_summary
 - explored_alternatives
 - llm_calls
+
+Required field types for each step:
+- "id": non-empty string.
+- "question_ids": non-empty list of exact approved Research Question IDs.
+- "objective": non-empty string.
+- "evidence_ids", "required_facets", and "depends_on": lists of strings.
+- "mode": exactly one allowed value listed above.
+Do not output placeholder values or omit a required field.
 
 Do not return Markdown.
 Do not include explanations outside the structured output.

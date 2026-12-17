@@ -71,9 +71,7 @@ INSTRUCTIONS OBLIGATOIRES :
 3. Chaque critère doit apparaître UNE SEULE FOIS,
    avec exactement le même texte que celui fourni.
 
-4. Respecte impérativement cet ordre :
-   - D'abord tous les critères d'inclusion.
-   - Ensuite tous les critères d'exclusion.
+4. L'ordre des évaluations n'a pas d'importance.
 
 5. N'ignore aucun critère, même s'il semble évident
    ou sans rapport avec l'article.

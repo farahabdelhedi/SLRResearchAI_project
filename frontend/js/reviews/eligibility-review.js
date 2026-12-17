@@ -21,7 +21,12 @@ export function renderEligibilityReview(container, slrState, loadingAction) {
         .map((paperId) => {
             const item = papersById.get(paperId);
             const meta = metaById.get(paperId);
-            const extractionOk = Boolean(item?.extraction?.success);
+            const extraction = item?.extraction;
+            const hasExtractedText = Boolean(extraction?.full_text?.trim());
+            const hasUnextractedPages = Boolean(
+                extraction?.pages?.some((page) => !page.success),
+            );
+            const extractionWarning = extraction?.error;
 
             return `
                 <div class="review-card">
@@ -30,14 +35,20 @@ export function renderEligibilityReview(container, slrState, loadingAction) {
                             <div style="font-weight: 700; color: var(--navy-900);">${escapeHtml(meta?.title || paperId)}</div>
                             <div class="card-subtitle">ID : <code class="mono">${escapeHtml(paperId)}</code> · Statut : ${escapeHtml(item?.status || "—")} · PDF : ${escapeHtml(item?.retrieval?.status || "—")}</div>
                         </div>
-                        <span class="badge ${extractionOk ? "badge-waiting_for_human" : "badge-failed"}">
-                            ${extractionOk ? "Texte extrait" : "Extraction PDF indisponible"}
+                        <span class="badge ${hasExtractedText ? "badge-waiting_for_human" : "badge-failed"}">
+                            ${hasExtractedText ? (hasUnextractedPages ? "Texte partiel" : "Texte extrait") : "Extraction PDF indisponible"}
                         </span>
                     </div>
 
                     ${
                         item?.error
                             ? `<div class="alert alert-error" style="margin: 10px 0;">${escapeHtml(item.error)}</div>`
+                            : ""
+                    }
+
+                    ${
+                        hasExtractedText && extractionWarning
+                            ? `<div class="alert alert-warning" style="margin: 10px 0;">Texte disponible transmis à l'évaluation; certaines pages n'ont pas pu être extraites : ${escapeHtml(extractionWarning)}</div>`
                             : ""
                     }
 
@@ -52,8 +63,8 @@ export function renderEligibilityReview(container, slrState, loadingAction) {
                     }
 
                     ${
-                        !extractionOk
-                            ? `<div class="form-hint" style="color: var(--status-failed-fg);">Le backend interdit l'inclusion d'un article sans texte intégral extrait avec succès. Seule l'exclusion est autorisée.</div>`
+                        !hasExtractedText
+                            ? `<div class="form-hint" style="color: var(--status-failed-fg);">Aucun texte exploitable n'a été extrait : seule l'exclusion est possible.</div>`
                             : ""
                     }
 
@@ -62,13 +73,13 @@ export function renderEligibilityReview(container, slrState, loadingAction) {
                             <label class="form-label">Décision</label>
                             <select class="form-control elig-decision-select" data-paper-id="${escapeHtml(paperId)}">
                                 <option value="">Choisir...</option>
-                                ${extractionOk ? '<option value="include">Include</option>' : ""}
-                                <option value="exclude" ${!extractionOk ? "selected" : ""}>Exclude</option>
+                                ${hasExtractedText ? '<option value="include">Include</option>' : ""}
+                                <option value="exclude" ${!hasExtractedText ? "selected" : ""}>Exclude</option>
                             </select>
                         </div>
                         <div>
                             <label class="form-label">Justification obligatoire</label>
-                            <input type="text" class="form-control elig-reason-input" data-paper-id="${escapeHtml(paperId)}" placeholder="Justification basée sur le texte intégral ou l'échec PDF..." />
+                            <input type="text" class="form-control elig-reason-input" data-paper-id="${escapeHtml(paperId)}" placeholder="Justification basée sur le texte extrait ou l'échec PDF..." />
                         </div>
                     </div>
                 </div>

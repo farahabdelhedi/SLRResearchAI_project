@@ -1,0 +1,269 @@
+{
+  "state": {
+    "session_id": "2336bf04-ed42-4144-b419-85b54ebe3451",
+    "project_id": "1c6acea2-b10a-4215-b755-b5263a830140",
+    "topic": "Machine Learning and Deep Learning Techniques for Cyberattack Detection in Computer Networks",
+    "objective": "The objective of this systematic literature review is to identify and evaluate machine learning and deep learning approaches used to detect cyberattacks in computer networks. It aims to analyze the techniques, datasets, attack categories, evaluation metrics, and limitations reported in existing research.",
+    "context": "This review focuses on peer-reviewed studies published between 2019 and 2026. It considers intrusion detection systems, anomaly detection, supervised learning, unsupervised learning, deep neural networks, and hybrid AI approaches.\n\nThe review covers attacks such as denial-of-service, distributed denial-of-service, and network intrusion. Studies that address cybersecurity without an explicit network attack detection component should be excluded.",
+    "status": "failed",
+    "current_step": "research_questions",
+    "next_step": null,
+    "research_question_outcome": {
+      "status": "accepted",
+      "text": "RQ1. Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?\n\nRQ2. Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?\n\nRQ3. Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et comment sont-ils calculés ?",
+      "questions": [
+        {
+          "identifier": "RQ1",
+          "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+        },
+        {
+          "identifier": "RQ2",
+          "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+        },
+        {
+          "identifier": "RQ3",
+          "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et comment sont-ils calculés ?"
+        }
+      ],
+      "error": null,
+      "repair_attempts": 0
+    },
+    "generated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et comment sont-ils calculés ?"
+      }
+    ],
+    "validated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et comment sont-ils calculés ?"
+      }
+    ],
+    "modified_questions": [],
+    "approved_questions": [],
+    "human_question_approval": "pending",
+    "question_rejection_reason": null,
+    "screening_criteria": null,
+    "human_criteria_approval": null,
+    "query_construction": null,
+    "search_state": null,
+    "screening_result": null,
+    "download_eligibility": null,
+    "extraction_result": null,
+    "evidence_catalog": [],
+    "facets_by_question": {},
+    "retrieved_chunks": [],
+    "writing_result": null,
+    "quality_report": null,
+    "completed_steps": [],
+    "failed_steps": [
+      "research_questions"
+    ],
+    "execution_history": [
+      {
+        "step": "research_questions",
+        "status": "failure",
+        "result": null,
+        "message": "ResponseError: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. CUDA error\nCUDA error: shared object initialization failed (status code: 500)",
+        "error": "ollama._types.ResponseError: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. CUDA error\nCUDA error: shared object initialization failed (status code: 500)",
+        "metadata": {
+          "error_type": "ollama._types.ResponseError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 69, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 26, in _execute\n    outcome = self.agent.run(\n              ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\research_question_agent.py\", line 105, in run\n    generated = self.generate(topic, objective, context)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\research_question_agent.py\", line 57, in generate\n    response = invoke_model(\n               ^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\services\\llm_service.py\", line 81, in invoke_model\n    response = model.invoke(messages)\n               ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\langchain_core\\language_models\\chat_models.py\", line 540, in invoke\n    self.generate_prompt(\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\langchain_core\\language_models\\chat_models.py\", line 1941, in generate_prompt\n    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\langchain_core\\language_models\\chat_models.py\", line 1748, in generate\n    self._generate_with_cache(\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\langchain_core\\language_models\\chat_models.py\", line 2090, in _generate_with_cache\n    result = self._generate(\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\langchain_ollama\\chat_models.py\", line 1211, in _generate\n    final_chunk = self._chat_stream_with_aggregation(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\langchain_ollama\\chat_models.py\", line 1146, in _chat_stream_with_aggregation\n    for chunk in self._iterate_over_stream(messages, stop, **kwargs):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\langchain_ollama\\chat_models.py\", line 1235, in _iterate_over_stream\n    for stream_resp in self._create_chat_stream(messages, stop, **kwargs):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\langchain_ollama\\chat_models.py\", line 1133, in _create_chat_stream\n    yield from self._client.chat(**chat_params)\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\.venv\\Lib\\site-packages\\ollama\\_client.py\", line 193, in inner\n    raise ResponseError(e.response.text, e.response.status_code) from None\nollama._types.ResponseError: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. CUDA error\nCUDA error: shared object initialization failed (status code: 500)\n",
+          "duration_seconds": 49.95545630000015
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-13T21:02:38.455050Z",
+        "completed_at": "2026-12-13T21:03:28.410869Z"
+      },
+      {
+        "step": "research_questions",
+        "status": "waiting_for_human",
+        "result": {
+          "outcome": {
+            "status": "accepted",
+            "text": "RQ1. Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?\n\nRQ2. Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?\n\nRQ3. Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et comment sont-ils calculés ?",
+            "questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et comment sont-ils calculés ?"
+              }
+            ],
+            "error": null,
+            "repair_attempts": 0
+          },
+          "review": {
+            "original_questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et comment sont-ils calculés ?"
+              }
+            ],
+            "questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et comment sont-ils calculés ?"
+              }
+            ],
+            "status": "pending",
+            "rejection_reason": null
+          }
+        },
+        "message": "Questions generated and validated; human approval is pending.",
+        "error": null,
+        "metadata": {
+          "human_approval": "pending",
+          "duration_seconds": 104.63982120000037
+        },
+        "attempt": 2,
+        "revision": 0,
+        "started_at": "2026-12-13T21:03:28.503477Z",
+        "completed_at": "2026-12-13T21:05:13.143782Z"
+      }
+    ],
+    "supervisor_decisions": [
+      {
+        "decision_type": "retry",
+        "current_step": "research_questions",
+        "next_step": "research_questions",
+        "reason": "Worker error on research_questions; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "research_questions": 1
+          }
+        },
+        "created_at": "2026-12-13T21:03:28.438933Z"
+      },
+      {
+        "decision_type": "wait_for_human",
+        "current_step": "research_questions",
+        "next_step": "research_questions",
+        "reason": "The Worker suspended execution for human intervention.",
+        "preconditions": [
+          "worker_human_review: unsatisfied"
+        ],
+        "retry_count": 1,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "status": "waiting_for_human"
+        },
+        "created_at": "2026-12-13T21:05:13.152663Z"
+      }
+    ],
+    "execution_attempts": [
+      {
+        "step": "research_questions",
+        "attempt": 1,
+        "status": "failure",
+        "started_at": "2026-12-13T21:02:38.455050Z",
+        "completed_at": "2026-12-13T21:03:28.410869Z",
+        "error": "ollama._types.ResponseError: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. CUDA error\nCUDA error: shared object initialization failed (status code: 500)"
+      },
+      {
+        "step": "research_questions",
+        "attempt": 2,
+        "status": "waiting_for_human",
+        "started_at": "2026-12-13T21:03:28.503477Z",
+        "completed_at": "2026-12-13T21:05:13.143782Z",
+        "error": null
+      }
+    ],
+    "human_review_history": [],
+    "revision_history": [],
+    "retry_counts": {
+      "research_questions": 1
+    },
+    "revision_count": 0,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "error": {
+      "step": "research_questions",
+      "message": "Erreur d'exécution asynchrone : [WinError 5] Accès refusé: 'C:\\\\Users\\\\User\\\\Desktop\\\\SLRResearchAI_project\\\\data\\\\orchestration_sessions\\\\.2336bf04-ed42-4144-b419-85b54ebe3451.748866daf39f4802b4611472bd505488.tmp' -> 'C:\\\\Users\\\\User\\\\Desktop\\\\SLRResearchAI_project\\\\data\\\\orchestration_sessions\\\\2336bf04-ed42-4144-b419-85b54ebe3451.json'",
+      "error_type": "background_execution_error",
+      "attempt": 2,
+      "created_at": "2026-12-13T21:05:13.156863Z"
+    },
+    "errors": [
+      {
+        "step": "research_questions",
+        "message": "ollama._types.ResponseError: llama-server process no longer running: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application. CUDA error\nCUDA error: shared object initialization failed (status code: 500)",
+        "error_type": "ollama._types.ResponseError",
+        "attempt": 1,
+        "created_at": "2026-12-13T21:03:28.410869Z"
+      },
+      {
+        "step": "research_questions",
+        "message": "Erreur d'exécution asynchrone : [WinError 5] Accès refusé: 'C:\\\\Users\\\\User\\\\Desktop\\\\SLRResearchAI_project\\\\data\\\\orchestration_sessions\\\\.2336bf04-ed42-4144-b419-85b54ebe3451.748866daf39f4802b4611472bd505488.tmp' -> 'C:\\\\Users\\\\User\\\\Desktop\\\\SLRResearchAI_project\\\\data\\\\orchestration_sessions\\\\2336bf04-ed42-4144-b419-85b54ebe3451.json'",
+        "error_type": "background_execution_error",
+        "attempt": 2,
+        "created_at": "2026-12-13T21:05:13.156863Z"
+      }
+    ],
+    "output_validation_issue": null,
+    "final_result": null,
+    "created_at": "2026-12-13T21:02:35.964205Z",
+    "updated_at": "2026-12-13T21:05:13.156863Z"
+  },
+  "config": {
+    "project_id": "1c6acea2-b10a-4215-b755-b5263a830140",
+    "topic": "Machine Learning and Deep Learning Techniques for Cyberattack Detection in Computer Networks",
+    "objective": "The objective of this systematic literature review is to identify and evaluate machine learning and deep learning approaches used to detect cyberattacks in computer networks. It aims to analyze the techniques, datasets, attack categories, evaluation metrics, and limitations reported in existing research.",
+    "context": "This review focuses on peer-reviewed studies published between 2019 and 2026. It considers intrusion detection systems, anomaly detection, supervised learning, unsupervised learning, deep neural networks, and hybrid AI approaches.\n\nThe review covers attacks such as denial-of-service, distributed denial-of-service, and network intrusion. Studies that address cybersecurity without an explicit network attack detection component should be excluded.",
+    "max_worker_executions": 100,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "search_max_steps": 5,
+    "target_papers": 10,
+    "rag_top_k": 5,
+    "rag_max_iterations": 3,
+    "chunk_size": 400,
+    "chunk_overlap": 80
+  },
+  "saved_at": "2026-12-13T21:05:13.157612Z"
+}

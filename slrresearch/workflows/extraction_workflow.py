@@ -150,7 +150,7 @@ class ExtractionWorkflow:
             if paper_result.extraction is None:
                 continue
 
-            if not paper_result.extraction.success:
+            if not paper_result.extraction.full_text.strip():
                 continue
 
             if not paper_result.extraction.pages:

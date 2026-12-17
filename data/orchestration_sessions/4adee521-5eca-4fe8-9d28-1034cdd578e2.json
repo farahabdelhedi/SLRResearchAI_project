@@ -1,0 +1,1271 @@
+{
+  "state": {
+    "session_id": "4adee521-5eca-4fe8-9d28-1034cdd578e2",
+    "project_id": "2bfe5a16-4ff4-43e3-a560-425b549a1549",
+    "topic": "Machine Learning and Deep Learning Techniques for Cyberattack Detection in Computer Networks",
+    "objective": "The objective of this systematic literature review is to identify and evaluate machine learning and deep learning approaches used to detect cyberattacks in computer networks. It aims to analyze the techniques, datasets, attack categories, evaluation metrics, and limitations reported in existing research.",
+    "context": "This review focuses on peer-reviewed studies published between 2019 and 2026. It considers intrusion detection systems, anomaly detection, supervised learning, unsupervised learning, deep neural networks, and hybrid AI approaches.\n\nThe review covers attacks such as denial-of-service, distributed denial-of-service, and network intrusion. Studies that address cybersecurity without an explicit network attack detection component should be excluded.",
+    "status": "in_progress",
+    "current_step": "screening",
+    "next_step": null,
+    "research_question_outcome": {
+      "status": "accepted",
+      "text": "RQ1. Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?\n\nRQ2. Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?\n\nRQ3. Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?",
+      "questions": [
+        {
+          "identifier": "RQ1",
+          "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+        },
+        {
+          "identifier": "RQ2",
+          "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+        },
+        {
+          "identifier": "RQ3",
+          "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?"
+        }
+      ],
+      "error": null,
+      "repair_attempts": 0
+    },
+    "generated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?"
+      }
+    ],
+    "validated_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?"
+      }
+    ],
+    "modified_questions": [],
+    "approved_questions": [
+      {
+        "identifier": "RQ1",
+        "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+      },
+      {
+        "identifier": "RQ2",
+        "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+      },
+      {
+        "identifier": "RQ3",
+        "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?"
+      }
+    ],
+    "human_question_approval": "approved",
+    "question_rejection_reason": null,
+    "screening_criteria": {
+      "inclusion_criteria": [
+        "The study focuses on machine learning or deep learning approaches for detecting cyberattacks in computer networks.",
+        "The study presents a specific algorithm or technique for detecting cyberattacks, including its implementation and evaluation.",
+        "The study uses a dataset for training and evaluating machine learning or deep learning models for cyberattack detection.",
+        "The study reports on the performance of machine learning or deep learning models for cyberattack detection using specific evaluation metrics.",
+        "The study discusses the limitations of machine learning or deep learning approaches for detecting cyberattacks."
+      ],
+      "exclusion_criteria": [
+        "The study is a review of existing literature on cyberattack detection, but does not present new research or findings.",
+        "The study focuses on other types of attacks or threats, such as malware or phishing, rather than cyberattacks.",
+        "The study uses non-machine learning or non-deep learning approaches for detecting cyberattacks, such as rule-based systems or signature-based detection.",
+        "The study is a theoretical or conceptual paper, rather than an empirical study with results and findings.",
+        "The study is not written in English or is not a peer-reviewed publication."
+      ],
+      "inclusion_terms": [
+        "Machine learning",
+        "Deep learning",
+        "Cyberattack",
+        "Network security",
+        "Anomaly detection",
+        "Supervised learning",
+        "Unsupervised learning",
+        "Neural networks",
+        "Convolutional neural networks",
+        "Recurrent neural networks"
+      ],
+      "exclusion_terms": [
+        "Review",
+        "Theoretical",
+        "Conceptual",
+        "Malware",
+        "Phishing",
+        "Rule-based",
+        "Signature-based",
+        "Human-computer interaction",
+        "Social engineering",
+        "Non-technical"
+      ]
+    },
+    "human_criteria_approval": "approved",
+    "query_construction": {
+      "technologies": [
+        "Machine Learning",
+        "Deep Learning",
+        "Algorithmes de machine learning",
+        "Algorithmes de deep learning"
+      ],
+      "domain_concepts": [
+        "Cyberattaques",
+        "Réseaux informatiques",
+        "Datasets",
+        "Cybersecurity"
+      ],
+      "research_tasks": [
+        "Détection de cyberattaques",
+        "Entraînement de modèles de machine learning et de deep learning",
+        "Évaluation de l'efficacité des modèles de machine learning et de deep learning"
+      ],
+      "queries": {
+        "openalex": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+        "crossref": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+        "semantic_scholar": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")"
+      }
+    },
+    "search_state": {
+      "objective": "The objective of this systematic literature review is to identify and evaluate machine learning and deep learning approaches used to detect cyberattacks in computer networks. It aims to analyze the techniques, datasets, attack categories, evaluation metrics, and limitations reported in existing research.",
+      "queries": {
+        "openalex": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+        "crossref": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+        "semantic_scholar": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")"
+      },
+      "papers": [
+        {
+          "id": "W7212971526",
+          "title": "Métriques de communautés de graphes pour la détection de cyberattaques robuste dans le temps",
+          "abstract": "Les réseaux de communication qui composent Internet, notamment les cœurs de réseaux, sont des environnements évolutifs qui sont constamment la cible de cyberattaques. Les comportements d’attaques changent au cours du temps, et de nouveaux apparaissent. Face à des comportements d’attaques plus nombreux et variés, le temps nécessaire à l’investigation et la détection manuelle des attaques augmente considérablement. Les modèles de détection d’attaques qui peuvent être efficaces sur une période sont sensibles aux changements dans les comportements d’attaques, mais également à l’évolution des comportements légitimes. Ces évolutions, visibles dans les données de trafic, sont caractérisées par la dérive conceptuelle. Pour rendre les détecteurs plus fiables au cours du temps, il faut choisir des critères de détection qui représentent les comportements d’attaques. Ainsi, pour représenter les données, il est nécessaire d’extraire des caractéristiques qui représentent les comportements qui ne sont pas juste le reflet d’une attaque sur une courte période au cours du temps, mais qui représentent durablement les comportements malveillants.",
+          "doi": "https://doi.org/10.70675/0d62c768z3d79z4040za1d9z48a01faa0d8c",
+          "source": "openalex",
+          "url": "https://theses.fr/2026STRAD016/document",
+          "open_access": true
+        },
+        {
+          "id": "W7212097551",
+          "title": "Intelligence Artificielle Explicable pour la détection de cyberattaques et la reconnaissance de plans via des règles probabilistes entraînées de manière adverse",
+          "abstract": "Face à l'augmentation et à la complexité croissante des cyberattaques, les systèmes de détection actuels peinent à fournir des explications exploitables aux analystes. Ce travail de thèse propose une approche d'IA explicable combinant une ontologie de référence en cybersécurité, nommée ROCADe, et un modèle de raisonnement basé sur la Programmation Logique Probabiliste sous Contraintes (CPLP). L'objectif est de corréler des alertes hétérogènes pour reconnaître non seulement des actions isolées, mais des plans d'attaque complets, tout en offrant une transparence sur le processus de décision du modèle.",
+          "doi": "",
+          "source": "openalex",
+          "url": "https://hal.science/hal-05715743v1/file/10_59_Antoine_Leblanc.pdf",
+          "open_access": true
+        },
+        {
+          "id": "W4293566029",
+          "title": "Cybersécurité à l'échelle intersystème d'information avec prise en compte du facteur humain",
+          "abstract": "Le NIST (National Institute of Standards and Technology) reconnait quatre étapes dans la gestion des incidents de sécurité: prévention, détection, remédiation et apprentissage. Actuellement, les technologies de détection utilisées ne fonctionnent qu’à l’échelle d’un seul SI. Se cantonner à une telle détection c’est négliger l’interconnexion de la sécurité des systèmes d’information entre eux. Nous proposons dans ce papier une solution de détection de cyberattaques, complémentaire à l’état de l’art, en travaillant à l’échelle interréseau. Nous verrons également en quoi une telle détection permet d’améliorer les effets de la prévention pour la sécurité informatique.",
+          "doi": "",
+          "source": "openalex",
+          "url": "https://hal.science/hal-03759487/document",
+          "open_access": true
+        },
+        {
+          "id": "W7162227656",
+          "title": "L'Apprentissage Machine au Sein des Jumeaux Numériques pour l'Estimation et la Détection des Menaces",
+          "abstract": "The convergence of Digital Twin (DT) technology and Machine Learning (ML) presents a promising combination for enhancing cybersecurity by proactively predicting threats and attacks. This paper proposes a comprehensive taxonomy of Digital Twins for cybersecurity, categorizing their roles in threat prediction and attack detection. By analyzing methodologies, feature selection strategies, and AI tools employed across implementations, it highlights their current capabilities and limitations.",
+          "doi": "https://doi.org/10.5281/zenodo.20925978",
+          "source": "openalex",
+          "url": "https://ceur-ws.org/Vol-4143/paper-01.pdf",
+          "open_access": true
+        },
+        {
+          "id": "W7149287161",
+          "title": "Contributions to statistics and machine learning for physics-based attack detection in industrial systems",
+          "abstract": "Contributions aux statistiques et méthodes d’apprentissage automatique pour la détection d’attaques basée sur la physique dans les systèmes industriels L’objectif de cette thèse est de développer de nouvelles méthodes de détection de cyberattaques basées sur des techniques d’apprentissage automatique. Ces travaux se sont concentrés sur l’étude de systèmes industriels, et plus spécifiquement la caractérisation du comportement normal des signaux physiques du système. Cette caractérisation permet ensuite de détecter des anomalies du système comme étant des déviations du comportement du système par rapport à ce modèle nominal appris. Les travaux effectués sont basés sur la théorie RDT (Random Distortion Testing), issue de la théorique statistique de la décision et permettant de donner un test optimal pour déterminer si une grandeur est suffisamment proche ou non d’un modèle donné, sans en connaître la distribution de probabilité. Cette théorie a été utilisée comme base afin de développer une méthode de détection de changement et a été appliquée avec succès sur des signaux réels, permettant également de contrôler le taux de fausses alarmes. Une extension de la théorie RDT a été développée afin de prendre en compte l’estimation du modèle et de la variance du bruit, supposés connus dans la théorie initiale. La méthode de détection de changements développée a ensuite été utilisée comme base pour caractériser les différentes phases des signaux du système via des méthodes de clustering. Les premiers essais d’une méthode complète d’apprentissage et de détection d’anomalies effectués sur des signaux réels offrent des résultats encourageants pour la détection d’attaques.",
+          "doi": "https://doi.org/10.70675/8cdd73c3z37aez4983z9bfaz9fa26d11b7ef",
+          "source": "openalex",
+          "url": "https://theses.hal.science/tel-03363094v1/file/2021IMTA0231_Ansel-Guillaume.pdf",
+          "open_access": true
+        },
+        {
+          "id": "W7151772002",
+          "title": "Collection, analysis and harnessing of communication flows for cyber-attack detection.",
+          "abstract": "Collecte, analyse et exploitation des flux de communication pour la détection de cyberattaques La complexité croissante des cyberattaques, caractérisée par une diversification des techniques d'attaque, une expansion des surfaces d'attaque et une interconnexion croissante d'applications avec Internet, rend impérative la gestion du trafic réseau en milieu professionnel. Les entreprises de tous types collectent et analysent les flux réseau et les journaux de logs pour assurer la sécurité des données échangées et prévenir la compromission des systèmes d'information. Cependant, les techniques de collecte et de traitement des données du trafic réseau varient d'un jeu de données à l'autre, et les approches statiques de détection d'attaque présentent des limites d'efficacité et précision, de temps d'exécution et de scalabilité. Cette thèse propose des approches dynamiques de détection de cyberattaques liées au trafic réseau, en utilisant une ingénierie d'attributs basée sur les différentes phases de communication d'un flux réseau, couplée aux réseaux de neurones à convolution (1D-CNN) et leur feature detector. Cette double extraction permet ainsi une meilleure classification des flux réseau, une réduction du nombre d'attributs et des temps d'exécution des modèles donc une détection efficace des attaques. Les entreprises sont également confrontées à des cybermenaces qui évoluent constamment, et les attaques \"zero-day\", exploitant des vulnérabilités encore inconnues, deviennent de plus en plus fréquentes. La détection de ces attaques zero-day implique une veille technologique constante et une analyse minutieuse, mais coûteuse en temps, de l'exploitation de ces failles. Les solutions proposées garantissent pour la plupart la détection de certaines techniques d'attaque. Ainsi, nous proposons un framework de détection de ces attaques qui traite toute la chaîne d'attaque, de la phase de collecte des données à l'identification de tout type de zero-day, même dans un environnement en constante évolution. Enfin, face à l'obsolescence des jeux de données et techniques de génération de données existants pour la détection d'intrusion et à la nature figée, non évolutive, et non exhaustive des scénarios d'attaques récents, l'étude d'un générateur de données de synthèse adapté tout en garantissant la confidentialité des données est abordée. Les solutions proposées dans cette thèse optimisent la détection des techniques d'attaque connues et zero-day sur les flux réseau, améliorent la précision des modèles, tout en garantissant la confidentialité et la haute disponibilité des données et modèles avec une attention particulière sur l'applicabilité des solutions dans un réseau d'entreprise.",
+          "doi": "https://doi.org/10.70675/dc8d68e9z1669z4ce2z8ce7zeabb0d91db86",
+          "source": "openalex",
+          "url": "http://www.theses.fr/2024UPHF0023/document",
+          "open_access": true
+        },
+        {
+          "id": "W4297665407",
+          "title": "Projet ELSAT2020, OS4.1-MI: Dimensionnement et performance des fonctions véhicule - Mobilité intelligente",
+          "abstract": "Le projet ELSAT2020 est un projet du CPER 2015-2020. L'axe OS4.1 \"Dimensionnement et performance des fonctions véhicule - Mobilité intelligente\" s'intéresse à quatre thématiques de recherche \"Performance des infrastructures urbaines et sécurité de la mobilité\", \"Systèmes de communications et de localisations fiables et intelligents\", \"Maintenance prédictive autonome des systèmes de transports câblés\", \"Cyber-sécurité dans les systèmes communicants\", \"Techniques et outils pour la compétitivité ferroviaire\" réunissant des laboratoires et institutions de la région des Hauts de France. Cette présentation dresse un état de l'avancée des travaux de cet axe à mi-parcours du projet ELSAT 2020.",
+          "doi": "",
+          "source": "openalex",
+          "url": "https://hal.archives-ouvertes.fr/hal-01935101",
+          "open_access": true
+        },
+        {
+          "id": "W7152452269",
+          "title": "Detecting advanced cyberattacks with self-supervised graph learning",
+          "abstract": "Détection de cyberattaques avancées par apprentissage auto-supervisé sur graphe Les cyberattaques visant les grandes organisations et les institutions gouvernementales s'intensifient, tant en fréquence qu'en complexité. Certaines des attaques les plus avancées sont qualifiées de menaces persistantes avancées (APT), sont généralement attribuées à des acteurs étatiques poursuivant des objectifs stratégiques tels que l'espionnage, le vol ou la destruction de données sensibles. Souvent appuyées sur des techniques sophistiquées comme l'exploitation de vulnérabilités zero-day, ces attaques peuvent rester indétectées pendant plusieurs mois. Les approches de détection traditionnelles basées sur des signatures, des règles ou l'apprentissage supervisé, peinent à identifier ces attaques en raison de leur caractère inconnu et obfusqué. Elles négligent aussi la structure des attaques, se limitant à des représentations linéaires des données sans considérer l'interconnexion des entités. Cette thèse explore l'apprentissage auto-supervisé sur graphes pour détecter ces attaques avancées telles que les APT.L'apprentissage auto-supervisé permet d'apprendre les comportements normaux à partir de données non annotées et reformule la détection comme un problème d'anomalies, sans dépendre de données d'attaque labelisées. Les réseaux de neurones de graphes (GNN), déjà efficaces dans des domaines manipulant des structures complexes, offrent un potentiel prometteur pour la cybersécurité, encore peu exploité. Dans un premier chapitre, nous introduisons les APT, les méthodes de détection traditionnelles, ainsi que les fondements théoriques des graphes, de l'apprentissage auto-supervisé et de leur rôle dans la détection d'anomalies. Dans un second chapitre, nous abordons la détection d'attaques au niveau réseau. Nous proposons des techniques d'augmentation de graphes pour améliorer l'apprentissage contrastif, puis introduisons FEAE, un système few-shot surpassant les variantes supervisées avec un minimum de données annotées. Pour la détection à grande échelle des mouvements latéraux dans des réseaux dynamiques, nous présentons enfin Faucon, un système inductif et auto-supervisé qui réduit les faux positifs grâce à une approche en deux étapes. Dans le dernier chapitre, nous élargissons l'étude à la détection au niveau système en modélisant l'activité du noyau sous forme de graphes de provenance. Nous présentons Orthrus, un système de détection fine au niveau des nœuds qui facilite le travail des analystes grâce à des résumés concis des attaques. Une analyse approfondie met en évidence neuf limitations majeures des systèmes de l'état de l'art, auxquelles nous répondons avec Velox, une variante légère atteignant des performances comparables. Nous montrons également que les systèmes existants ne parviennent pas à séparer efficacement les éléments bénins des éléments malveillants. Sur cette base, nous introduisons Perceptor, un système capable de détecter les attaques avec une marge de décision plus large, offrant ainsi des prédictions plus robustes aux analystes.L'ensemble des systèmes proposés ainsi que les méthodes de référence ont été intégrés dans PIDSMaker, un framework open source afin de soutenir la recherche.",
+          "doi": "https://doi.org/10.70675/3812b9cdz7988z4f34zbd41z46f0df6254b6",
+          "source": "openalex",
+          "url": "http://www.theses.fr/2025UPASG081/document",
+          "open_access": true
+        },
+        {
+          "id": "W7151467525",
+          "title": "Intégration de solution blockchain dans un système global de traçabilité d’une usine opérationnelle",
+          "abstract": "L'industrie 4.0 implique des changements majeurs dans la gestion des processus de fabrication. L'internet des objets et le cloud computing permettent des interactions en ligne entre des tiers, tels que des clients et des fournisseurs, avec le système de traçabilité d'une usine. La blockchain industrielle offre un paradigme qui permet de mettre en place un registre infalsifiable de transactions impliquant plusieurs partenaires, individuellement libres d'y inscrire des actions et de vérifier les actions des autres de manière ad hoc. En ce sens, elle permet de mettre en place une traçabilité fiable, transparente et directement vérifiable par chaque partenaire (fournisseur/usine, usine/sous-traitant, usine-client, etc.). A l'ère des usines connectées, elle constitue une solution qui peut être mise en oeuvre entre le système d'information de l'usine et les différents partenaires pour automatiser la gestion de la traçabilité. Néanmoins, le système global de traçabilité de l'usine peut comporter des composants interne avec des implications fortes sur la confidentialité et dont le lien avec la traçabilité n'incombe qu'à l'usine et pas à ses partenaires. Dans ce contexte, la transparence apportée se ferait au détriment de la confidentialité des données. De plus, les évaluations proposées sur la blockchain portent en général sur ses performances en tant que technologie, plutôt que sur son impact global sur le système industriel, ce qui peut être un frein à son adoption. Ce travail de thèse vise à développer une architecture et proposer des évolutions des systèmes de traçabilité pour permettre l'intégration d'une solution blockchain destinée à garantir la traçabilité entre l'usine et les partenaires sans qu'il n'y ait compromission de la confidentialité au motif de la transparence. Dans un premier temps, un état des lieux de l'usine sera présentée sous l'angle de la cybersécurité avec pour contribution une division de l'usine sous forme de périmètres en vue d'aboutir à une synthèse de bonnes pratiques adaptées à chaque périmètre en matière de sécurité informatique. Ensuite, nous définissons une approche de traçabilité centrée sur le produit soulignant l'implication des partenaires ainsi qu'une catégorisation des données selon leur criticité, ce qui permet de gérer leur accès et leur stockage au niveau des différents partenaires ainsi que dans l'infrastructure de l'usine. La présentation de l'architecture blockchain viendra dans un troisième temps avec une implémentation via la plateforme Multichain ainsi qu'une discussion sur la consommation en terme énergétique mais également en termes de stockage de la blockchain. Enfin, une modélisation à évènement discret pouvant être adaptée à n'importe quelle usine de production industrielle est également proposée afin d'analyser l'impact d'une solution blockchain sur une usine opérationnelle en fonction de différentes métriques telles que les besoins en capacité de stockage, la consommation d'énergie et l'impact environnemental.",
+          "doi": "https://doi.org/10.70675/bccb66baz46baz4ff9za027zabcdf761fed6",
+          "source": "openalex",
+          "url": "https://theses.hal.science/tel-04053446v1/file/119382_MULLET_2022_archivage.pdf",
+          "open_access": true
+        },
+        {
+          "id": "W4392494342",
+          "title": "Etudes des Activités humaines : de l’expérimentation à l’analyse",
+          "abstract": "Résumé : Les travaux de recherche menés concernent les activités humaines, de leur modélisation à leur analyse en passant par leur modélisation. Ces activités sont des activités dans le monde physique comme la randonnée pédestre ou bien des activités numériques avec l’étude des échanges réseau dans des systèmes cyber physiques. Le premier chapitre détaille les différents protocoles expérimentaux qui ont été développés pour obtenir des données sur les activités. De l’entretien à la conception d’un cyberrange maritime, les données collectées sont très différentes et possèdent des caractéristiques qui doivent être prises en compte dans la phase de modélisation. La modélisation a utilisé préférentiellement les graphes particulièrement adaptés pour des entités localisées en interaction. Les modélisations ont mis l’accent sur les types de relations entre les entités avec l’interaction possible avec les repères spatiaux ou l’intention des cyberattaques. Enfin, dans la troisième étape, les données modélisées ont été analysées avec des objectifs différents allant de la génération de cartes schématiques à la détection d’anomalies dans les systèmes industriels maritimes. Le développement de représentations visuelles originales fait partie des perspectives des travaux ainsi que l’amélioration de l’analyse des traces réseau par détection de comportements catégorisés.",
+          "doi": "",
+          "source": "openalex",
+          "url": "https://theses.hal.science/tel-04158133v1/file/HDRDavidBrosset.pdf",
+          "open_access": true
+        }
+      ],
+      "actions_executed": [
+        {
+          "action": "search",
+          "tool": "openalex",
+          "query": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+          "limit": 10
+        }
+      ],
+      "observations": [
+        {
+          "tool": "openalex",
+          "status": "success",
+          "count": 10,
+          "latency_seconds": 2.68156750000162,
+          "error": null,
+          "papers": [
+            {
+              "id": "W7212971526",
+              "title": "Métriques de communautés de graphes pour la détection de cyberattaques robuste dans le temps",
+              "abstract": "Les réseaux de communication qui composent Internet, notamment les cœurs de réseaux, sont des environnements évolutifs qui sont constamment la cible de cyberattaques. Les comportements d’attaques changent au cours du temps, et de nouveaux apparaissent. Face à des comportements d’attaques plus nombreux et variés, le temps nécessaire à l’investigation et la détection manuelle des attaques augmente considérablement. Les modèles de détection d’attaques qui peuvent être efficaces sur une période sont sensibles aux changements dans les comportements d’attaques, mais également à l’évolution des comportements légitimes. Ces évolutions, visibles dans les données de trafic, sont caractérisées par la dérive conceptuelle. Pour rendre les détecteurs plus fiables au cours du temps, il faut choisir des critères de détection qui représentent les comportements d’attaques. Ainsi, pour représenter les données, il est nécessaire d’extraire des caractéristiques qui représentent les comportements qui ne sont pas juste le reflet d’une attaque sur une courte période au cours du temps, mais qui représentent durablement les comportements malveillants.",
+              "doi": "https://doi.org/10.70675/0d62c768z3d79z4040za1d9z48a01faa0d8c",
+              "source": "openalex",
+              "url": "https://theses.fr/2026STRAD016/document",
+              "open_access": true
+            },
+            {
+              "id": "W7212097551",
+              "title": "Intelligence Artificielle Explicable pour la détection de cyberattaques et la reconnaissance de plans via des règles probabilistes entraînées de manière adverse",
+              "abstract": "Face à l'augmentation et à la complexité croissante des cyberattaques, les systèmes de détection actuels peinent à fournir des explications exploitables aux analystes. Ce travail de thèse propose une approche d'IA explicable combinant une ontologie de référence en cybersécurité, nommée ROCADe, et un modèle de raisonnement basé sur la Programmation Logique Probabiliste sous Contraintes (CPLP). L'objectif est de corréler des alertes hétérogènes pour reconnaître non seulement des actions isolées, mais des plans d'attaque complets, tout en offrant une transparence sur le processus de décision du modèle.",
+              "doi": "",
+              "source": "openalex",
+              "url": "https://hal.science/hal-05715743v1/file/10_59_Antoine_Leblanc.pdf",
+              "open_access": true
+            },
+            {
+              "id": "W4293566029",
+              "title": "Cybersécurité à l'échelle intersystème d'information avec prise en compte du facteur humain",
+              "abstract": "Le NIST (National Institute of Standards and Technology) reconnait quatre étapes dans la gestion des incidents de sécurité: prévention, détection, remédiation et apprentissage. Actuellement, les technologies de détection utilisées ne fonctionnent qu’à l’échelle d’un seul SI. Se cantonner à une telle détection c’est négliger l’interconnexion de la sécurité des systèmes d’information entre eux. Nous proposons dans ce papier une solution de détection de cyberattaques, complémentaire à l’état de l’art, en travaillant à l’échelle interréseau. Nous verrons également en quoi une telle détection permet d’améliorer les effets de la prévention pour la sécurité informatique.",
+              "doi": "",
+              "source": "openalex",
+              "url": "https://hal.science/hal-03759487/document",
+              "open_access": true
+            },
+            {
+              "id": "W7162227656",
+              "title": "L'Apprentissage Machine au Sein des Jumeaux Numériques pour l'Estimation et la Détection des Menaces",
+              "abstract": "The convergence of Digital Twin (DT) technology and Machine Learning (ML) presents a promising combination for enhancing cybersecurity by proactively predicting threats and attacks. This paper proposes a comprehensive taxonomy of Digital Twins for cybersecurity, categorizing their roles in threat prediction and attack detection. By analyzing methodologies, feature selection strategies, and AI tools employed across implementations, it highlights their current capabilities and limitations.",
+              "doi": "https://doi.org/10.5281/zenodo.20925978",
+              "source": "openalex",
+              "url": "https://ceur-ws.org/Vol-4143/paper-01.pdf",
+              "open_access": true
+            },
+            {
+              "id": "W7149287161",
+              "title": "Contributions to statistics and machine learning for physics-based attack detection in industrial systems",
+              "abstract": "Contributions aux statistiques et méthodes d’apprentissage automatique pour la détection d’attaques basée sur la physique dans les systèmes industriels L’objectif de cette thèse est de développer de nouvelles méthodes de détection de cyberattaques basées sur des techniques d’apprentissage automatique. Ces travaux se sont concentrés sur l’étude de systèmes industriels, et plus spécifiquement la caractérisation du comportement normal des signaux physiques du système. Cette caractérisation permet ensuite de détecter des anomalies du système comme étant des déviations du comportement du système par rapport à ce modèle nominal appris. Les travaux effectués sont basés sur la théorie RDT (Random Distortion Testing), issue de la théorique statistique de la décision et permettant de donner un test optimal pour déterminer si une grandeur est suffisamment proche ou non d’un modèle donné, sans en connaître la distribution de probabilité. Cette théorie a été utilisée comme base afin de développer une méthode de détection de changement et a été appliquée avec succès sur des signaux réels, permettant également de contrôler le taux de fausses alarmes. Une extension de la théorie RDT a été développée afin de prendre en compte l’estimation du modèle et de la variance du bruit, supposés connus dans la théorie initiale. La méthode de détection de changements développée a ensuite été utilisée comme base pour caractériser les différentes phases des signaux du système via des méthodes de clustering. Les premiers essais d’une méthode complète d’apprentissage et de détection d’anomalies effectués sur des signaux réels offrent des résultats encourageants pour la détection d’attaques.",
+              "doi": "https://doi.org/10.70675/8cdd73c3z37aez4983z9bfaz9fa26d11b7ef",
+              "source": "openalex",
+              "url": "https://theses.hal.science/tel-03363094v1/file/2021IMTA0231_Ansel-Guillaume.pdf",
+              "open_access": true
+            },
+            {
+              "id": "W7151772002",
+              "title": "Collection, analysis and harnessing of communication flows for cyber-attack detection.",
+              "abstract": "Collecte, analyse et exploitation des flux de communication pour la détection de cyberattaques La complexité croissante des cyberattaques, caractérisée par une diversification des techniques d'attaque, une expansion des surfaces d'attaque et une interconnexion croissante d'applications avec Internet, rend impérative la gestion du trafic réseau en milieu professionnel. Les entreprises de tous types collectent et analysent les flux réseau et les journaux de logs pour assurer la sécurité des données échangées et prévenir la compromission des systèmes d'information. Cependant, les techniques de collecte et de traitement des données du trafic réseau varient d'un jeu de données à l'autre, et les approches statiques de détection d'attaque présentent des limites d'efficacité et précision, de temps d'exécution et de scalabilité. Cette thèse propose des approches dynamiques de détection de cyberattaques liées au trafic réseau, en utilisant une ingénierie d'attributs basée sur les différentes phases de communication d'un flux réseau, couplée aux réseaux de neurones à convolution (1D-CNN) et leur feature detector. Cette double extraction permet ainsi une meilleure classification des flux réseau, une réduction du nombre d'attributs et des temps d'exécution des modèles donc une détection efficace des attaques. Les entreprises sont également confrontées à des cybermenaces qui évoluent constamment, et les attaques \"zero-day\", exploitant des vulnérabilités encore inconnues, deviennent de plus en plus fréquentes. La détection de ces attaques zero-day implique une veille technologique constante et une analyse minutieuse, mais coûteuse en temps, de l'exploitation de ces failles. Les solutions proposées garantissent pour la plupart la détection de certaines techniques d'attaque. Ainsi, nous proposons un framework de détection de ces attaques qui traite toute la chaîne d'attaque, de la phase de collecte des données à l'identification de tout type de zero-day, même dans un environnement en constante évolution. Enfin, face à l'obsolescence des jeux de données et techniques de génération de données existants pour la détection d'intrusion et à la nature figée, non évolutive, et non exhaustive des scénarios d'attaques récents, l'étude d'un générateur de données de synthèse adapté tout en garantissant la confidentialité des données est abordée. Les solutions proposées dans cette thèse optimisent la détection des techniques d'attaque connues et zero-day sur les flux réseau, améliorent la précision des modèles, tout en garantissant la confidentialité et la haute disponibilité des données et modèles avec une attention particulière sur l'applicabilité des solutions dans un réseau d'entreprise.",
+              "doi": "https://doi.org/10.70675/dc8d68e9z1669z4ce2z8ce7zeabb0d91db86",
+              "source": "openalex",
+              "url": "http://www.theses.fr/2024UPHF0023/document",
+              "open_access": true
+            },
+            {
+              "id": "W4297665407",
+              "title": "Projet ELSAT2020, OS4.1-MI: Dimensionnement et performance des fonctions véhicule - Mobilité intelligente",
+              "abstract": "Le projet ELSAT2020 est un projet du CPER 2015-2020. L'axe OS4.1 \"Dimensionnement et performance des fonctions véhicule - Mobilité intelligente\" s'intéresse à quatre thématiques de recherche \"Performance des infrastructures urbaines et sécurité de la mobilité\", \"Systèmes de communications et de localisations fiables et intelligents\", \"Maintenance prédictive autonome des systèmes de transports câblés\", \"Cyber-sécurité dans les systèmes communicants\", \"Techniques et outils pour la compétitivité ferroviaire\" réunissant des laboratoires et institutions de la région des Hauts de France. Cette présentation dresse un état de l'avancée des travaux de cet axe à mi-parcours du projet ELSAT 2020.",
+              "doi": "",
+              "source": "openalex",
+              "url": "https://hal.archives-ouvertes.fr/hal-01935101",
+              "open_access": true
+            },
+            {
+              "id": "W7152452269",
+              "title": "Detecting advanced cyberattacks with self-supervised graph learning",
+              "abstract": "Détection de cyberattaques avancées par apprentissage auto-supervisé sur graphe Les cyberattaques visant les grandes organisations et les institutions gouvernementales s'intensifient, tant en fréquence qu'en complexité. Certaines des attaques les plus avancées sont qualifiées de menaces persistantes avancées (APT), sont généralement attribuées à des acteurs étatiques poursuivant des objectifs stratégiques tels que l'espionnage, le vol ou la destruction de données sensibles. Souvent appuyées sur des techniques sophistiquées comme l'exploitation de vulnérabilités zero-day, ces attaques peuvent rester indétectées pendant plusieurs mois. Les approches de détection traditionnelles basées sur des signatures, des règles ou l'apprentissage supervisé, peinent à identifier ces attaques en raison de leur caractère inconnu et obfusqué. Elles négligent aussi la structure des attaques, se limitant à des représentations linéaires des données sans considérer l'interconnexion des entités. Cette thèse explore l'apprentissage auto-supervisé sur graphes pour détecter ces attaques avancées telles que les APT.L'apprentissage auto-supervisé permet d'apprendre les comportements normaux à partir de données non annotées et reformule la détection comme un problème d'anomalies, sans dépendre de données d'attaque labelisées. Les réseaux de neurones de graphes (GNN), déjà efficaces dans des domaines manipulant des structures complexes, offrent un potentiel prometteur pour la cybersécurité, encore peu exploité. Dans un premier chapitre, nous introduisons les APT, les méthodes de détection traditionnelles, ainsi que les fondements théoriques des graphes, de l'apprentissage auto-supervisé et de leur rôle dans la détection d'anomalies. Dans un second chapitre, nous abordons la détection d'attaques au niveau réseau. Nous proposons des techniques d'augmentation de graphes pour améliorer l'apprentissage contrastif, puis introduisons FEAE, un système few-shot surpassant les variantes supervisées avec un minimum de données annotées. Pour la détection à grande échelle des mouvements latéraux dans des réseaux dynamiques, nous présentons enfin Faucon, un système inductif et auto-supervisé qui réduit les faux positifs grâce à une approche en deux étapes. Dans le dernier chapitre, nous élargissons l'étude à la détection au niveau système en modélisant l'activité du noyau sous forme de graphes de provenance. Nous présentons Orthrus, un système de détection fine au niveau des nœuds qui facilite le travail des analystes grâce à des résumés concis des attaques. Une analyse approfondie met en évidence neuf limitations majeures des systèmes de l'état de l'art, auxquelles nous répondons avec Velox, une variante légère atteignant des performances comparables. Nous montrons également que les systèmes existants ne parviennent pas à séparer efficacement les éléments bénins des éléments malveillants. Sur cette base, nous introduisons Perceptor, un système capable de détecter les attaques avec une marge de décision plus large, offrant ainsi des prédictions plus robustes aux analystes.L'ensemble des systèmes proposés ainsi que les méthodes de référence ont été intégrés dans PIDSMaker, un framework open source afin de soutenir la recherche.",
+              "doi": "https://doi.org/10.70675/3812b9cdz7988z4f34zbd41z46f0df6254b6",
+              "source": "openalex",
+              "url": "http://www.theses.fr/2025UPASG081/document",
+              "open_access": true
+            },
+            {
+              "id": "W7151467525",
+              "title": "Intégration de solution blockchain dans un système global de traçabilité d’une usine opérationnelle",
+              "abstract": "L'industrie 4.0 implique des changements majeurs dans la gestion des processus de fabrication. L'internet des objets et le cloud computing permettent des interactions en ligne entre des tiers, tels que des clients et des fournisseurs, avec le système de traçabilité d'une usine. La blockchain industrielle offre un paradigme qui permet de mettre en place un registre infalsifiable de transactions impliquant plusieurs partenaires, individuellement libres d'y inscrire des actions et de vérifier les actions des autres de manière ad hoc. En ce sens, elle permet de mettre en place une traçabilité fiable, transparente et directement vérifiable par chaque partenaire (fournisseur/usine, usine/sous-traitant, usine-client, etc.). A l'ère des usines connectées, elle constitue une solution qui peut être mise en oeuvre entre le système d'information de l'usine et les différents partenaires pour automatiser la gestion de la traçabilité. Néanmoins, le système global de traçabilité de l'usine peut comporter des composants interne avec des implications fortes sur la confidentialité et dont le lien avec la traçabilité n'incombe qu'à l'usine et pas à ses partenaires. Dans ce contexte, la transparence apportée se ferait au détriment de la confidentialité des données. De plus, les évaluations proposées sur la blockchain portent en général sur ses performances en tant que technologie, plutôt que sur son impact global sur le système industriel, ce qui peut être un frein à son adoption. Ce travail de thèse vise à développer une architecture et proposer des évolutions des systèmes de traçabilité pour permettre l'intégration d'une solution blockchain destinée à garantir la traçabilité entre l'usine et les partenaires sans qu'il n'y ait compromission de la confidentialité au motif de la transparence. Dans un premier temps, un état des lieux de l'usine sera présentée sous l'angle de la cybersécurité avec pour contribution une division de l'usine sous forme de périmètres en vue d'aboutir à une synthèse de bonnes pratiques adaptées à chaque périmètre en matière de sécurité informatique. Ensuite, nous définissons une approche de traçabilité centrée sur le produit soulignant l'implication des partenaires ainsi qu'une catégorisation des données selon leur criticité, ce qui permet de gérer leur accès et leur stockage au niveau des différents partenaires ainsi que dans l'infrastructure de l'usine. La présentation de l'architecture blockchain viendra dans un troisième temps avec une implémentation via la plateforme Multichain ainsi qu'une discussion sur la consommation en terme énergétique mais également en termes de stockage de la blockchain. Enfin, une modélisation à évènement discret pouvant être adaptée à n'importe quelle usine de production industrielle est également proposée afin d'analyser l'impact d'une solution blockchain sur une usine opérationnelle en fonction de différentes métriques telles que les besoins en capacité de stockage, la consommation d'énergie et l'impact environnemental.",
+              "doi": "https://doi.org/10.70675/bccb66baz46baz4ff9za027zabcdf761fed6",
+              "source": "openalex",
+              "url": "https://theses.hal.science/tel-04053446v1/file/119382_MULLET_2022_archivage.pdf",
+              "open_access": true
+            },
+            {
+              "id": "W4392494342",
+              "title": "Etudes des Activités humaines : de l’expérimentation à l’analyse",
+              "abstract": "Résumé : Les travaux de recherche menés concernent les activités humaines, de leur modélisation à leur analyse en passant par leur modélisation. Ces activités sont des activités dans le monde physique comme la randonnée pédestre ou bien des activités numériques avec l’étude des échanges réseau dans des systèmes cyber physiques. Le premier chapitre détaille les différents protocoles expérimentaux qui ont été développés pour obtenir des données sur les activités. De l’entretien à la conception d’un cyberrange maritime, les données collectées sont très différentes et possèdent des caractéristiques qui doivent être prises en compte dans la phase de modélisation. La modélisation a utilisé préférentiellement les graphes particulièrement adaptés pour des entités localisées en interaction. Les modélisations ont mis l’accent sur les types de relations entre les entités avec l’interaction possible avec les repères spatiaux ou l’intention des cyberattaques. Enfin, dans la troisième étape, les données modélisées ont été analysées avec des objectifs différents allant de la génération de cartes schématiques à la détection d’anomalies dans les systèmes industriels maritimes. Le développement de représentations visuelles originales fait partie des perspectives des travaux ainsi que l’amélioration de l’analyse des traces réseau par détection de comportements catégorisés.",
+              "doi": "",
+              "source": "openalex",
+              "url": "https://theses.hal.science/tel-04158133v1/file/HDRDavidBrosset.pdf",
+              "open_access": true
+            }
+          ],
+          "raw_action": null
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "action": {
+            "action": "search",
+            "tool": "openalex",
+            "query": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+            "limit": 10
+          },
+          "observation": {
+            "tool": "openalex",
+            "status": "success",
+            "count": 10,
+            "latency_seconds": 2.68156750000162,
+            "error": null,
+            "papers": [
+              {
+                "id": "W7212971526",
+                "title": "Métriques de communautés de graphes pour la détection de cyberattaques robuste dans le temps",
+                "abstract": "Les réseaux de communication qui composent Internet, notamment les cœurs de réseaux, sont des environnements évolutifs qui sont constamment la cible de cyberattaques. Les comportements d’attaques changent au cours du temps, et de nouveaux apparaissent. Face à des comportements d’attaques plus nombreux et variés, le temps nécessaire à l’investigation et la détection manuelle des attaques augmente considérablement. Les modèles de détection d’attaques qui peuvent être efficaces sur une période sont sensibles aux changements dans les comportements d’attaques, mais également à l’évolution des comportements légitimes. Ces évolutions, visibles dans les données de trafic, sont caractérisées par la dérive conceptuelle. Pour rendre les détecteurs plus fiables au cours du temps, il faut choisir des critères de détection qui représentent les comportements d’attaques. Ainsi, pour représenter les données, il est nécessaire d’extraire des caractéristiques qui représentent les comportements qui ne sont pas juste le reflet d’une attaque sur une courte période au cours du temps, mais qui représentent durablement les comportements malveillants.",
+                "doi": "https://doi.org/10.70675/0d62c768z3d79z4040za1d9z48a01faa0d8c",
+                "source": "openalex",
+                "url": "https://theses.fr/2026STRAD016/document",
+                "open_access": true
+              },
+              {
+                "id": "W7212097551",
+                "title": "Intelligence Artificielle Explicable pour la détection de cyberattaques et la reconnaissance de plans via des règles probabilistes entraînées de manière adverse",
+                "abstract": "Face à l'augmentation et à la complexité croissante des cyberattaques, les systèmes de détection actuels peinent à fournir des explications exploitables aux analystes. Ce travail de thèse propose une approche d'IA explicable combinant une ontologie de référence en cybersécurité, nommée ROCADe, et un modèle de raisonnement basé sur la Programmation Logique Probabiliste sous Contraintes (CPLP). L'objectif est de corréler des alertes hétérogènes pour reconnaître non seulement des actions isolées, mais des plans d'attaque complets, tout en offrant une transparence sur le processus de décision du modèle.",
+                "doi": "",
+                "source": "openalex",
+                "url": "https://hal.science/hal-05715743v1/file/10_59_Antoine_Leblanc.pdf",
+                "open_access": true
+              },
+              {
+                "id": "W4293566029",
+                "title": "Cybersécurité à l'échelle intersystème d'information avec prise en compte du facteur humain",
+                "abstract": "Le NIST (National Institute of Standards and Technology) reconnait quatre étapes dans la gestion des incidents de sécurité: prévention, détection, remédiation et apprentissage. Actuellement, les technologies de détection utilisées ne fonctionnent qu’à l’échelle d’un seul SI. Se cantonner à une telle détection c’est négliger l’interconnexion de la sécurité des systèmes d’information entre eux. Nous proposons dans ce papier une solution de détection de cyberattaques, complémentaire à l’état de l’art, en travaillant à l’échelle interréseau. Nous verrons également en quoi une telle détection permet d’améliorer les effets de la prévention pour la sécurité informatique.",
+                "doi": "",
+                "source": "openalex",
+                "url": "https://hal.science/hal-03759487/document",
+                "open_access": true
+              },
+              {
+                "id": "W7162227656",
+                "title": "L'Apprentissage Machine au Sein des Jumeaux Numériques pour l'Estimation et la Détection des Menaces",
+                "abstract": "The convergence of Digital Twin (DT) technology and Machine Learning (ML) presents a promising combination for enhancing cybersecurity by proactively predicting threats and attacks. This paper proposes a comprehensive taxonomy of Digital Twins for cybersecurity, categorizing their roles in threat prediction and attack detection. By analyzing methodologies, feature selection strategies, and AI tools employed across implementations, it highlights their current capabilities and limitations.",
+                "doi": "https://doi.org/10.5281/zenodo.20925978",
+                "source": "openalex",
+                "url": "https://ceur-ws.org/Vol-4143/paper-01.pdf",
+                "open_access": true
+              },
+              {
+                "id": "W7149287161",
+                "title": "Contributions to statistics and machine learning for physics-based attack detection in industrial systems",
+                "abstract": "Contributions aux statistiques et méthodes d’apprentissage automatique pour la détection d’attaques basée sur la physique dans les systèmes industriels L’objectif de cette thèse est de développer de nouvelles méthodes de détection de cyberattaques basées sur des techniques d’apprentissage automatique. Ces travaux se sont concentrés sur l’étude de systèmes industriels, et plus spécifiquement la caractérisation du comportement normal des signaux physiques du système. Cette caractérisation permet ensuite de détecter des anomalies du système comme étant des déviations du comportement du système par rapport à ce modèle nominal appris. Les travaux effectués sont basés sur la théorie RDT (Random Distortion Testing), issue de la théorique statistique de la décision et permettant de donner un test optimal pour déterminer si une grandeur est suffisamment proche ou non d’un modèle donné, sans en connaître la distribution de probabilité. Cette théorie a été utilisée comme base afin de développer une méthode de détection de changement et a été appliquée avec succès sur des signaux réels, permettant également de contrôler le taux de fausses alarmes. Une extension de la théorie RDT a été développée afin de prendre en compte l’estimation du modèle et de la variance du bruit, supposés connus dans la théorie initiale. La méthode de détection de changements développée a ensuite été utilisée comme base pour caractériser les différentes phases des signaux du système via des méthodes de clustering. Les premiers essais d’une méthode complète d’apprentissage et de détection d’anomalies effectués sur des signaux réels offrent des résultats encourageants pour la détection d’attaques.",
+                "doi": "https://doi.org/10.70675/8cdd73c3z37aez4983z9bfaz9fa26d11b7ef",
+                "source": "openalex",
+                "url": "https://theses.hal.science/tel-03363094v1/file/2021IMTA0231_Ansel-Guillaume.pdf",
+                "open_access": true
+              },
+              {
+                "id": "W7151772002",
+                "title": "Collection, analysis and harnessing of communication flows for cyber-attack detection.",
+                "abstract": "Collecte, analyse et exploitation des flux de communication pour la détection de cyberattaques La complexité croissante des cyberattaques, caractérisée par une diversification des techniques d'attaque, une expansion des surfaces d'attaque et une interconnexion croissante d'applications avec Internet, rend impérative la gestion du trafic réseau en milieu professionnel. Les entreprises de tous types collectent et analysent les flux réseau et les journaux de logs pour assurer la sécurité des données échangées et prévenir la compromission des systèmes d'information. Cependant, les techniques de collecte et de traitement des données du trafic réseau varient d'un jeu de données à l'autre, et les approches statiques de détection d'attaque présentent des limites d'efficacité et précision, de temps d'exécution et de scalabilité. Cette thèse propose des approches dynamiques de détection de cyberattaques liées au trafic réseau, en utilisant une ingénierie d'attributs basée sur les différentes phases de communication d'un flux réseau, couplée aux réseaux de neurones à convolution (1D-CNN) et leur feature detector. Cette double extraction permet ainsi une meilleure classification des flux réseau, une réduction du nombre d'attributs et des temps d'exécution des modèles donc une détection efficace des attaques. Les entreprises sont également confrontées à des cybermenaces qui évoluent constamment, et les attaques \"zero-day\", exploitant des vulnérabilités encore inconnues, deviennent de plus en plus fréquentes. La détection de ces attaques zero-day implique une veille technologique constante et une analyse minutieuse, mais coûteuse en temps, de l'exploitation de ces failles. Les solutions proposées garantissent pour la plupart la détection de certaines techniques d'attaque. Ainsi, nous proposons un framework de détection de ces attaques qui traite toute la chaîne d'attaque, de la phase de collecte des données à l'identification de tout type de zero-day, même dans un environnement en constante évolution. Enfin, face à l'obsolescence des jeux de données et techniques de génération de données existants pour la détection d'intrusion et à la nature figée, non évolutive, et non exhaustive des scénarios d'attaques récents, l'étude d'un générateur de données de synthèse adapté tout en garantissant la confidentialité des données est abordée. Les solutions proposées dans cette thèse optimisent la détection des techniques d'attaque connues et zero-day sur les flux réseau, améliorent la précision des modèles, tout en garantissant la confidentialité et la haute disponibilité des données et modèles avec une attention particulière sur l'applicabilité des solutions dans un réseau d'entreprise.",
+                "doi": "https://doi.org/10.70675/dc8d68e9z1669z4ce2z8ce7zeabb0d91db86",
+                "source": "openalex",
+                "url": "http://www.theses.fr/2024UPHF0023/document",
+                "open_access": true
+              },
+              {
+                "id": "W4297665407",
+                "title": "Projet ELSAT2020, OS4.1-MI: Dimensionnement et performance des fonctions véhicule - Mobilité intelligente",
+                "abstract": "Le projet ELSAT2020 est un projet du CPER 2015-2020. L'axe OS4.1 \"Dimensionnement et performance des fonctions véhicule - Mobilité intelligente\" s'intéresse à quatre thématiques de recherche \"Performance des infrastructures urbaines et sécurité de la mobilité\", \"Systèmes de communications et de localisations fiables et intelligents\", \"Maintenance prédictive autonome des systèmes de transports câblés\", \"Cyber-sécurité dans les systèmes communicants\", \"Techniques et outils pour la compétitivité ferroviaire\" réunissant des laboratoires et institutions de la région des Hauts de France. Cette présentation dresse un état de l'avancée des travaux de cet axe à mi-parcours du projet ELSAT 2020.",
+                "doi": "",
+                "source": "openalex",
+                "url": "https://hal.archives-ouvertes.fr/hal-01935101",
+                "open_access": true
+              },
+              {
+                "id": "W7152452269",
+                "title": "Detecting advanced cyberattacks with self-supervised graph learning",
+                "abstract": "Détection de cyberattaques avancées par apprentissage auto-supervisé sur graphe Les cyberattaques visant les grandes organisations et les institutions gouvernementales s'intensifient, tant en fréquence qu'en complexité. Certaines des attaques les plus avancées sont qualifiées de menaces persistantes avancées (APT), sont généralement attribuées à des acteurs étatiques poursuivant des objectifs stratégiques tels que l'espionnage, le vol ou la destruction de données sensibles. Souvent appuyées sur des techniques sophistiquées comme l'exploitation de vulnérabilités zero-day, ces attaques peuvent rester indétectées pendant plusieurs mois. Les approches de détection traditionnelles basées sur des signatures, des règles ou l'apprentissage supervisé, peinent à identifier ces attaques en raison de leur caractère inconnu et obfusqué. Elles négligent aussi la structure des attaques, se limitant à des représentations linéaires des données sans considérer l'interconnexion des entités. Cette thèse explore l'apprentissage auto-supervisé sur graphes pour détecter ces attaques avancées telles que les APT.L'apprentissage auto-supervisé permet d'apprendre les comportements normaux à partir de données non annotées et reformule la détection comme un problème d'anomalies, sans dépendre de données d'attaque labelisées. Les réseaux de neurones de graphes (GNN), déjà efficaces dans des domaines manipulant des structures complexes, offrent un potentiel prometteur pour la cybersécurité, encore peu exploité. Dans un premier chapitre, nous introduisons les APT, les méthodes de détection traditionnelles, ainsi que les fondements théoriques des graphes, de l'apprentissage auto-supervisé et de leur rôle dans la détection d'anomalies. Dans un second chapitre, nous abordons la détection d'attaques au niveau réseau. Nous proposons des techniques d'augmentation de graphes pour améliorer l'apprentissage contrastif, puis introduisons FEAE, un système few-shot surpassant les variantes supervisées avec un minimum de données annotées. Pour la détection à grande échelle des mouvements latéraux dans des réseaux dynamiques, nous présentons enfin Faucon, un système inductif et auto-supervisé qui réduit les faux positifs grâce à une approche en deux étapes. Dans le dernier chapitre, nous élargissons l'étude à la détection au niveau système en modélisant l'activité du noyau sous forme de graphes de provenance. Nous présentons Orthrus, un système de détection fine au niveau des nœuds qui facilite le travail des analystes grâce à des résumés concis des attaques. Une analyse approfondie met en évidence neuf limitations majeures des systèmes de l'état de l'art, auxquelles nous répondons avec Velox, une variante légère atteignant des performances comparables. Nous montrons également que les systèmes existants ne parviennent pas à séparer efficacement les éléments bénins des éléments malveillants. Sur cette base, nous introduisons Perceptor, un système capable de détecter les attaques avec une marge de décision plus large, offrant ainsi des prédictions plus robustes aux analystes.L'ensemble des systèmes proposés ainsi que les méthodes de référence ont été intégrés dans PIDSMaker, un framework open source afin de soutenir la recherche.",
+                "doi": "https://doi.org/10.70675/3812b9cdz7988z4f34zbd41z46f0df6254b6",
+                "source": "openalex",
+                "url": "http://www.theses.fr/2025UPASG081/document",
+                "open_access": true
+              },
+              {
+                "id": "W7151467525",
+                "title": "Intégration de solution blockchain dans un système global de traçabilité d’une usine opérationnelle",
+                "abstract": "L'industrie 4.0 implique des changements majeurs dans la gestion des processus de fabrication. L'internet des objets et le cloud computing permettent des interactions en ligne entre des tiers, tels que des clients et des fournisseurs, avec le système de traçabilité d'une usine. La blockchain industrielle offre un paradigme qui permet de mettre en place un registre infalsifiable de transactions impliquant plusieurs partenaires, individuellement libres d'y inscrire des actions et de vérifier les actions des autres de manière ad hoc. En ce sens, elle permet de mettre en place une traçabilité fiable, transparente et directement vérifiable par chaque partenaire (fournisseur/usine, usine/sous-traitant, usine-client, etc.). A l'ère des usines connectées, elle constitue une solution qui peut être mise en oeuvre entre le système d'information de l'usine et les différents partenaires pour automatiser la gestion de la traçabilité. Néanmoins, le système global de traçabilité de l'usine peut comporter des composants interne avec des implications fortes sur la confidentialité et dont le lien avec la traçabilité n'incombe qu'à l'usine et pas à ses partenaires. Dans ce contexte, la transparence apportée se ferait au détriment de la confidentialité des données. De plus, les évaluations proposées sur la blockchain portent en général sur ses performances en tant que technologie, plutôt que sur son impact global sur le système industriel, ce qui peut être un frein à son adoption. Ce travail de thèse vise à développer une architecture et proposer des évolutions des systèmes de traçabilité pour permettre l'intégration d'une solution blockchain destinée à garantir la traçabilité entre l'usine et les partenaires sans qu'il n'y ait compromission de la confidentialité au motif de la transparence. Dans un premier temps, un état des lieux de l'usine sera présentée sous l'angle de la cybersécurité avec pour contribution une division de l'usine sous forme de périmètres en vue d'aboutir à une synthèse de bonnes pratiques adaptées à chaque périmètre en matière de sécurité informatique. Ensuite, nous définissons une approche de traçabilité centrée sur le produit soulignant l'implication des partenaires ainsi qu'une catégorisation des données selon leur criticité, ce qui permet de gérer leur accès et leur stockage au niveau des différents partenaires ainsi que dans l'infrastructure de l'usine. La présentation de l'architecture blockchain viendra dans un troisième temps avec une implémentation via la plateforme Multichain ainsi qu'une discussion sur la consommation en terme énergétique mais également en termes de stockage de la blockchain. Enfin, une modélisation à évènement discret pouvant être adaptée à n'importe quelle usine de production industrielle est également proposée afin d'analyser l'impact d'une solution blockchain sur une usine opérationnelle en fonction de différentes métriques telles que les besoins en capacité de stockage, la consommation d'énergie et l'impact environnemental.",
+                "doi": "https://doi.org/10.70675/bccb66baz46baz4ff9za027zabcdf761fed6",
+                "source": "openalex",
+                "url": "https://theses.hal.science/tel-04053446v1/file/119382_MULLET_2022_archivage.pdf",
+                "open_access": true
+              },
+              {
+                "id": "W4392494342",
+                "title": "Etudes des Activités humaines : de l’expérimentation à l’analyse",
+                "abstract": "Résumé : Les travaux de recherche menés concernent les activités humaines, de leur modélisation à leur analyse en passant par leur modélisation. Ces activités sont des activités dans le monde physique comme la randonnée pédestre ou bien des activités numériques avec l’étude des échanges réseau dans des systèmes cyber physiques. Le premier chapitre détaille les différents protocoles expérimentaux qui ont été développés pour obtenir des données sur les activités. De l’entretien à la conception d’un cyberrange maritime, les données collectées sont très différentes et possèdent des caractéristiques qui doivent être prises en compte dans la phase de modélisation. La modélisation a utilisé préférentiellement les graphes particulièrement adaptés pour des entités localisées en interaction. Les modélisations ont mis l’accent sur les types de relations entre les entités avec l’interaction possible avec les repères spatiaux ou l’intention des cyberattaques. Enfin, dans la troisième étape, les données modélisées ont été analysées avec des objectifs différents allant de la génération de cartes schématiques à la détection d’anomalies dans les systèmes industriels maritimes. Le développement de représentations visuelles originales fait partie des perspectives des travaux ainsi que l’amélioration de l’analyse des traces réseau par détection de comportements catégorisés.",
+                "doi": "",
+                "source": "openalex",
+                "url": "https://theses.hal.science/tel-04158133v1/file/HDRDavidBrosset.pdf",
+                "open_access": true
+              }
+            ],
+            "raw_action": null
+          }
+        }
+      ],
+      "errors": [],
+      "step": 1,
+      "finished": true,
+      "stop_reason": "target_reached"
+    },
+    "screening_result": null,
+    "download_eligibility": null,
+    "extraction_result": null,
+    "evidence_catalog": [],
+    "facets_by_question": {},
+    "retrieved_chunks": [],
+    "writing_result": null,
+    "quality_report": null,
+    "completed_steps": [
+      "research_questions",
+      "query_construction",
+      "screening_criteria",
+      "search"
+    ],
+    "failed_steps": [
+      "screening"
+    ],
+    "execution_history": [
+      {
+        "step": "research_questions",
+        "status": "waiting_for_human",
+        "result": {
+          "outcome": {
+            "status": "accepted",
+            "text": "RQ1. Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?\n\nRQ2. Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?\n\nRQ3. Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?",
+            "questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?"
+              }
+            ],
+            "error": null,
+            "repair_attempts": 0
+          },
+          "review": {
+            "original_questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?"
+              }
+            ],
+            "questions": [
+              {
+                "identifier": "RQ1",
+                "question": "Quels sont les algorithmes de machine learning et de deep learning les plus couramment utilisés pour détecter les cyberattaques dans les réseaux informatiques, et quels sont leurs principaux avantages et inconvénients ?"
+              },
+              {
+                "identifier": "RQ2",
+                "question": "Quels sont les datasets les plus utilisés pour entraîner et évaluer les modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs caractéristiques ?"
+              },
+              {
+                "identifier": "RQ3",
+                "question": "Quels sont les indicateurs de performance les plus couramment utilisés pour évaluer l'efficacité des modèles de machine learning et de deep learning pour la détection de cyberattaques, et quels sont leurs limites ?"
+              }
+            ],
+            "status": "pending",
+            "rejection_reason": null
+          }
+        },
+        "message": "Questions generated and validated; human approval is pending.",
+        "error": null,
+        "metadata": {
+          "human_approval": "pending",
+          "duration_seconds": 9.255609900001218
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-13T21:07:43.731843Z",
+        "completed_at": "2026-12-13T21:07:52.987416Z"
+      },
+      {
+        "step": "query_construction",
+        "status": "success",
+        "result": {
+          "technologies": [
+            "Machine Learning",
+            "Deep Learning",
+            "Algorithmes de machine learning",
+            "Algorithmes de deep learning"
+          ],
+          "domain_concepts": [
+            "Cyberattaques",
+            "Réseaux informatiques",
+            "Datasets",
+            "Cybersecurity"
+          ],
+          "research_tasks": [
+            "Détection de cyberattaques",
+            "Entraînement de modèles de machine learning et de deep learning",
+            "Évaluation de l'efficacité des modèles de machine learning et de deep learning"
+          ],
+          "queries": {
+            "openalex": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+            "crossref": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+            "semantic_scholar": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")"
+          }
+        },
+        "message": "Boolean queries were constructed.",
+        "error": null,
+        "metadata": {
+          "query_count": 3,
+          "duration_seconds": 15.411445100000492
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-13T21:08:06.293895Z",
+        "completed_at": "2026-12-13T21:08:21.711385Z"
+      },
+      {
+        "step": "screening_criteria",
+        "status": "waiting_for_human",
+        "result": {
+          "criteria": {
+            "inclusion_criteria": [
+              "The study focuses on machine learning or deep learning approaches for detecting cyberattacks in computer networks.",
+              "The study presents a specific algorithm or technique for detecting cyberattacks, including its implementation and evaluation.",
+              "The study uses a dataset for training and evaluating machine learning or deep learning models for cyberattack detection.",
+              "The study reports on the performance of machine learning or deep learning models for cyberattack detection using specific evaluation metrics.",
+              "The study discusses the limitations of machine learning or deep learning approaches for detecting cyberattacks."
+            ],
+            "exclusion_criteria": [
+              "The study is a review of existing literature on cyberattack detection, but does not present new research or findings.",
+              "The study focuses on other types of attacks or threats, such as malware or phishing, rather than cyberattacks.",
+              "The study uses non-machine learning or non-deep learning approaches for detecting cyberattacks, such as rule-based systems or signature-based detection.",
+              "The study is a theoretical or conceptual paper, rather than an empirical study with results and findings.",
+              "The study is not written in English or is not a peer-reviewed publication."
+            ],
+            "inclusion_terms": [
+              "Machine learning",
+              "Deep learning",
+              "Cyberattack",
+              "Network security",
+              "Anomaly detection",
+              "Supervised learning",
+              "Unsupervised learning",
+              "Neural networks",
+              "Convolutional neural networks",
+              "Recurrent neural networks"
+            ],
+            "exclusion_terms": [
+              "Review",
+              "Theoretical",
+              "Conceptual",
+              "Malware",
+              "Phishing",
+              "Rule-based",
+              "Signature-based",
+              "Human-computer interaction",
+              "Social engineering",
+              "Non-technical"
+            ]
+          },
+          "review": {
+            "criteria": {
+              "inclusion_criteria": [
+                "The study focuses on machine learning or deep learning approaches for detecting cyberattacks in computer networks.",
+                "The study presents a specific algorithm or technique for detecting cyberattacks, including its implementation and evaluation.",
+                "The study uses a dataset for training and evaluating machine learning or deep learning models for cyberattack detection.",
+                "The study reports on the performance of machine learning or deep learning models for cyberattack detection using specific evaluation metrics.",
+                "The study discusses the limitations of machine learning or deep learning approaches for detecting cyberattacks."
+              ],
+              "exclusion_criteria": [
+                "The study is a review of existing literature on cyberattack detection, but does not present new research or findings.",
+                "The study focuses on other types of attacks or threats, such as malware or phishing, rather than cyberattacks.",
+                "The study uses non-machine learning or non-deep learning approaches for detecting cyberattacks, such as rule-based systems or signature-based detection.",
+                "The study is a theoretical or conceptual paper, rather than an empirical study with results and findings.",
+                "The study is not written in English or is not a peer-reviewed publication."
+              ],
+              "inclusion_terms": [
+                "Machine learning",
+                "Deep learning",
+                "Cyberattack",
+                "Network security",
+                "Anomaly detection",
+                "Supervised learning",
+                "Unsupervised learning",
+                "Neural networks",
+                "Convolutional neural networks",
+                "Recurrent neural networks"
+              ],
+              "exclusion_terms": [
+                "Review",
+                "Theoretical",
+                "Conceptual",
+                "Malware",
+                "Phishing",
+                "Rule-based",
+                "Signature-based",
+                "Human-computer interaction",
+                "Social engineering",
+                "Non-technical"
+              ]
+            },
+            "status": "pending",
+            "rejection_reason": null
+          }
+        },
+        "message": "Screening criteria generated; human approval is pending.",
+        "error": null,
+        "metadata": {
+          "human_approval": "pending",
+          "duration_seconds": 20.404377400000158
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-13T21:08:21.807392Z",
+        "completed_at": "2026-12-13T21:08:42.211726Z"
+      },
+      {
+        "step": "search",
+        "status": "success",
+        "result": {
+          "objective": "The objective of this systematic literature review is to identify and evaluate machine learning and deep learning approaches used to detect cyberattacks in computer networks. It aims to analyze the techniques, datasets, attack categories, evaluation metrics, and limitations reported in existing research.",
+          "queries": {
+            "openalex": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+            "crossref": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+            "semantic_scholar": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")"
+          },
+          "papers": [
+            {
+              "id": "W7212971526",
+              "title": "Métriques de communautés de graphes pour la détection de cyberattaques robuste dans le temps",
+              "abstract": "Les réseaux de communication qui composent Internet, notamment les cœurs de réseaux, sont des environnements évolutifs qui sont constamment la cible de cyberattaques. Les comportements d’attaques changent au cours du temps, et de nouveaux apparaissent. Face à des comportements d’attaques plus nombreux et variés, le temps nécessaire à l’investigation et la détection manuelle des attaques augmente considérablement. Les modèles de détection d’attaques qui peuvent être efficaces sur une période sont sensibles aux changements dans les comportements d’attaques, mais également à l’évolution des comportements légitimes. Ces évolutions, visibles dans les données de trafic, sont caractérisées par la dérive conceptuelle. Pour rendre les détecteurs plus fiables au cours du temps, il faut choisir des critères de détection qui représentent les comportements d’attaques. Ainsi, pour représenter les données, il est nécessaire d’extraire des caractéristiques qui représentent les comportements qui ne sont pas juste le reflet d’une attaque sur une courte période au cours du temps, mais qui représentent durablement les comportements malveillants.",
+              "doi": "https://doi.org/10.70675/0d62c768z3d79z4040za1d9z48a01faa0d8c",
+              "source": "openalex",
+              "url": "https://theses.fr/2026STRAD016/document",
+              "open_access": true
+            },
+            {
+              "id": "W7212097551",
+              "title": "Intelligence Artificielle Explicable pour la détection de cyberattaques et la reconnaissance de plans via des règles probabilistes entraînées de manière adverse",
+              "abstract": "Face à l'augmentation et à la complexité croissante des cyberattaques, les systèmes de détection actuels peinent à fournir des explications exploitables aux analystes. Ce travail de thèse propose une approche d'IA explicable combinant une ontologie de référence en cybersécurité, nommée ROCADe, et un modèle de raisonnement basé sur la Programmation Logique Probabiliste sous Contraintes (CPLP). L'objectif est de corréler des alertes hétérogènes pour reconnaître non seulement des actions isolées, mais des plans d'attaque complets, tout en offrant une transparence sur le processus de décision du modèle.",
+              "doi": "",
+              "source": "openalex",
+              "url": "https://hal.science/hal-05715743v1/file/10_59_Antoine_Leblanc.pdf",
+              "open_access": true
+            },
+            {
+              "id": "W4293566029",
+              "title": "Cybersécurité à l'échelle intersystème d'information avec prise en compte du facteur humain",
+              "abstract": "Le NIST (National Institute of Standards and Technology) reconnait quatre étapes dans la gestion des incidents de sécurité: prévention, détection, remédiation et apprentissage. Actuellement, les technologies de détection utilisées ne fonctionnent qu’à l’échelle d’un seul SI. Se cantonner à une telle détection c’est négliger l’interconnexion de la sécurité des systèmes d’information entre eux. Nous proposons dans ce papier une solution de détection de cyberattaques, complémentaire à l’état de l’art, en travaillant à l’échelle interréseau. Nous verrons également en quoi une telle détection permet d’améliorer les effets de la prévention pour la sécurité informatique.",
+              "doi": "",
+              "source": "openalex",
+              "url": "https://hal.science/hal-03759487/document",
+              "open_access": true
+            },
+            {
+              "id": "W7162227656",
+              "title": "L'Apprentissage Machine au Sein des Jumeaux Numériques pour l'Estimation et la Détection des Menaces",
+              "abstract": "The convergence of Digital Twin (DT) technology and Machine Learning (ML) presents a promising combination for enhancing cybersecurity by proactively predicting threats and attacks. This paper proposes a comprehensive taxonomy of Digital Twins for cybersecurity, categorizing their roles in threat prediction and attack detection. By analyzing methodologies, feature selection strategies, and AI tools employed across implementations, it highlights their current capabilities and limitations.",
+              "doi": "https://doi.org/10.5281/zenodo.20925978",
+              "source": "openalex",
+              "url": "https://ceur-ws.org/Vol-4143/paper-01.pdf",
+              "open_access": true
+            },
+            {
+              "id": "W7149287161",
+              "title": "Contributions to statistics and machine learning for physics-based attack detection in industrial systems",
+              "abstract": "Contributions aux statistiques et méthodes d’apprentissage automatique pour la détection d’attaques basée sur la physique dans les systèmes industriels L’objectif de cette thèse est de développer de nouvelles méthodes de détection de cyberattaques basées sur des techniques d’apprentissage automatique. Ces travaux se sont concentrés sur l’étude de systèmes industriels, et plus spécifiquement la caractérisation du comportement normal des signaux physiques du système. Cette caractérisation permet ensuite de détecter des anomalies du système comme étant des déviations du comportement du système par rapport à ce modèle nominal appris. Les travaux effectués sont basés sur la théorie RDT (Random Distortion Testing), issue de la théorique statistique de la décision et permettant de donner un test optimal pour déterminer si une grandeur est suffisamment proche ou non d’un modèle donné, sans en connaître la distribution de probabilité. Cette théorie a été utilisée comme base afin de développer une méthode de détection de changement et a été appliquée avec succès sur des signaux réels, permettant également de contrôler le taux de fausses alarmes. Une extension de la théorie RDT a été développée afin de prendre en compte l’estimation du modèle et de la variance du bruit, supposés connus dans la théorie initiale. La méthode de détection de changements développée a ensuite été utilisée comme base pour caractériser les différentes phases des signaux du système via des méthodes de clustering. Les premiers essais d’une méthode complète d’apprentissage et de détection d’anomalies effectués sur des signaux réels offrent des résultats encourageants pour la détection d’attaques.",
+              "doi": "https://doi.org/10.70675/8cdd73c3z37aez4983z9bfaz9fa26d11b7ef",
+              "source": "openalex",
+              "url": "https://theses.hal.science/tel-03363094v1/file/2021IMTA0231_Ansel-Guillaume.pdf",
+              "open_access": true
+            },
+            {
+              "id": "W7151772002",
+              "title": "Collection, analysis and harnessing of communication flows for cyber-attack detection.",
+              "abstract": "Collecte, analyse et exploitation des flux de communication pour la détection de cyberattaques La complexité croissante des cyberattaques, caractérisée par une diversification des techniques d'attaque, une expansion des surfaces d'attaque et une interconnexion croissante d'applications avec Internet, rend impérative la gestion du trafic réseau en milieu professionnel. Les entreprises de tous types collectent et analysent les flux réseau et les journaux de logs pour assurer la sécurité des données échangées et prévenir la compromission des systèmes d'information. Cependant, les techniques de collecte et de traitement des données du trafic réseau varient d'un jeu de données à l'autre, et les approches statiques de détection d'attaque présentent des limites d'efficacité et précision, de temps d'exécution et de scalabilité. Cette thèse propose des approches dynamiques de détection de cyberattaques liées au trafic réseau, en utilisant une ingénierie d'attributs basée sur les différentes phases de communication d'un flux réseau, couplée aux réseaux de neurones à convolution (1D-CNN) et leur feature detector. Cette double extraction permet ainsi une meilleure classification des flux réseau, une réduction du nombre d'attributs et des temps d'exécution des modèles donc une détection efficace des attaques. Les entreprises sont également confrontées à des cybermenaces qui évoluent constamment, et les attaques \"zero-day\", exploitant des vulnérabilités encore inconnues, deviennent de plus en plus fréquentes. La détection de ces attaques zero-day implique une veille technologique constante et une analyse minutieuse, mais coûteuse en temps, de l'exploitation de ces failles. Les solutions proposées garantissent pour la plupart la détection de certaines techniques d'attaque. Ainsi, nous proposons un framework de détection de ces attaques qui traite toute la chaîne d'attaque, de la phase de collecte des données à l'identification de tout type de zero-day, même dans un environnement en constante évolution. Enfin, face à l'obsolescence des jeux de données et techniques de génération de données existants pour la détection d'intrusion et à la nature figée, non évolutive, et non exhaustive des scénarios d'attaques récents, l'étude d'un générateur de données de synthèse adapté tout en garantissant la confidentialité des données est abordée. Les solutions proposées dans cette thèse optimisent la détection des techniques d'attaque connues et zero-day sur les flux réseau, améliorent la précision des modèles, tout en garantissant la confidentialité et la haute disponibilité des données et modèles avec une attention particulière sur l'applicabilité des solutions dans un réseau d'entreprise.",
+              "doi": "https://doi.org/10.70675/dc8d68e9z1669z4ce2z8ce7zeabb0d91db86",
+              "source": "openalex",
+              "url": "http://www.theses.fr/2024UPHF0023/document",
+              "open_access": true
+            },
+            {
+              "id": "W4297665407",
+              "title": "Projet ELSAT2020, OS4.1-MI: Dimensionnement et performance des fonctions véhicule - Mobilité intelligente",
+              "abstract": "Le projet ELSAT2020 est un projet du CPER 2015-2020. L'axe OS4.1 \"Dimensionnement et performance des fonctions véhicule - Mobilité intelligente\" s'intéresse à quatre thématiques de recherche \"Performance des infrastructures urbaines et sécurité de la mobilité\", \"Systèmes de communications et de localisations fiables et intelligents\", \"Maintenance prédictive autonome des systèmes de transports câblés\", \"Cyber-sécurité dans les systèmes communicants\", \"Techniques et outils pour la compétitivité ferroviaire\" réunissant des laboratoires et institutions de la région des Hauts de France. Cette présentation dresse un état de l'avancée des travaux de cet axe à mi-parcours du projet ELSAT 2020.",
+              "doi": "",
+              "source": "openalex",
+              "url": "https://hal.archives-ouvertes.fr/hal-01935101",
+              "open_access": true
+            },
+            {
+              "id": "W7152452269",
+              "title": "Detecting advanced cyberattacks with self-supervised graph learning",
+              "abstract": "Détection de cyberattaques avancées par apprentissage auto-supervisé sur graphe Les cyberattaques visant les grandes organisations et les institutions gouvernementales s'intensifient, tant en fréquence qu'en complexité. Certaines des attaques les plus avancées sont qualifiées de menaces persistantes avancées (APT), sont généralement attribuées à des acteurs étatiques poursuivant des objectifs stratégiques tels que l'espionnage, le vol ou la destruction de données sensibles. Souvent appuyées sur des techniques sophistiquées comme l'exploitation de vulnérabilités zero-day, ces attaques peuvent rester indétectées pendant plusieurs mois. Les approches de détection traditionnelles basées sur des signatures, des règles ou l'apprentissage supervisé, peinent à identifier ces attaques en raison de leur caractère inconnu et obfusqué. Elles négligent aussi la structure des attaques, se limitant à des représentations linéaires des données sans considérer l'interconnexion des entités. Cette thèse explore l'apprentissage auto-supervisé sur graphes pour détecter ces attaques avancées telles que les APT.L'apprentissage auto-supervisé permet d'apprendre les comportements normaux à partir de données non annotées et reformule la détection comme un problème d'anomalies, sans dépendre de données d'attaque labelisées. Les réseaux de neurones de graphes (GNN), déjà efficaces dans des domaines manipulant des structures complexes, offrent un potentiel prometteur pour la cybersécurité, encore peu exploité. Dans un premier chapitre, nous introduisons les APT, les méthodes de détection traditionnelles, ainsi que les fondements théoriques des graphes, de l'apprentissage auto-supervisé et de leur rôle dans la détection d'anomalies. Dans un second chapitre, nous abordons la détection d'attaques au niveau réseau. Nous proposons des techniques d'augmentation de graphes pour améliorer l'apprentissage contrastif, puis introduisons FEAE, un système few-shot surpassant les variantes supervisées avec un minimum de données annotées. Pour la détection à grande échelle des mouvements latéraux dans des réseaux dynamiques, nous présentons enfin Faucon, un système inductif et auto-supervisé qui réduit les faux positifs grâce à une approche en deux étapes. Dans le dernier chapitre, nous élargissons l'étude à la détection au niveau système en modélisant l'activité du noyau sous forme de graphes de provenance. Nous présentons Orthrus, un système de détection fine au niveau des nœuds qui facilite le travail des analystes grâce à des résumés concis des attaques. Une analyse approfondie met en évidence neuf limitations majeures des systèmes de l'état de l'art, auxquelles nous répondons avec Velox, une variante légère atteignant des performances comparables. Nous montrons également que les systèmes existants ne parviennent pas à séparer efficacement les éléments bénins des éléments malveillants. Sur cette base, nous introduisons Perceptor, un système capable de détecter les attaques avec une marge de décision plus large, offrant ainsi des prédictions plus robustes aux analystes.L'ensemble des systèmes proposés ainsi que les méthodes de référence ont été intégrés dans PIDSMaker, un framework open source afin de soutenir la recherche.",
+              "doi": "https://doi.org/10.70675/3812b9cdz7988z4f34zbd41z46f0df6254b6",
+              "source": "openalex",
+              "url": "http://www.theses.fr/2025UPASG081/document",
+              "open_access": true
+            },
+            {
+              "id": "W7151467525",
+              "title": "Intégration de solution blockchain dans un système global de traçabilité d’une usine opérationnelle",
+              "abstract": "L'industrie 4.0 implique des changements majeurs dans la gestion des processus de fabrication. L'internet des objets et le cloud computing permettent des interactions en ligne entre des tiers, tels que des clients et des fournisseurs, avec le système de traçabilité d'une usine. La blockchain industrielle offre un paradigme qui permet de mettre en place un registre infalsifiable de transactions impliquant plusieurs partenaires, individuellement libres d'y inscrire des actions et de vérifier les actions des autres de manière ad hoc. En ce sens, elle permet de mettre en place une traçabilité fiable, transparente et directement vérifiable par chaque partenaire (fournisseur/usine, usine/sous-traitant, usine-client, etc.). A l'ère des usines connectées, elle constitue une solution qui peut être mise en oeuvre entre le système d'information de l'usine et les différents partenaires pour automatiser la gestion de la traçabilité. Néanmoins, le système global de traçabilité de l'usine peut comporter des composants interne avec des implications fortes sur la confidentialité et dont le lien avec la traçabilité n'incombe qu'à l'usine et pas à ses partenaires. Dans ce contexte, la transparence apportée se ferait au détriment de la confidentialité des données. De plus, les évaluations proposées sur la blockchain portent en général sur ses performances en tant que technologie, plutôt que sur son impact global sur le système industriel, ce qui peut être un frein à son adoption. Ce travail de thèse vise à développer une architecture et proposer des évolutions des systèmes de traçabilité pour permettre l'intégration d'une solution blockchain destinée à garantir la traçabilité entre l'usine et les partenaires sans qu'il n'y ait compromission de la confidentialité au motif de la transparence. Dans un premier temps, un état des lieux de l'usine sera présentée sous l'angle de la cybersécurité avec pour contribution une division de l'usine sous forme de périmètres en vue d'aboutir à une synthèse de bonnes pratiques adaptées à chaque périmètre en matière de sécurité informatique. Ensuite, nous définissons une approche de traçabilité centrée sur le produit soulignant l'implication des partenaires ainsi qu'une catégorisation des données selon leur criticité, ce qui permet de gérer leur accès et leur stockage au niveau des différents partenaires ainsi que dans l'infrastructure de l'usine. La présentation de l'architecture blockchain viendra dans un troisième temps avec une implémentation via la plateforme Multichain ainsi qu'une discussion sur la consommation en terme énergétique mais également en termes de stockage de la blockchain. Enfin, une modélisation à évènement discret pouvant être adaptée à n'importe quelle usine de production industrielle est également proposée afin d'analyser l'impact d'une solution blockchain sur une usine opérationnelle en fonction de différentes métriques telles que les besoins en capacité de stockage, la consommation d'énergie et l'impact environnemental.",
+              "doi": "https://doi.org/10.70675/bccb66baz46baz4ff9za027zabcdf761fed6",
+              "source": "openalex",
+              "url": "https://theses.hal.science/tel-04053446v1/file/119382_MULLET_2022_archivage.pdf",
+              "open_access": true
+            },
+            {
+              "id": "W4392494342",
+              "title": "Etudes des Activités humaines : de l’expérimentation à l’analyse",
+              "abstract": "Résumé : Les travaux de recherche menés concernent les activités humaines, de leur modélisation à leur analyse en passant par leur modélisation. Ces activités sont des activités dans le monde physique comme la randonnée pédestre ou bien des activités numériques avec l’étude des échanges réseau dans des systèmes cyber physiques. Le premier chapitre détaille les différents protocoles expérimentaux qui ont été développés pour obtenir des données sur les activités. De l’entretien à la conception d’un cyberrange maritime, les données collectées sont très différentes et possèdent des caractéristiques qui doivent être prises en compte dans la phase de modélisation. La modélisation a utilisé préférentiellement les graphes particulièrement adaptés pour des entités localisées en interaction. Les modélisations ont mis l’accent sur les types de relations entre les entités avec l’interaction possible avec les repères spatiaux ou l’intention des cyberattaques. Enfin, dans la troisième étape, les données modélisées ont été analysées avec des objectifs différents allant de la génération de cartes schématiques à la détection d’anomalies dans les systèmes industriels maritimes. Le développement de représentations visuelles originales fait partie des perspectives des travaux ainsi que l’amélioration de l’analyse des traces réseau par détection de comportements catégorisés.",
+              "doi": "",
+              "source": "openalex",
+              "url": "https://theses.hal.science/tel-04158133v1/file/HDRDavidBrosset.pdf",
+              "open_access": true
+            }
+          ],
+          "actions_executed": [
+            {
+              "action": "search",
+              "tool": "openalex",
+              "query": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+              "limit": 10
+            }
+          ],
+          "observations": [
+            {
+              "tool": "openalex",
+              "status": "success",
+              "count": 10,
+              "latency_seconds": 2.68156750000162,
+              "error": null,
+              "papers": [
+                {
+                  "id": "W7212971526",
+                  "title": "Métriques de communautés de graphes pour la détection de cyberattaques robuste dans le temps",
+                  "abstract": "Les réseaux de communication qui composent Internet, notamment les cœurs de réseaux, sont des environnements évolutifs qui sont constamment la cible de cyberattaques. Les comportements d’attaques changent au cours du temps, et de nouveaux apparaissent. Face à des comportements d’attaques plus nombreux et variés, le temps nécessaire à l’investigation et la détection manuelle des attaques augmente considérablement. Les modèles de détection d’attaques qui peuvent être efficaces sur une période sont sensibles aux changements dans les comportements d’attaques, mais également à l’évolution des comportements légitimes. Ces évolutions, visibles dans les données de trafic, sont caractérisées par la dérive conceptuelle. Pour rendre les détecteurs plus fiables au cours du temps, il faut choisir des critères de détection qui représentent les comportements d’attaques. Ainsi, pour représenter les données, il est nécessaire d’extraire des caractéristiques qui représentent les comportements qui ne sont pas juste le reflet d’une attaque sur une courte période au cours du temps, mais qui représentent durablement les comportements malveillants.",
+                  "doi": "https://doi.org/10.70675/0d62c768z3d79z4040za1d9z48a01faa0d8c",
+                  "source": "openalex",
+                  "url": "https://theses.fr/2026STRAD016/document",
+                  "open_access": true
+                },
+                {
+                  "id": "W7212097551",
+                  "title": "Intelligence Artificielle Explicable pour la détection de cyberattaques et la reconnaissance de plans via des règles probabilistes entraînées de manière adverse",
+                  "abstract": "Face à l'augmentation et à la complexité croissante des cyberattaques, les systèmes de détection actuels peinent à fournir des explications exploitables aux analystes. Ce travail de thèse propose une approche d'IA explicable combinant une ontologie de référence en cybersécurité, nommée ROCADe, et un modèle de raisonnement basé sur la Programmation Logique Probabiliste sous Contraintes (CPLP). L'objectif est de corréler des alertes hétérogènes pour reconnaître non seulement des actions isolées, mais des plans d'attaque complets, tout en offrant une transparence sur le processus de décision du modèle.",
+                  "doi": "",
+                  "source": "openalex",
+                  "url": "https://hal.science/hal-05715743v1/file/10_59_Antoine_Leblanc.pdf",
+                  "open_access": true
+                },
+                {
+                  "id": "W4293566029",
+                  "title": "Cybersécurité à l'échelle intersystème d'information avec prise en compte du facteur humain",
+                  "abstract": "Le NIST (National Institute of Standards and Technology) reconnait quatre étapes dans la gestion des incidents de sécurité: prévention, détection, remédiation et apprentissage. Actuellement, les technologies de détection utilisées ne fonctionnent qu’à l’échelle d’un seul SI. Se cantonner à une telle détection c’est négliger l’interconnexion de la sécurité des systèmes d’information entre eux. Nous proposons dans ce papier une solution de détection de cyberattaques, complémentaire à l’état de l’art, en travaillant à l’échelle interréseau. Nous verrons également en quoi une telle détection permet d’améliorer les effets de la prévention pour la sécurité informatique.",
+                  "doi": "",
+                  "source": "openalex",
+                  "url": "https://hal.science/hal-03759487/document",
+                  "open_access": true
+                },
+                {
+                  "id": "W7162227656",
+                  "title": "L'Apprentissage Machine au Sein des Jumeaux Numériques pour l'Estimation et la Détection des Menaces",
+                  "abstract": "The convergence of Digital Twin (DT) technology and Machine Learning (ML) presents a promising combination for enhancing cybersecurity by proactively predicting threats and attacks. This paper proposes a comprehensive taxonomy of Digital Twins for cybersecurity, categorizing their roles in threat prediction and attack detection. By analyzing methodologies, feature selection strategies, and AI tools employed across implementations, it highlights their current capabilities and limitations.",
+                  "doi": "https://doi.org/10.5281/zenodo.20925978",
+                  "source": "openalex",
+                  "url": "https://ceur-ws.org/Vol-4143/paper-01.pdf",
+                  "open_access": true
+                },
+                {
+                  "id": "W7149287161",
+                  "title": "Contributions to statistics and machine learning for physics-based attack detection in industrial systems",
+                  "abstract": "Contributions aux statistiques et méthodes d’apprentissage automatique pour la détection d’attaques basée sur la physique dans les systèmes industriels L’objectif de cette thèse est de développer de nouvelles méthodes de détection de cyberattaques basées sur des techniques d’apprentissage automatique. Ces travaux se sont concentrés sur l’étude de systèmes industriels, et plus spécifiquement la caractérisation du comportement normal des signaux physiques du système. Cette caractérisation permet ensuite de détecter des anomalies du système comme étant des déviations du comportement du système par rapport à ce modèle nominal appris. Les travaux effectués sont basés sur la théorie RDT (Random Distortion Testing), issue de la théorique statistique de la décision et permettant de donner un test optimal pour déterminer si une grandeur est suffisamment proche ou non d’un modèle donné, sans en connaître la distribution de probabilité. Cette théorie a été utilisée comme base afin de développer une méthode de détection de changement et a été appliquée avec succès sur des signaux réels, permettant également de contrôler le taux de fausses alarmes. Une extension de la théorie RDT a été développée afin de prendre en compte l’estimation du modèle et de la variance du bruit, supposés connus dans la théorie initiale. La méthode de détection de changements développée a ensuite été utilisée comme base pour caractériser les différentes phases des signaux du système via des méthodes de clustering. Les premiers essais d’une méthode complète d’apprentissage et de détection d’anomalies effectués sur des signaux réels offrent des résultats encourageants pour la détection d’attaques.",
+                  "doi": "https://doi.org/10.70675/8cdd73c3z37aez4983z9bfaz9fa26d11b7ef",
+                  "source": "openalex",
+                  "url": "https://theses.hal.science/tel-03363094v1/file/2021IMTA0231_Ansel-Guillaume.pdf",
+                  "open_access": true
+                },
+                {
+                  "id": "W7151772002",
+                  "title": "Collection, analysis and harnessing of communication flows for cyber-attack detection.",
+                  "abstract": "Collecte, analyse et exploitation des flux de communication pour la détection de cyberattaques La complexité croissante des cyberattaques, caractérisée par une diversification des techniques d'attaque, une expansion des surfaces d'attaque et une interconnexion croissante d'applications avec Internet, rend impérative la gestion du trafic réseau en milieu professionnel. Les entreprises de tous types collectent et analysent les flux réseau et les journaux de logs pour assurer la sécurité des données échangées et prévenir la compromission des systèmes d'information. Cependant, les techniques de collecte et de traitement des données du trafic réseau varient d'un jeu de données à l'autre, et les approches statiques de détection d'attaque présentent des limites d'efficacité et précision, de temps d'exécution et de scalabilité. Cette thèse propose des approches dynamiques de détection de cyberattaques liées au trafic réseau, en utilisant une ingénierie d'attributs basée sur les différentes phases de communication d'un flux réseau, couplée aux réseaux de neurones à convolution (1D-CNN) et leur feature detector. Cette double extraction permet ainsi une meilleure classification des flux réseau, une réduction du nombre d'attributs et des temps d'exécution des modèles donc une détection efficace des attaques. Les entreprises sont également confrontées à des cybermenaces qui évoluent constamment, et les attaques \"zero-day\", exploitant des vulnérabilités encore inconnues, deviennent de plus en plus fréquentes. La détection de ces attaques zero-day implique une veille technologique constante et une analyse minutieuse, mais coûteuse en temps, de l'exploitation de ces failles. Les solutions proposées garantissent pour la plupart la détection de certaines techniques d'attaque. Ainsi, nous proposons un framework de détection de ces attaques qui traite toute la chaîne d'attaque, de la phase de collecte des données à l'identification de tout type de zero-day, même dans un environnement en constante évolution. Enfin, face à l'obsolescence des jeux de données et techniques de génération de données existants pour la détection d'intrusion et à la nature figée, non évolutive, et non exhaustive des scénarios d'attaques récents, l'étude d'un générateur de données de synthèse adapté tout en garantissant la confidentialité des données est abordée. Les solutions proposées dans cette thèse optimisent la détection des techniques d'attaque connues et zero-day sur les flux réseau, améliorent la précision des modèles, tout en garantissant la confidentialité et la haute disponibilité des données et modèles avec une attention particulière sur l'applicabilité des solutions dans un réseau d'entreprise.",
+                  "doi": "https://doi.org/10.70675/dc8d68e9z1669z4ce2z8ce7zeabb0d91db86",
+                  "source": "openalex",
+                  "url": "http://www.theses.fr/2024UPHF0023/document",
+                  "open_access": true
+                },
+                {
+                  "id": "W4297665407",
+                  "title": "Projet ELSAT2020, OS4.1-MI: Dimensionnement et performance des fonctions véhicule - Mobilité intelligente",
+                  "abstract": "Le projet ELSAT2020 est un projet du CPER 2015-2020. L'axe OS4.1 \"Dimensionnement et performance des fonctions véhicule - Mobilité intelligente\" s'intéresse à quatre thématiques de recherche \"Performance des infrastructures urbaines et sécurité de la mobilité\", \"Systèmes de communications et de localisations fiables et intelligents\", \"Maintenance prédictive autonome des systèmes de transports câblés\", \"Cyber-sécurité dans les systèmes communicants\", \"Techniques et outils pour la compétitivité ferroviaire\" réunissant des laboratoires et institutions de la région des Hauts de France. Cette présentation dresse un état de l'avancée des travaux de cet axe à mi-parcours du projet ELSAT 2020.",
+                  "doi": "",
+                  "source": "openalex",
+                  "url": "https://hal.archives-ouvertes.fr/hal-01935101",
+                  "open_access": true
+                },
+                {
+                  "id": "W7152452269",
+                  "title": "Detecting advanced cyberattacks with self-supervised graph learning",
+                  "abstract": "Détection de cyberattaques avancées par apprentissage auto-supervisé sur graphe Les cyberattaques visant les grandes organisations et les institutions gouvernementales s'intensifient, tant en fréquence qu'en complexité. Certaines des attaques les plus avancées sont qualifiées de menaces persistantes avancées (APT), sont généralement attribuées à des acteurs étatiques poursuivant des objectifs stratégiques tels que l'espionnage, le vol ou la destruction de données sensibles. Souvent appuyées sur des techniques sophistiquées comme l'exploitation de vulnérabilités zero-day, ces attaques peuvent rester indétectées pendant plusieurs mois. Les approches de détection traditionnelles basées sur des signatures, des règles ou l'apprentissage supervisé, peinent à identifier ces attaques en raison de leur caractère inconnu et obfusqué. Elles négligent aussi la structure des attaques, se limitant à des représentations linéaires des données sans considérer l'interconnexion des entités. Cette thèse explore l'apprentissage auto-supervisé sur graphes pour détecter ces attaques avancées telles que les APT.L'apprentissage auto-supervisé permet d'apprendre les comportements normaux à partir de données non annotées et reformule la détection comme un problème d'anomalies, sans dépendre de données d'attaque labelisées. Les réseaux de neurones de graphes (GNN), déjà efficaces dans des domaines manipulant des structures complexes, offrent un potentiel prometteur pour la cybersécurité, encore peu exploité. Dans un premier chapitre, nous introduisons les APT, les méthodes de détection traditionnelles, ainsi que les fondements théoriques des graphes, de l'apprentissage auto-supervisé et de leur rôle dans la détection d'anomalies. Dans un second chapitre, nous abordons la détection d'attaques au niveau réseau. Nous proposons des techniques d'augmentation de graphes pour améliorer l'apprentissage contrastif, puis introduisons FEAE, un système few-shot surpassant les variantes supervisées avec un minimum de données annotées. Pour la détection à grande échelle des mouvements latéraux dans des réseaux dynamiques, nous présentons enfin Faucon, un système inductif et auto-supervisé qui réduit les faux positifs grâce à une approche en deux étapes. Dans le dernier chapitre, nous élargissons l'étude à la détection au niveau système en modélisant l'activité du noyau sous forme de graphes de provenance. Nous présentons Orthrus, un système de détection fine au niveau des nœuds qui facilite le travail des analystes grâce à des résumés concis des attaques. Une analyse approfondie met en évidence neuf limitations majeures des systèmes de l'état de l'art, auxquelles nous répondons avec Velox, une variante légère atteignant des performances comparables. Nous montrons également que les systèmes existants ne parviennent pas à séparer efficacement les éléments bénins des éléments malveillants. Sur cette base, nous introduisons Perceptor, un système capable de détecter les attaques avec une marge de décision plus large, offrant ainsi des prédictions plus robustes aux analystes.L'ensemble des systèmes proposés ainsi que les méthodes de référence ont été intégrés dans PIDSMaker, un framework open source afin de soutenir la recherche.",
+                  "doi": "https://doi.org/10.70675/3812b9cdz7988z4f34zbd41z46f0df6254b6",
+                  "source": "openalex",
+                  "url": "http://www.theses.fr/2025UPASG081/document",
+                  "open_access": true
+                },
+                {
+                  "id": "W7151467525",
+                  "title": "Intégration de solution blockchain dans un système global de traçabilité d’une usine opérationnelle",
+                  "abstract": "L'industrie 4.0 implique des changements majeurs dans la gestion des processus de fabrication. L'internet des objets et le cloud computing permettent des interactions en ligne entre des tiers, tels que des clients et des fournisseurs, avec le système de traçabilité d'une usine. La blockchain industrielle offre un paradigme qui permet de mettre en place un registre infalsifiable de transactions impliquant plusieurs partenaires, individuellement libres d'y inscrire des actions et de vérifier les actions des autres de manière ad hoc. En ce sens, elle permet de mettre en place une traçabilité fiable, transparente et directement vérifiable par chaque partenaire (fournisseur/usine, usine/sous-traitant, usine-client, etc.). A l'ère des usines connectées, elle constitue une solution qui peut être mise en oeuvre entre le système d'information de l'usine et les différents partenaires pour automatiser la gestion de la traçabilité. Néanmoins, le système global de traçabilité de l'usine peut comporter des composants interne avec des implications fortes sur la confidentialité et dont le lien avec la traçabilité n'incombe qu'à l'usine et pas à ses partenaires. Dans ce contexte, la transparence apportée se ferait au détriment de la confidentialité des données. De plus, les évaluations proposées sur la blockchain portent en général sur ses performances en tant que technologie, plutôt que sur son impact global sur le système industriel, ce qui peut être un frein à son adoption. Ce travail de thèse vise à développer une architecture et proposer des évolutions des systèmes de traçabilité pour permettre l'intégration d'une solution blockchain destinée à garantir la traçabilité entre l'usine et les partenaires sans qu'il n'y ait compromission de la confidentialité au motif de la transparence. Dans un premier temps, un état des lieux de l'usine sera présentée sous l'angle de la cybersécurité avec pour contribution une division de l'usine sous forme de périmètres en vue d'aboutir à une synthèse de bonnes pratiques adaptées à chaque périmètre en matière de sécurité informatique. Ensuite, nous définissons une approche de traçabilité centrée sur le produit soulignant l'implication des partenaires ainsi qu'une catégorisation des données selon leur criticité, ce qui permet de gérer leur accès et leur stockage au niveau des différents partenaires ainsi que dans l'infrastructure de l'usine. La présentation de l'architecture blockchain viendra dans un troisième temps avec une implémentation via la plateforme Multichain ainsi qu'une discussion sur la consommation en terme énergétique mais également en termes de stockage de la blockchain. Enfin, une modélisation à évènement discret pouvant être adaptée à n'importe quelle usine de production industrielle est également proposée afin d'analyser l'impact d'une solution blockchain sur une usine opérationnelle en fonction de différentes métriques telles que les besoins en capacité de stockage, la consommation d'énergie et l'impact environnemental.",
+                  "doi": "https://doi.org/10.70675/bccb66baz46baz4ff9za027zabcdf761fed6",
+                  "source": "openalex",
+                  "url": "https://theses.hal.science/tel-04053446v1/file/119382_MULLET_2022_archivage.pdf",
+                  "open_access": true
+                },
+                {
+                  "id": "W4392494342",
+                  "title": "Etudes des Activités humaines : de l’expérimentation à l’analyse",
+                  "abstract": "Résumé : Les travaux de recherche menés concernent les activités humaines, de leur modélisation à leur analyse en passant par leur modélisation. Ces activités sont des activités dans le monde physique comme la randonnée pédestre ou bien des activités numériques avec l’étude des échanges réseau dans des systèmes cyber physiques. Le premier chapitre détaille les différents protocoles expérimentaux qui ont été développés pour obtenir des données sur les activités. De l’entretien à la conception d’un cyberrange maritime, les données collectées sont très différentes et possèdent des caractéristiques qui doivent être prises en compte dans la phase de modélisation. La modélisation a utilisé préférentiellement les graphes particulièrement adaptés pour des entités localisées en interaction. Les modélisations ont mis l’accent sur les types de relations entre les entités avec l’interaction possible avec les repères spatiaux ou l’intention des cyberattaques. Enfin, dans la troisième étape, les données modélisées ont été analysées avec des objectifs différents allant de la génération de cartes schématiques à la détection d’anomalies dans les systèmes industriels maritimes. Le développement de représentations visuelles originales fait partie des perspectives des travaux ainsi que l’amélioration de l’analyse des traces réseau par détection de comportements catégorisés.",
+                  "doi": "",
+                  "source": "openalex",
+                  "url": "https://theses.hal.science/tel-04158133v1/file/HDRDavidBrosset.pdf",
+                  "open_access": true
+                }
+              ],
+              "raw_action": null
+            }
+          ],
+          "trace": [
+            {
+              "step": 1,
+              "action": {
+                "action": "search",
+                "tool": "openalex",
+                "query": "(\"Machine Learning\" OR \"Deep Learning\" OR \"Algorithmes de machine learning\" OR \"Algorithmes de deep learning\") AND (\"Cyberattaques\" OR \"Réseaux informatiques\" OR \"Datasets\" OR \"Cybersecurity\") AND (\"Détection de cyberattaques\" OR \"Entraînement de modèles de machine learning et de deep learning\" OR \"Évaluation de l'efficacité des modèles de machine learning et de deep learning\")",
+                "limit": 10
+              },
+              "observation": {
+                "tool": "openalex",
+                "status": "success",
+                "count": 10,
+                "latency_seconds": 2.68156750000162,
+                "error": null,
+                "papers": [
+                  {
+                    "id": "W7212971526",
+                    "title": "Métriques de communautés de graphes pour la détection de cyberattaques robuste dans le temps",
+                    "abstract": "Les réseaux de communication qui composent Internet, notamment les cœurs de réseaux, sont des environnements évolutifs qui sont constamment la cible de cyberattaques. Les comportements d’attaques changent au cours du temps, et de nouveaux apparaissent. Face à des comportements d’attaques plus nombreux et variés, le temps nécessaire à l’investigation et la détection manuelle des attaques augmente considérablement. Les modèles de détection d’attaques qui peuvent être efficaces sur une période sont sensibles aux changements dans les comportements d’attaques, mais également à l’évolution des comportements légitimes. Ces évolutions, visibles dans les données de trafic, sont caractérisées par la dérive conceptuelle. Pour rendre les détecteurs plus fiables au cours du temps, il faut choisir des critères de détection qui représentent les comportements d’attaques. Ainsi, pour représenter les données, il est nécessaire d’extraire des caractéristiques qui représentent les comportements qui ne sont pas juste le reflet d’une attaque sur une courte période au cours du temps, mais qui représentent durablement les comportements malveillants.",
+                    "doi": "https://doi.org/10.70675/0d62c768z3d79z4040za1d9z48a01faa0d8c",
+                    "source": "openalex",
+                    "url": "https://theses.fr/2026STRAD016/document",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W7212097551",
+                    "title": "Intelligence Artificielle Explicable pour la détection de cyberattaques et la reconnaissance de plans via des règles probabilistes entraînées de manière adverse",
+                    "abstract": "Face à l'augmentation et à la complexité croissante des cyberattaques, les systèmes de détection actuels peinent à fournir des explications exploitables aux analystes. Ce travail de thèse propose une approche d'IA explicable combinant une ontologie de référence en cybersécurité, nommée ROCADe, et un modèle de raisonnement basé sur la Programmation Logique Probabiliste sous Contraintes (CPLP). L'objectif est de corréler des alertes hétérogènes pour reconnaître non seulement des actions isolées, mais des plans d'attaque complets, tout en offrant une transparence sur le processus de décision du modèle.",
+                    "doi": "",
+                    "source": "openalex",
+                    "url": "https://hal.science/hal-05715743v1/file/10_59_Antoine_Leblanc.pdf",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W4293566029",
+                    "title": "Cybersécurité à l'échelle intersystème d'information avec prise en compte du facteur humain",
+                    "abstract": "Le NIST (National Institute of Standards and Technology) reconnait quatre étapes dans la gestion des incidents de sécurité: prévention, détection, remédiation et apprentissage. Actuellement, les technologies de détection utilisées ne fonctionnent qu’à l’échelle d’un seul SI. Se cantonner à une telle détection c’est négliger l’interconnexion de la sécurité des systèmes d’information entre eux. Nous proposons dans ce papier une solution de détection de cyberattaques, complémentaire à l’état de l’art, en travaillant à l’échelle interréseau. Nous verrons également en quoi une telle détection permet d’améliorer les effets de la prévention pour la sécurité informatique.",
+                    "doi": "",
+                    "source": "openalex",
+                    "url": "https://hal.science/hal-03759487/document",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W7162227656",
+                    "title": "L'Apprentissage Machine au Sein des Jumeaux Numériques pour l'Estimation et la Détection des Menaces",
+                    "abstract": "The convergence of Digital Twin (DT) technology and Machine Learning (ML) presents a promising combination for enhancing cybersecurity by proactively predicting threats and attacks. This paper proposes a comprehensive taxonomy of Digital Twins for cybersecurity, categorizing their roles in threat prediction and attack detection. By analyzing methodologies, feature selection strategies, and AI tools employed across implementations, it highlights their current capabilities and limitations.",
+                    "doi": "https://doi.org/10.5281/zenodo.20925978",
+                    "source": "openalex",
+                    "url": "https://ceur-ws.org/Vol-4143/paper-01.pdf",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W7149287161",
+                    "title": "Contributions to statistics and machine learning for physics-based attack detection in industrial systems",
+                    "abstract": "Contributions aux statistiques et méthodes d’apprentissage automatique pour la détection d’attaques basée sur la physique dans les systèmes industriels L’objectif de cette thèse est de développer de nouvelles méthodes de détection de cyberattaques basées sur des techniques d’apprentissage automatique. Ces travaux se sont concentrés sur l’étude de systèmes industriels, et plus spécifiquement la caractérisation du comportement normal des signaux physiques du système. Cette caractérisation permet ensuite de détecter des anomalies du système comme étant des déviations du comportement du système par rapport à ce modèle nominal appris. Les travaux effectués sont basés sur la théorie RDT (Random Distortion Testing), issue de la théorique statistique de la décision et permettant de donner un test optimal pour déterminer si une grandeur est suffisamment proche ou non d’un modèle donné, sans en connaître la distribution de probabilité. Cette théorie a été utilisée comme base afin de développer une méthode de détection de changement et a été appliquée avec succès sur des signaux réels, permettant également de contrôler le taux de fausses alarmes. Une extension de la théorie RDT a été développée afin de prendre en compte l’estimation du modèle et de la variance du bruit, supposés connus dans la théorie initiale. La méthode de détection de changements développée a ensuite été utilisée comme base pour caractériser les différentes phases des signaux du système via des méthodes de clustering. Les premiers essais d’une méthode complète d’apprentissage et de détection d’anomalies effectués sur des signaux réels offrent des résultats encourageants pour la détection d’attaques.",
+                    "doi": "https://doi.org/10.70675/8cdd73c3z37aez4983z9bfaz9fa26d11b7ef",
+                    "source": "openalex",
+                    "url": "https://theses.hal.science/tel-03363094v1/file/2021IMTA0231_Ansel-Guillaume.pdf",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W7151772002",
+                    "title": "Collection, analysis and harnessing of communication flows for cyber-attack detection.",
+                    "abstract": "Collecte, analyse et exploitation des flux de communication pour la détection de cyberattaques La complexité croissante des cyberattaques, caractérisée par une diversification des techniques d'attaque, une expansion des surfaces d'attaque et une interconnexion croissante d'applications avec Internet, rend impérative la gestion du trafic réseau en milieu professionnel. Les entreprises de tous types collectent et analysent les flux réseau et les journaux de logs pour assurer la sécurité des données échangées et prévenir la compromission des systèmes d'information. Cependant, les techniques de collecte et de traitement des données du trafic réseau varient d'un jeu de données à l'autre, et les approches statiques de détection d'attaque présentent des limites d'efficacité et précision, de temps d'exécution et de scalabilité. Cette thèse propose des approches dynamiques de détection de cyberattaques liées au trafic réseau, en utilisant une ingénierie d'attributs basée sur les différentes phases de communication d'un flux réseau, couplée aux réseaux de neurones à convolution (1D-CNN) et leur feature detector. Cette double extraction permet ainsi une meilleure classification des flux réseau, une réduction du nombre d'attributs et des temps d'exécution des modèles donc une détection efficace des attaques. Les entreprises sont également confrontées à des cybermenaces qui évoluent constamment, et les attaques \"zero-day\", exploitant des vulnérabilités encore inconnues, deviennent de plus en plus fréquentes. La détection de ces attaques zero-day implique une veille technologique constante et une analyse minutieuse, mais coûteuse en temps, de l'exploitation de ces failles. Les solutions proposées garantissent pour la plupart la détection de certaines techniques d'attaque. Ainsi, nous proposons un framework de détection de ces attaques qui traite toute la chaîne d'attaque, de la phase de collecte des données à l'identification de tout type de zero-day, même dans un environnement en constante évolution. Enfin, face à l'obsolescence des jeux de données et techniques de génération de données existants pour la détection d'intrusion et à la nature figée, non évolutive, et non exhaustive des scénarios d'attaques récents, l'étude d'un générateur de données de synthèse adapté tout en garantissant la confidentialité des données est abordée. Les solutions proposées dans cette thèse optimisent la détection des techniques d'attaque connues et zero-day sur les flux réseau, améliorent la précision des modèles, tout en garantissant la confidentialité et la haute disponibilité des données et modèles avec une attention particulière sur l'applicabilité des solutions dans un réseau d'entreprise.",
+                    "doi": "https://doi.org/10.70675/dc8d68e9z1669z4ce2z8ce7zeabb0d91db86",
+                    "source": "openalex",
+                    "url": "http://www.theses.fr/2024UPHF0023/document",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W4297665407",
+                    "title": "Projet ELSAT2020, OS4.1-MI: Dimensionnement et performance des fonctions véhicule - Mobilité intelligente",
+                    "abstract": "Le projet ELSAT2020 est un projet du CPER 2015-2020. L'axe OS4.1 \"Dimensionnement et performance des fonctions véhicule - Mobilité intelligente\" s'intéresse à quatre thématiques de recherche \"Performance des infrastructures urbaines et sécurité de la mobilité\", \"Systèmes de communications et de localisations fiables et intelligents\", \"Maintenance prédictive autonome des systèmes de transports câblés\", \"Cyber-sécurité dans les systèmes communicants\", \"Techniques et outils pour la compétitivité ferroviaire\" réunissant des laboratoires et institutions de la région des Hauts de France. Cette présentation dresse un état de l'avancée des travaux de cet axe à mi-parcours du projet ELSAT 2020.",
+                    "doi": "",
+                    "source": "openalex",
+                    "url": "https://hal.archives-ouvertes.fr/hal-01935101",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W7152452269",
+                    "title": "Detecting advanced cyberattacks with self-supervised graph learning",
+                    "abstract": "Détection de cyberattaques avancées par apprentissage auto-supervisé sur graphe Les cyberattaques visant les grandes organisations et les institutions gouvernementales s'intensifient, tant en fréquence qu'en complexité. Certaines des attaques les plus avancées sont qualifiées de menaces persistantes avancées (APT), sont généralement attribuées à des acteurs étatiques poursuivant des objectifs stratégiques tels que l'espionnage, le vol ou la destruction de données sensibles. Souvent appuyées sur des techniques sophistiquées comme l'exploitation de vulnérabilités zero-day, ces attaques peuvent rester indétectées pendant plusieurs mois. Les approches de détection traditionnelles basées sur des signatures, des règles ou l'apprentissage supervisé, peinent à identifier ces attaques en raison de leur caractère inconnu et obfusqué. Elles négligent aussi la structure des attaques, se limitant à des représentations linéaires des données sans considérer l'interconnexion des entités. Cette thèse explore l'apprentissage auto-supervisé sur graphes pour détecter ces attaques avancées telles que les APT.L'apprentissage auto-supervisé permet d'apprendre les comportements normaux à partir de données non annotées et reformule la détection comme un problème d'anomalies, sans dépendre de données d'attaque labelisées. Les réseaux de neurones de graphes (GNN), déjà efficaces dans des domaines manipulant des structures complexes, offrent un potentiel prometteur pour la cybersécurité, encore peu exploité. Dans un premier chapitre, nous introduisons les APT, les méthodes de détection traditionnelles, ainsi que les fondements théoriques des graphes, de l'apprentissage auto-supervisé et de leur rôle dans la détection d'anomalies. Dans un second chapitre, nous abordons la détection d'attaques au niveau réseau. Nous proposons des techniques d'augmentation de graphes pour améliorer l'apprentissage contrastif, puis introduisons FEAE, un système few-shot surpassant les variantes supervisées avec un minimum de données annotées. Pour la détection à grande échelle des mouvements latéraux dans des réseaux dynamiques, nous présentons enfin Faucon, un système inductif et auto-supervisé qui réduit les faux positifs grâce à une approche en deux étapes. Dans le dernier chapitre, nous élargissons l'étude à la détection au niveau système en modélisant l'activité du noyau sous forme de graphes de provenance. Nous présentons Orthrus, un système de détection fine au niveau des nœuds qui facilite le travail des analystes grâce à des résumés concis des attaques. Une analyse approfondie met en évidence neuf limitations majeures des systèmes de l'état de l'art, auxquelles nous répondons avec Velox, une variante légère atteignant des performances comparables. Nous montrons également que les systèmes existants ne parviennent pas à séparer efficacement les éléments bénins des éléments malveillants. Sur cette base, nous introduisons Perceptor, un système capable de détecter les attaques avec une marge de décision plus large, offrant ainsi des prédictions plus robustes aux analystes.L'ensemble des systèmes proposés ainsi que les méthodes de référence ont été intégrés dans PIDSMaker, un framework open source afin de soutenir la recherche.",
+                    "doi": "https://doi.org/10.70675/3812b9cdz7988z4f34zbd41z46f0df6254b6",
+                    "source": "openalex",
+                    "url": "http://www.theses.fr/2025UPASG081/document",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W7151467525",
+                    "title": "Intégration de solution blockchain dans un système global de traçabilité d’une usine opérationnelle",
+                    "abstract": "L'industrie 4.0 implique des changements majeurs dans la gestion des processus de fabrication. L'internet des objets et le cloud computing permettent des interactions en ligne entre des tiers, tels que des clients et des fournisseurs, avec le système de traçabilité d'une usine. La blockchain industrielle offre un paradigme qui permet de mettre en place un registre infalsifiable de transactions impliquant plusieurs partenaires, individuellement libres d'y inscrire des actions et de vérifier les actions des autres de manière ad hoc. En ce sens, elle permet de mettre en place une traçabilité fiable, transparente et directement vérifiable par chaque partenaire (fournisseur/usine, usine/sous-traitant, usine-client, etc.). A l'ère des usines connectées, elle constitue une solution qui peut être mise en oeuvre entre le système d'information de l'usine et les différents partenaires pour automatiser la gestion de la traçabilité. Néanmoins, le système global de traçabilité de l'usine peut comporter des composants interne avec des implications fortes sur la confidentialité et dont le lien avec la traçabilité n'incombe qu'à l'usine et pas à ses partenaires. Dans ce contexte, la transparence apportée se ferait au détriment de la confidentialité des données. De plus, les évaluations proposées sur la blockchain portent en général sur ses performances en tant que technologie, plutôt que sur son impact global sur le système industriel, ce qui peut être un frein à son adoption. Ce travail de thèse vise à développer une architecture et proposer des évolutions des systèmes de traçabilité pour permettre l'intégration d'une solution blockchain destinée à garantir la traçabilité entre l'usine et les partenaires sans qu'il n'y ait compromission de la confidentialité au motif de la transparence. Dans un premier temps, un état des lieux de l'usine sera présentée sous l'angle de la cybersécurité avec pour contribution une division de l'usine sous forme de périmètres en vue d'aboutir à une synthèse de bonnes pratiques adaptées à chaque périmètre en matière de sécurité informatique. Ensuite, nous définissons une approche de traçabilité centrée sur le produit soulignant l'implication des partenaires ainsi qu'une catégorisation des données selon leur criticité, ce qui permet de gérer leur accès et leur stockage au niveau des différents partenaires ainsi que dans l'infrastructure de l'usine. La présentation de l'architecture blockchain viendra dans un troisième temps avec une implémentation via la plateforme Multichain ainsi qu'une discussion sur la consommation en terme énergétique mais également en termes de stockage de la blockchain. Enfin, une modélisation à évènement discret pouvant être adaptée à n'importe quelle usine de production industrielle est également proposée afin d'analyser l'impact d'une solution blockchain sur une usine opérationnelle en fonction de différentes métriques telles que les besoins en capacité de stockage, la consommation d'énergie et l'impact environnemental.",
+                    "doi": "https://doi.org/10.70675/bccb66baz46baz4ff9za027zabcdf761fed6",
+                    "source": "openalex",
+                    "url": "https://theses.hal.science/tel-04053446v1/file/119382_MULLET_2022_archivage.pdf",
+                    "open_access": true
+                  },
+                  {
+                    "id": "W4392494342",
+                    "title": "Etudes des Activités humaines : de l’expérimentation à l’analyse",
+                    "abstract": "Résumé : Les travaux de recherche menés concernent les activités humaines, de leur modélisation à leur analyse en passant par leur modélisation. Ces activités sont des activités dans le monde physique comme la randonnée pédestre ou bien des activités numériques avec l’étude des échanges réseau dans des systèmes cyber physiques. Le premier chapitre détaille les différents protocoles expérimentaux qui ont été développés pour obtenir des données sur les activités. De l’entretien à la conception d’un cyberrange maritime, les données collectées sont très différentes et possèdent des caractéristiques qui doivent être prises en compte dans la phase de modélisation. La modélisation a utilisé préférentiellement les graphes particulièrement adaptés pour des entités localisées en interaction. Les modélisations ont mis l’accent sur les types de relations entre les entités avec l’interaction possible avec les repères spatiaux ou l’intention des cyberattaques. Enfin, dans la troisième étape, les données modélisées ont été analysées avec des objectifs différents allant de la génération de cartes schématiques à la détection d’anomalies dans les systèmes industriels maritimes. Le développement de représentations visuelles originales fait partie des perspectives des travaux ainsi que l’amélioration de l’analyse des traces réseau par détection de comportements catégorisés.",
+                    "doi": "",
+                    "source": "openalex",
+                    "url": "https://theses.hal.science/tel-04158133v1/file/HDRDavidBrosset.pdf",
+                    "open_access": true
+                  }
+                ],
+                "raw_action": null
+              }
+            }
+          ],
+          "errors": [],
+          "step": 1,
+          "finished": true,
+          "stop_reason": "target_reached"
+        },
+        "message": "Bibliographic search completed.",
+        "error": null,
+        "metadata": {
+          "paper_count": 10,
+          "trace_count": 1,
+          "duration_seconds": 9.789955899999768
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-13T21:08:46.309303Z",
+        "completed_at": "2026-12-13T21:08:56.094889Z"
+      },
+      {
+        "step": "screening",
+        "status": "failure",
+        "result": null,
+        "message": "ValueError: Le LLM n'a pas évalué tous les critères dans l'ordre attendu.",
+        "error": "builtins.ValueError: Le LLM n'a pas évalué tous les critères dans l'ordre attendu.",
+        "metadata": {
+          "error_type": "builtins.ValueError",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\base.py\", line 69, in execute\n    status, result, message, metadata = self._execute(state)\n                                        ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\core\\orchestration\\workers\\adapters.py\", line 176, in _execute\n    result = self.agent.run(\n             ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\screening_agent.py\", line 129, in run\n    llm_decision = self.llm_agent.analyze(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\User\\Desktop\\SLRResearchAI_project\\slrresearch\\agents\\llm_screening_agent.py\", line 95, in analyze\n    raise ValueError(\nValueError: Le LLM n'a pas évalué tous les critères dans l'ordre attendu.\n",
+          "duration_seconds": 587.9018240000005
+        },
+        "attempt": 1,
+        "revision": 0,
+        "started_at": "2026-12-13T21:08:56.243143Z",
+        "completed_at": "2026-12-13T21:18:44.144765Z"
+      }
+    ],
+    "supervisor_decisions": [
+      {
+        "decision_type": "wait_for_human",
+        "current_step": "research_questions",
+        "next_step": "research_questions",
+        "reason": "The Worker suspended execution for human intervention.",
+        "preconditions": [
+          "worker_human_review: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "status": "waiting_for_human"
+        },
+        "created_at": "2026-12-13T21:07:53.001064Z"
+      },
+      {
+        "decision_type": "next_step",
+        "current_step": "research_questions",
+        "next_step": "query_construction",
+        "reason": "Approved Research Questions are available.",
+        "preconditions": [
+          "questions_approved: satisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {},
+        "created_at": "2026-12-13T21:08:05.993960Z"
+      },
+      {
+        "decision_type": "next_step",
+        "current_step": "query_construction",
+        "next_step": "screening_criteria",
+        "reason": "Approved questions and usable queries are available.",
+        "preconditions": [
+          "questions_approved: satisfied",
+          "usable_queries: satisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {},
+        "created_at": "2026-12-13T21:08:21.736919Z"
+      },
+      {
+        "decision_type": "wait_for_human",
+        "current_step": "screening_criteria",
+        "next_step": "screening_criteria",
+        "reason": "The Worker suspended execution for human intervention.",
+        "preconditions": [
+          "worker_human_review: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "status": "waiting_for_human"
+        },
+        "created_at": "2026-12-13T21:08:42.239903Z"
+      },
+      {
+        "decision_type": "next_step",
+        "current_step": "screening_criteria",
+        "next_step": "search",
+        "reason": "Approved screening criteria are available.",
+        "preconditions": [
+          "questions_approved: satisfied",
+          "objective: satisfied",
+          "screening_criteria: satisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {},
+        "created_at": "2026-12-13T21:08:45.990210Z"
+      },
+      {
+        "decision_type": "next_step",
+        "current_step": "search",
+        "next_step": "screening",
+        "reason": "Search returned articles for screening.",
+        "preconditions": [
+          "usable_queries: satisfied",
+          "search_papers: satisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {},
+        "created_at": "2026-12-13T21:08:56.137403Z"
+      },
+      {
+        "decision_type": "retry",
+        "current_step": "screening",
+        "next_step": "screening",
+        "reason": "Worker error on screening; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 0,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "screening": 1
+          }
+        },
+        "created_at": "2026-12-13T21:18:44.182760Z"
+      },
+      {
+        "decision_type": "retry",
+        "current_step": "screening",
+        "next_step": "screening",
+        "reason": "Worker error on screening; retry is allowed.",
+        "preconditions": [
+          "worker_result: unsatisfied"
+        ],
+        "retry_count": 1,
+        "revision_count": 0,
+        "optional_state_updates": {
+          "retry_counts": {
+            "screening": 2
+          }
+        },
+        "created_at": "2026-12-13T21:24:42.904306Z"
+      }
+    ],
+    "execution_attempts": [
+      {
+        "step": "research_questions",
+        "attempt": 1,
+        "status": "waiting_for_human",
+        "started_at": "2026-12-13T21:07:43.731843Z",
+        "completed_at": "2026-12-13T21:07:52.987416Z",
+        "error": null
+      },
+      {
+        "step": "query_construction",
+        "attempt": 1,
+        "status": "success",
+        "started_at": "2026-12-13T21:08:06.293895Z",
+        "completed_at": "2026-12-13T21:08:21.711385Z",
+        "error": null
+      },
+      {
+        "step": "screening_criteria",
+        "attempt": 1,
+        "status": "waiting_for_human",
+        "started_at": "2026-12-13T21:08:21.807392Z",
+        "completed_at": "2026-12-13T21:08:42.211726Z",
+        "error": null
+      },
+      {
+        "step": "search",
+        "attempt": 1,
+        "status": "success",
+        "started_at": "2026-12-13T21:08:46.309303Z",
+        "completed_at": "2026-12-13T21:08:56.094889Z",
+        "error": null
+      },
+      {
+        "step": "screening",
+        "attempt": 1,
+        "status": "failure",
+        "started_at": "2026-12-13T21:08:56.243143Z",
+        "completed_at": "2026-12-13T21:18:44.144765Z",
+        "error": "builtins.ValueError: Le LLM n'a pas évalué tous les critères dans l'ordre attendu."
+      }
+    ],
+    "human_review_history": [
+      {
+        "step": "research_questions",
+        "decision": "approved",
+        "subject_id": null,
+        "reason": "",
+        "created_at": "2026-12-13T21:08:05.936030Z"
+      },
+      {
+        "step": "screening_criteria",
+        "decision": "approved",
+        "subject_id": null,
+        "reason": "",
+        "created_at": "2026-12-13T21:08:45.930346Z"
+      }
+    ],
+    "revision_history": [],
+    "retry_counts": {
+      "screening": 2
+    },
+    "revision_count": 0,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "error": {
+      "step": "screening",
+      "message": "builtins.ValueError: Le LLM n'a pas évalué tous les critères dans l'ordre attendu.",
+      "error_type": "builtins.ValueError",
+      "attempt": 1,
+      "created_at": "2026-12-13T21:18:44.146355Z"
+    },
+    "errors": [
+      {
+        "step": "screening",
+        "message": "builtins.ValueError: Le LLM n'a pas évalué tous les critères dans l'ordre attendu.",
+        "error_type": "builtins.ValueError",
+        "attempt": 1,
+        "created_at": "2026-12-13T21:18:44.146355Z"
+      }
+    ],
+    "output_validation_issue": null,
+    "final_result": null,
+    "created_at": "2026-12-13T21:07:41.390872Z",
+    "updated_at": "2026-12-13T21:24:42.988045Z"
+  },
+  "config": {
+    "project_id": "2bfe5a16-4ff4-43e3-a560-425b549a1549",
+    "topic": "Machine Learning and Deep Learning Techniques for Cyberattack Detection in Computer Networks",
+    "objective": "The objective of this systematic literature review is to identify and evaluate machine learning and deep learning approaches used to detect cyberattacks in computer networks. It aims to analyze the techniques, datasets, attack categories, evaluation metrics, and limitations reported in existing research.",
+    "context": "This review focuses on peer-reviewed studies published between 2019 and 2026. It considers intrusion detection systems, anomaly detection, supervised learning, unsupervised learning, deep neural networks, and hybrid AI approaches.\n\nThe review covers attacks such as denial-of-service, distributed denial-of-service, and network intrusion. Studies that address cybersecurity without an explicit network attack detection component should be excluded.",
+    "max_worker_executions": 100,
+    "max_retries": 3,
+    "max_revisions": 2,
+    "search_max_steps": 5,
+    "target_papers": 10,
+    "rag_top_k": 5,
+    "rag_max_iterations": 3,
+    "chunk_size": 400,
+    "chunk_overlap": 80
+  },
+  "saved_at": "2026-12-13T21:24:43.291660Z"
+}

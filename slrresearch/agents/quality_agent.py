@@ -18,7 +18,10 @@ from slrresearch.schemas.research_question import ResearchQuestion
 from slrresearch.schemas.writing_plan import (
     WritingExecutionResult,
 )
-from slrresearch.services.structured_output import invoke_structured_output
+from slrresearch.services.structured_output import (
+    invoke_structured_output,
+    output_repair_policy,
+)
 
 
 QualityRepairer = Callable[
@@ -441,10 +444,20 @@ class QualityAgent:
         prompt_data = {
             "objective": objective,
             "approved_questions": [
-                question.model_dump(mode="json")
+                {
+                    "identifier": question.identifier,
+                    "question": question.question,
+                }
                 for question in questions
             ],
-            "writing_result": report.model_dump(mode="json"),
+            "writing_summary": {
+                "status": report.status,
+                "plan_metrics": {
+                    "valid": report.plan_metrics.valid,
+                    "errors": report.plan_metrics.errors,
+                },
+                "section_count": len(report.sections),
+            },
             "claims": [
                 claim.model_dump(mode="json") for claim in claims
             ],
@@ -453,30 +466,31 @@ class QualityAgent:
                 for finding in deterministic_findings
             ],
             "cited_evidence": [
-                evidence
+                {
+                    key: evidence.get(key)
+                    for key in ("id", "paper_id", "chunk_id", "page", "text")
+                }
                 for evidence_id, evidence in evidence_by_id.items()
                 if evidence_id in referenced_ids
             ],
             "rq_coverage": rq_coverage,
             "facet_coverage": facet_coverage,
         }
-        decision = invoke_structured_output(
-            model=self.model,
-            messages=[
-                SystemMessage(
-                    content=(
-                        "Tu es un juge qualité scientifique pour une revue "
-                        "systématique. Évalue le rapport uniquement à partir "
-                        "des Research Questions approuvées, du catalogue "
-                        "d'évidence et des contrôles déterministes."
-                    )
-                ),
-                HumanMessage(
-                    content=f"""
+        messages = [
+            SystemMessage(
+                content=(
+                    "Tu es un juge qualité scientifique pour une revue "
+                    "systématique. Évalue le rapport uniquement à partir "
+                    "des Research Questions approuvées, des preuves citées "
+                    "et des contrôles déterministes."
+                )
+            ),
+            HumanMessage(
+                content=f"""
 Évalue la qualité scientifique du résultat d'écriture fourni.
 
 DONNÉES À ÉVALUER :
-{json.dumps(prompt_data, ensure_ascii=False, indent=2)}
+{json.dumps(prompt_data, ensure_ascii=False, separators=(",", ":"))}
 
 RÈGLES :
 - N'invente aucune preuve, citation, affirmation ou Research Question.
@@ -487,13 +501,20 @@ RÈGLES :
 - Distingue les problèmes de grounding des problèmes de rédaction.
 - Route un problème d'évidence vers "rag" et un problème de formulation
   vers "writing".
-- Retourne uniquement la décision structurée demandée.
+- Retourne uniquement un objet JSON valide conforme au schéma demandé.
+- verdict doit être ACCEPT, REVISE ou ESCALATE.
+- quality_score doit être un nombre entre 0 et 1.
+- feedback doit être une chaîne non vide.
 """
-                ),
-            ],
-            output_schema=QualityJudgeDecision,
-            provider=self.provider,
-        )
+            ),
+        ]
+        with output_repair_policy(True):
+            decision = invoke_structured_output(
+                model=self.model,
+                messages=messages,
+                output_schema=QualityJudgeDecision,
+                provider=self.provider,
+            )
 
         known_claim_ids = {claim.id for claim in claims}
         known_evidence_ids = set(

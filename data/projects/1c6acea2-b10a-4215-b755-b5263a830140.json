@@ -1,0 +1,9 @@
+{
+    "project_id": "1c6acea2-b10a-4215-b755-b5263a830140",
+    "topic": "Machine Learning and Deep Learning Techniques for Cyberattack Detection in Computer Networks",
+    "objective": "The objective of this systematic literature review is to identify and evaluate machine learning and deep learning approaches used to detect cyberattacks in computer networks. It aims to analyze the techniques, datasets, attack categories, evaluation metrics, and limitations reported in existing research.",
+    "context": "This review focuses on peer-reviewed studies published between 2019 and 2026. It considers intrusion detection systems, anomaly detection, supervised learning, unsupervised learning, deep neural networks, and hybrid AI approaches.\n\nThe review covers attacks such as denial-of-service, distributed denial-of-service, and network intrusion. Studies that address cybersecurity without an explicit network attack detection component should be excluded.",
+    "status": "waiting_for_human",
+    "created_at": "2026-12-13T21:02:35.961140Z",
+    "updated_at": "2026-12-13T21:05:13.143782Z"
+}
